@@ -1,7 +1,8 @@
 # TestStore frontend
 
 React + TypeScript + Vite foundation for customer storefront, seller dashboard,
-and admin dashboard. M00 contains application shells only.
+and admin dashboard. M00 established the infrastructure; M01 adds responsive
+layouts, navigation, and shared UI. Business sections show coming-soon states.
 
 Use Node 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then
 `npm run dev`. Routes: `/`, `/seller`, `/admin`. The default API URL `/api` is a
@@ -30,6 +31,13 @@ CI installs Chromium with system dependencies and tests desktop/mobile layouts.
 
 Read [architecture](docs/architecture.md), [design audit](docs/design-audit.md),
 [API audit](docs/api-audit.md), [Git workflow](docs/git-workflow.md),
-[M00 summary](docs/milestones/M00.md), and [AGENTS.md](AGENTS.md).
+[M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md), and
+[AGENTS.md](AGENTS.md).
 Local references are in `teststore/` and `api/`. Production hosting must rewrite
-SPA deep links to `index.html`. Human approval is required before M01; never auto-merge.
+SPA deep links to `index.html`. M01 requires human review before M02; never auto-merge.
+
+M01 adds `/shop`, `/categories` and category subroutes, `/support`, and the section
+routes linked from each dashboard. These are layout placeholders, with no API or
+authentication behavior. Workspace sidebars become accessible modal navigation
+below 901px. Browser tests save layout screenshots under ignored `test-results/`.
+CI retains them in the `playwright-results` artifact for seven days.

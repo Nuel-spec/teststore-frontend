@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
 for (const [path, title] of [
-  ['/', 'Customer storefront'],
+  ['/', 'Great products, closer to home.'],
   ['/seller', 'Seller dashboard'],
   ['/admin', 'Admin dashboard'],
 ] as const) {
-  test(`direct entry and reload: ${title}`, async ({ page }) => {
+  test(`direct entry and reload: ${title}`, async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
     await page.goto(path);
@@ -22,16 +22,17 @@ for (const [path, title] of [
       ),
     ).toBe(true);
     expect(errors).toEqual([]);
+    await page.screenshot({
+      path: testInfo.outputPath('layout.png'),
+      fullPage: true,
+    });
   });
 }
 
-test('area navigation and unknown route recovery', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Admin dashboard' }).click();
-  await expect(page).toHaveURL('/admin');
+test('unknown route recovery', async ({ page }) => {
   await page.goto('/missing');
   await page.getByRole('link', { name: 'Return to storefront' }).click();
   await expect(
-    page.getByRole('heading', { name: 'Customer storefront' }),
+    page.getByRole('heading', { name: 'Great products, closer to home.' }),
   ).toBeVisible();
 });

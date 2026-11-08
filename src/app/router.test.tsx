@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -16,7 +16,7 @@ function renderRoute(path: string) {
 }
 
 it.each([
-  ['/', 'Customer storefront'],
+  ['/', 'Great products, closer to home.'],
   ['/seller', 'Seller dashboard'],
   ['/admin', 'Admin dashboard'],
 ])('loads %s directly', async (path, title) => {
@@ -26,15 +26,79 @@ it.each([
   ).toBeInTheDocument();
 });
 
-it('navigates between application areas', async () => {
+it('opens the seller workspace from the storefront footer', async () => {
   renderRoute('/');
-  await userEvent.click(screen.getByRole('link', { name: 'Seller dashboard' }));
+  await userEvent.click(
+    within(screen.getByRole('navigation', { name: 'For sellers' })).getByRole(
+      'link',
+      { name: 'Seller dashboard' },
+    ),
+  );
   expect(
     await screen.findByRole('heading', { name: 'Seller dashboard' }),
   ).toBeInTheDocument();
+});
+
+it.each([
+  ['/seller/products', 'Products', 'Seller navigation'],
+  ['/admin/orders', 'Orders', 'Admin navigation'],
+])(
+  'shows the active section and breadcrumb at %s',
+  async (path, title, navLabel) => {
+    renderRoute(path);
+    expect(
+      await screen.findByRole('heading', { level: 1, name: title }),
+    ).toBeInTheDocument();
+    const navigation = within(
+      screen.getByRole('navigation', { name: navLabel }),
+    );
+    expect(navigation.getByRole('link', { name: title })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+    expect(
+      navigation.getByRole('link', { name: 'Overview' }),
+    ).not.toHaveAttribute('aria-current');
+    expect(
+      within(screen.getByRole('navigation', { name: 'Breadcrumb' })).getByText(
+        title,
+      ),
+    ).toHaveAttribute('aria-current', 'page');
+    expect(
+      screen.getByRole('heading', {
+        level: 2,
+        name: `Coming soon: ${title}`,
+      }),
+    ).toBeInTheDocument();
+    expect(document.title).toBe(`${title} | TestStore`);
+  },
+);
+
+it('marks the selected category active on category routes', async () => {
+  renderRoute('/categories/electronics');
   expect(
-    screen.getByRole('link', { name: 'Seller dashboard' }),
-  ).toHaveAttribute('aria-current', 'page');
+    await screen.findByRole('heading', { level: 1, name: 'Electronics' }),
+  ).toBeInTheDocument();
+  const categories = within(
+    screen.getByRole('navigation', { name: 'Categories' }),
+  );
+  expect(categories.getByRole('link', { name: 'Electronics' })).toHaveAttribute(
+    'aria-current',
+    'page',
+  );
+  expect(
+    categories.getByRole('link', { name: 'All categories' }),
+  ).not.toHaveAttribute('aria-current');
+});
+
+it('recovers from a section placeholder to its own workspace', async () => {
+  renderRoute('/admin/finance');
+  await userEvent.click(
+    screen.getByRole('link', { name: 'Back to admin dashboard' }),
+  );
+  expect(
+    await screen.findByRole('heading', { name: 'Admin dashboard' }),
+  ).toBeInTheDocument();
 });
 
 it('provides a recovery link for unknown routes', async () => {
@@ -46,6 +110,8 @@ it('provides a recovery link for unknown routes', async () => {
     screen.getByRole('link', { name: 'Return to storefront' }),
   );
   expect(
-    await screen.findByRole('heading', { name: 'Customer storefront' }),
+    await screen.findByRole('heading', {
+      name: 'Great products, closer to home.',
+    }),
   ).toBeInTheDocument();
 });
