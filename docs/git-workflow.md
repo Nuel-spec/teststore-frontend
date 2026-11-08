@@ -8,6 +8,8 @@ Run `npm run check` and `npm run test:e2e`, update the milestone summary, review
 the diff, commit, and `git push -u origin HEAD`. The `Open milestone PR` workflow
 creates one draft PR per milestone branch targeting main; it preserves existing
 PRs and never merges. It can also be manually dispatched on the feature branch.
+Branches with no commits ahead of main are skipped successfully, including already
+merged milestone branches.
 
 Repository Settings → Actions → General must allow Actions to create PRs. The
 workflow requests contents read and pull-requests write only. Repository settings

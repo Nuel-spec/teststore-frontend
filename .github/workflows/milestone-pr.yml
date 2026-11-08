@@ -23,6 +23,11 @@ jobs:
             if (!match) { core.setFailed('Expected feat/mNN-description or fix/mNN-description'); return; }
             const existing = await github.rest.pulls.list({ owner, repo, head: `${owner}:${head}`, state: 'open' });
             if (existing.data.length) { core.notice(existing.data[0].html_url); return; }
+            const comparison = await github.rest.repos.compareCommitsWithBasehead({ owner, repo, basehead: `main...${head}` });
+            if (comparison.data.ahead_by === 0) {
+              core.notice('No new commits to merge into main; skipping PR creation.');
+              return;
+            }
             const milestone = match[1].toUpperCase();
             const pr = await github.rest.pulls.create({
               owner, repo, head, base: 'main', draft: true,
