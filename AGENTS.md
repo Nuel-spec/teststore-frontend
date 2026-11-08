@@ -18,6 +18,7 @@ until M01 is reviewed and explicitly approved. Never merge a PR automatically.
 - Confirm methods, paths, bodies, errors, pagination, and authorization before defining API contracts. Request a Postman export if documentation is unreadable. Never invent endpoints or execute collections blindly.
 - Preserve supplied resources in `teststore/` and `api/`. Do not commit raw API examples containing account or authentication data.
 - Use shared CSS tokens and semantic primitives; support narrow screens, keyboard navigation, visible focus, labels, and understandable errors. Screenshot-derived tokens are provisional.
+- Do not add the prototype top bar with TestStore, Storefront, Seller dashboard, Admin dashboard, and Lagos location. Keep this area switcher off every current and future page; use each area's own navigation.
 
 ## Testing
 

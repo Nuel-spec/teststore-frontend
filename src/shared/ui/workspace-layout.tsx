@@ -1,5 +1,4 @@
 import { Outlet } from 'react-router-dom';
-import { ApplicationBar } from './application-bar';
 import { Brand } from './brand';
 import { NavigationDrawer } from './navigation-drawer';
 import { WorkspaceNavigation } from './workspace-navigation';
@@ -17,7 +16,6 @@ export function WorkspaceLayout({
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <ApplicationBar />
       <div className="workspace">
         <aside className="workspace-sidebar" aria-label={`${area} sidebar`}>
           <Brand />

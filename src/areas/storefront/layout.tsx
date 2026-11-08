@@ -1,5 +1,4 @@
 import { Link, Outlet } from 'react-router-dom';
-import { ApplicationBar } from '../../shared/ui/application-bar';
 import { Brand } from '../../shared/ui/brand';
 import { Icon } from '../../shared/ui/icon';
 import { NavigationDrawer } from '../../shared/ui/navigation-drawer';
@@ -12,7 +11,6 @@ export function StorefrontLayout() {
       <a className="skip-link" href="#main-content">
         Skip to content
       </a>
-      <ApplicationBar />
       <div className="announcement">
         <div className="store-container">
           <span>Discover sellers closer to home</span>

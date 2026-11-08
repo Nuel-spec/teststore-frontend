@@ -29,10 +29,7 @@ for (const [path, title] of [
   });
 }
 
-test('area navigation and unknown route recovery', async ({ page }) => {
-  await page.goto('/');
-  await page.getByRole('link', { name: 'Admin dashboard' }).click();
-  await expect(page).toHaveURL('/admin');
+test('unknown route recovery', async ({ page }) => {
   await page.goto('/missing');
   await page.getByRole('link', { name: 'Return to storefront' }).click();
   await expect(

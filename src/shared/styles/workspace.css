@@ -1,7 +1,7 @@
 .workspace {
   background: var(--color-forest);
   display: flex;
-  min-height: calc(100dvh - 46px);
+  min-height: 100dvh;
 }
 
 .workspace-sidebar {
@@ -9,9 +9,9 @@
   flex-direction: column;
   align-self: flex-start;
   position: sticky;
-  top: 46px;
+  top: 0;
   width: 236px;
-  height: calc(100dvh - 46px);
+  height: 100dvh;
   overflow-y: auto;
   flex-shrink: 0;
   padding: 26px 18px 18px;
@@ -173,7 +173,7 @@
     display: none;
   }
   .workspace {
-    min-height: calc(100dvh - 46px);
+    min-height: 100dvh;
   }
   .workspace-header {
     display: flex;

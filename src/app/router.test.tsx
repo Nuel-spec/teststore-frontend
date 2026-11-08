@@ -26,21 +26,17 @@ it.each([
   ).toBeInTheDocument();
 });
 
-it('navigates between application areas', async () => {
+it('opens the seller workspace from the storefront footer', async () => {
   renderRoute('/');
   await userEvent.click(
-    within(
-      screen.getByRole('navigation', { name: 'Application areas' }),
-    ).getByRole('link', { name: 'Seller dashboard' }),
+    within(screen.getByRole('navigation', { name: 'For sellers' })).getByRole(
+      'link',
+      { name: 'Seller dashboard' },
+    ),
   );
   expect(
     await screen.findByRole('heading', { name: 'Seller dashboard' }),
   ).toBeInTheDocument();
-  expect(
-    within(
-      screen.getByRole('navigation', { name: 'Application areas' }),
-    ).getByRole('link', { name: 'Seller dashboard' }),
-  ).toHaveAttribute('aria-current', 'page');
 });
 
 it.each([
@@ -78,18 +74,11 @@ it.each([
   },
 );
 
-it('keeps the storefront area active on category routes', async () => {
+it('marks the selected category active on category routes', async () => {
   renderRoute('/categories/electronics');
   expect(
     await screen.findByRole('heading', { level: 1, name: 'Electronics' }),
   ).toBeInTheDocument();
-  const areas = within(
-    screen.getByRole('navigation', { name: 'Application areas' }),
-  );
-  expect(areas.getByRole('link', { name: 'Storefront' })).toHaveAttribute(
-    'aria-current',
-    'page',
-  );
   const categories = within(
     screen.getByRole('navigation', { name: 'Categories' }),
   );
