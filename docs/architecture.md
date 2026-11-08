@@ -48,3 +48,33 @@ an arbitrary M00 percentage gate. Milestone PRs require human review and approva
 The dependency tree overrides transitive `minimatch` to `^11.0.1` to resolve
 GHSA-g3hv-75wg-m249 in development lint tooling. Reassess this override when the
 upstream dependencies adopt the patched major; lint checks verify compatibility.
+
+## ADR 006: Area-owned navigation drives layout routes
+
+M01 defines seller/admin menus in each area's `navigation.ts`. App composition
+uses the same definitions to create section routes. Shared workspace components
+receive typed metadata through props, preserving downward dependencies. Storefront
+category routes similarly use area-owned UI metadata; these are not backend IDs.
+Unimplemented sections show explicit coming-soon states without simulated data or
+dead controls. Shared headings own breadcrumbs and document titles.
+
+## ADR 007: Native dialog for narrow-screen navigation
+
+Below 901px, desktop sidebars are replaced by a shared modal drawer built on the
+native dialog element. The browser provides modal semantics and background inertness;
+explicit first/last Tab wrapping keeps keyboard focus in navigation. The drawer
+locks body scroll and restores the previous style during cleanup, including
+unmounts and desktop resizing. Closing restores the trigger; changing sections
+focuses the new main landmark after router navigation. Browser tests exercise
+these interactions in real Chromium rather than mocking native modal behavior.
+Chromium desktop/mobile are verified; Safari and Firefox remain unverified.
+
+## ADR 008: Layout-focused presentation and style ownership
+
+Global styles own the reset and semantic tokens. Shared primitive, application-shell,
+and workspace styles are separate files; the storefront owns its presentation CSS.
+The landing page uses code-native decorative artwork, avoiding external asset
+dependencies. Dashboards display navigation cards rather than fabricated metrics.
+Tables, charts, search, and other business interactions remain feature-milestone
+work. Original branding assets, exact fonts/tokens, and mobile dashboard designs
+remain review dependencies. No new packages were added in M01.
