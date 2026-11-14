@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -67,6 +67,60 @@ async function initialize() {
   );
   await screen.findByText(/FAKE provider/);
 }
+async function checkPaymentStatus() {
+  const button = screen.getByRole('button', { name: 'Check payment status' });
+  // Initialization also refetches the order; its provider label can appear
+  // before that read finishes and enables verification.
+  await waitFor(() => expect(button).toBeEnabled());
+  await userEvent.click(button);
+}
+it('waits for the order refresh to enable verification after initialization', async () => {
+  const fixture = new CheckoutFixture();
+  let releaseRefresh = () => {};
+  const refreshGate = new Promise<void>((resolve) => {
+    releaseRefresh = resolve;
+  });
+  setup(fixture, `/checkout/orders/${orderId}?guest=1`);
+  server.use(
+    http.get(`*/api/v1/orders/${orderId}`, async ({ request }) => {
+      if (
+        fixture.requests.some(
+          (request) =>
+            request.method === 'GET' &&
+            request.path === `/api/v1/orders/${orderId}`,
+        )
+      )
+        await refreshGate;
+      return HttpResponse.json(
+        fixture.handle(
+          'GET',
+          new URL(request.url).pathname,
+          request.headers,
+          undefined,
+        ).json,
+      );
+    }),
+  );
+  try {
+    await initialize();
+    await waitFor(() =>
+      expect(
+        screen.getByRole('button', { name: 'Check payment status' }),
+      ).toBeDisabled(),
+    );
+    const verification = checkPaymentStatus();
+    releaseRefresh();
+    await verification;
+    await screen.findByRole('link', { name: 'Download JSON receipt' });
+    expect(
+      fixture.requests.filter(
+        (request) => request.path === '/api/v1/payments/verify',
+      ),
+    ).toHaveLength(1);
+  } finally {
+    releaseRefresh();
+  }
+});
 it('quotes, reserves, verifies synthetic guest payment and downloads a labeled receipt without exposing credentials in Redux', async () => {
   const { store, fixture, router } = setup();
   await quote();
@@ -77,9 +131,7 @@ it('quotes, reserves, verifies synthetic guest payment and downloads a labeled r
   expect(
     screen.queryByRole('link', { name: /Open secure/ }),
   ).not.toBeInTheDocument();
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  );
+  await checkPaymentStatus();
   await screen.findByRole('link', { name: 'Download JSON receipt' });
   expect(screen.getByText(/FAKE receipt/)).toBeInTheDocument();
   expect(router.state.location.pathname).toBe(`/checkout/orders/${orderId}`);
@@ -111,9 +163,7 @@ it('does not trust success callback parameters and verifies a pending reference 
   expect(
     fixture.requests.some((request) => request.path.includes('/verify')),
   ).toBe(false);
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  );
+  await checkPaymentStatus();
   await screen.findByText(/Payment remains pending/);
   expect(
     screen.queryByRole('heading', { name: 'Payment confirmed' }),
@@ -247,9 +297,7 @@ it('shows review status without a receipt or another payment link', async () => 
   fixture.verifyState = 'review';
   setup(fixture, `/checkout/orders/${orderId}?guest=1`);
   await initialize();
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  );
+  await checkPaymentStatus();
   await screen.findByRole('heading', {
     name: 'Your payment needs support review',
   });
@@ -382,9 +430,7 @@ it('allows an expired order reference to be checked without allowing new payment
   expect(
     screen.queryByRole('button', { name: 'Prepare online payment' }),
   ).not.toBeInTheDocument();
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  );
+  await checkPaymentStatus();
   await screen.findByRole('heading', {
     name: 'Your payment needs support review',
   });
@@ -447,16 +493,16 @@ it('offers an explicit payment status retry after provider uncertainty without c
       ),
     ),
   );
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  );
+  await checkPaymentStatus();
   await screen.findByText(/Payment could not be confirmed/);
   expect(
     screen.queryByRole('link', { name: 'Download JSON receipt' }),
   ).not.toBeInTheDocument();
-  expect(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  ).toBeEnabled();
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: 'Check payment status' }),
+    ).toBeEnabled(),
+  );
 });
 
 it('renders a genuine hosted test URL while preserving the test-mode label', async () => {
@@ -504,9 +550,7 @@ it('saves a validated customer address and completes account checkout without gu
     await screen.findByRole('button', { name: 'Prepare online payment' }),
   );
   await screen.findByText(/FAKE provider/);
-  await userEvent.click(
-    screen.getByRole('button', { name: 'Check payment status' }),
-  );
+  await checkPaymentStatus();
   await screen.findByRole('link', { name: 'Download JSON receipt' });
   const writes = fixture.requests.filter(
     (request) => request.method === 'POST',
