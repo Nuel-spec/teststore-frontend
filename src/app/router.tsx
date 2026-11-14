@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router-dom';
+import { createBrowserRouter, Navigate } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
 import { StorefrontLayout } from '../areas/storefront/layout';
 import { CheckoutLayout } from '../areas/storefront/checkout-layout';
@@ -19,6 +19,11 @@ import { BasketPage } from '../features/basket';
 import { CheckoutPage, CheckoutOrderPage } from '../features/checkout';
 import { OrdersPage, OrderPage } from '../features/orders';
 import { SupportPage } from '../features/support';
+import { SellerApplicationLayout } from '../areas/seller/application-layout';
+import {
+  SellerApplicationPage,
+  SellerSettingsPage,
+} from '../features/seller-profile';
 
 export const routes: RouteObject[] = [
   {
@@ -69,6 +74,24 @@ export const routes: RouteObject[] = [
         element: <RequireRole role={['customer', 'seller']} />,
         children: [
           {
+            path: '/seller/apply',
+            element: <SellerApplicationLayout />,
+            children: [{ index: true, element: <SellerApplicationPage /> }],
+          },
+          {
+            path: '/seller/settings',
+            element: <SellerLayout />,
+            children: [
+              { index: true, element: <Navigate replace to="profile" /> },
+              ...(['profile', 'verification', 'security'] as const).map(
+                (section) => ({
+                  path: section,
+                  element: <SellerSettingsPage section={section} />,
+                }),
+              ),
+            ],
+          },
+          {
             element: <RequireSellerApproval />,
             children: [
               {
@@ -84,17 +107,20 @@ export const routes: RouteObject[] = [
                       />
                     ),
                   },
-                  ...sellerNavigation.slice(1).map((item) => ({
-                    path: item.to.slice('/seller/'.length),
-                    element: (
-                      <SectionPage
-                        title={item.label}
-                        area="Seller dashboard"
-                        homeTo="/seller"
-                        icon={item.icon}
-                      />
-                    ),
-                  })),
+                  ...sellerNavigation
+                    .slice(1)
+                    .filter((item) => item.to !== '/seller/settings')
+                    .map((item) => ({
+                      path: item.to.slice('/seller/'.length),
+                      element: (
+                        <SectionPage
+                          title={item.label}
+                          area="Seller dashboard"
+                          homeTo="/seller"
+                          icon={item.icon}
+                        />
+                      ),
+                    })),
                 ],
               },
             ],

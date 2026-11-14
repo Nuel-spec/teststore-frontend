@@ -18,12 +18,22 @@ for (const area of ['Seller', 'Admin']) {
     for (const label of labels.slice(1)) {
       await navigation.getByRole('link', { name: label, exact: true }).click();
       await expect(
-        page.getByRole('heading', { level: 1, name: label, exact: true }),
+        page.getByRole('heading', {
+          level: 1,
+          name:
+            area === 'Seller' && label === 'Settings'
+              ? 'Store settings'
+              : label,
+          exact: true,
+        }),
       ).toBeVisible();
       await expect(
         page.getByRole('heading', {
           level: 2,
-          name: `Coming soon: ${label}`,
+          name:
+            area === 'Seller' && label === 'Settings'
+              ? 'Business profile'
+              : `Coming soon: ${label}`,
         }),
       ).toBeVisible();
       if (isMobile) {

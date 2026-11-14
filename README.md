@@ -8,6 +8,9 @@ quotes, order reservations and server-verified online payment/receipts. Other
 business sections retain coming-soon states. M06 adds known-order tracking and
 private company support messaging. Full customer order history remains blocked
 until the backend provides an owned order-list endpoint.
+M07 adds seller applications, approval status and read-only profile/verification/
+security settings. Identity collection and seller-profile editing are blocked by
+the current backend contracts.
 
 Use Node 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then
 `npm run dev`. The public API base defaults to `/`; Vite development proxies
@@ -18,8 +21,11 @@ separately. Endpoint paths retain `/api/v1`, so do not duplicate that prefix in
 Routes include `/`, `/shop`, `/categories`, `/categories/:slug`, `/products/:id`,
 `/basket`, `/checkout`, `/checkout/orders/:id`, `/orders`, `/orders/:id`,
 `/support`, `/support/:id`, account forms,
-`/seller` and `/admin`. Search, filters, sort and pagination are shareable URL
-state. Seller entry requires an approved seller record; admin requires the
+`/seller`, `/seller/apply`, `/seller/settings/profile`,
+`/seller/settings/verification`, `/seller/settings/security` and `/admin`.
+Search, filters, sort and pagination are shareable URL state. Seller operations
+require an approved seller record; authenticated applicants can open application
+and settings pages before approval. Admin requires the
 administrator role. Sessions stay in memory, so reload requires sign-in. Backend
 email delivery requires its separately configured email worker.
 
@@ -51,6 +57,14 @@ acceptance does not prove delivery/read status. After a lost create/send respons
 keep that conversation open and retry the same prepared request. Message IDs stay
 exact decimal strings, including values above JavaScript's safe integer range.
 
+Use **Sell on TestStore** to submit an individual or business application. Creation
+is not automatically retried; recover uncertain outcomes by refreshing the owned
+application. Manual approval is separate from identity verification. The current
+backend does not collect identity documents/numbers/biometrics, edit seller
+profiles or reopen rejected applications. Settings therefore show actual profile
+values and availability explanations. Security links to the existing email-token
+password-reset flow; there is no invented dedicated password-change API.
+
 ```sh
 npm run check
 npx playwright install chromium
@@ -65,7 +79,7 @@ CI installs Chromium with system dependencies and tests desktop/mobile layouts.
 | ---------------- | -------------------------------------------------------------- |
 | src/app          | Providers, store, typed hooks, route composition               |
 | src/areas        | Customer, seller, admin shells                                 |
-| src/features     | Auth, catalogue, baskets, checkout, order tracking and support |
+| src/features     | Auth, catalogue, checkout, orders, seller profiles and support |
 | src/shared       | API infrastructure, config, CSS tokens, UI primitives          |
 | src/test and e2e | Unit setup and browser smoke tests                             |
 | docs             | Architecture, audits, milestone records                        |
@@ -76,11 +90,11 @@ Read [architecture](docs/architecture.md), [design audit](docs/design-audit.md),
 [M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md),
 [M02 summary](docs/milestones/M02.md), [M03 summary](docs/milestones/M03.md),
 [M04 summary](docs/milestones/M04.md), [M05 summary](docs/milestones/M05.md),
-[M06 summary](docs/milestones/M06.md), and
+[M06 summary](docs/milestones/M06.md), [M07 summary](docs/milestones/M07.md), and
 [AGENTS.md](AGENTS.md).
 Local references are in `teststore/` and `api/`. Production hosting must rewrite
 SPA deep links to `index.html` and proxy API routes separately. Vite preview does
-not proxy the real backend. M06 requires human review before M07; never auto-merge.
+not proxy the real backend. M07 requires human review before M08; never auto-merge.
 
 The unimplemented dashboard business sections remain placeholders.
 Workspace sidebars become accessible modal navigation
