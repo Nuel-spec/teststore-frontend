@@ -30,7 +30,7 @@ export function StorefrontLayout() {
             <CategoryNavigation mobile />
             <div className="drawer-extra-links">
               <Link to="/shop">Browse products</Link>
-              <Link to="/orders">Your orders</Link>
+              <Link to="/orders">Track an order</Link>
               <Link to="/support">Help & support</Link>
               <Link to="/seller">Sell on TestStore</Link>
             </div>

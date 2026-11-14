@@ -27,6 +27,10 @@ export function StorefrontHomePage() {
             <Link className="button button--secondary" to="/categories">
               Browse categories
             </Link>
+            <Link className="button button--secondary" to="/orders">
+              <Icon name="truck" />
+              Track an order
+            </Link>
           </div>
         </div>
         <div className="hero-art" aria-hidden="true">

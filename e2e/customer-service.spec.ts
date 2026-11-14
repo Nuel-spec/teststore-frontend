@@ -163,7 +163,13 @@ test('message history uses exact decimal cursors across pages', async ({
 test('lookup validates keyboard input and reports missing history without invented orders', async ({
   page,
 }) => {
-  await page.goto('/orders');
+  await page.goto('/');
+  const trackOrder = page
+    .locator('.hero-actions')
+    .getByRole('link', { name: 'Track an order' });
+  await expect(trackOrder).toBeVisible();
+  await trackOrder.click();
+  await expect(page).toHaveURL('/orders');
   await expect(
     page.getByText(/Full order history is not available yet/),
   ).toBeVisible();
