@@ -137,3 +137,36 @@ test('signed-in header fits at 320px with a long account name', async ({
     ),
   ).toBe(true);
 });
+
+test('seller account approval controls access even when the user role is customer', async ({
+  page,
+}) => {
+  await page.goto('/seller/products');
+  await page.getByLabel('Email address').fill('seller@example.test');
+  await page
+    .getByLabel('Password', { exact: true })
+    .fill('Synthetic password 123!');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Products', exact: true }),
+  ).toBeVisible();
+  await page.route('**/api/v1/sellers/me/capabilities', (route) =>
+    route.fulfill({
+      json: {
+        data: {
+          sellerId: 'synthetic-seller',
+          status: 'pending',
+          canSell: false,
+        },
+      },
+    }),
+  );
+  await page.getByRole('link', { name: 'TestStore home' }).first().click();
+  await page
+    .getByRole('navigation', { name: 'For sellers' })
+    .getByRole('link', { name: 'Seller dashboard' })
+    .click();
+  await expect(
+    page.getByRole('heading', { name: 'Seller approval pending' }),
+  ).toBeVisible();
+});

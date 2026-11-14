@@ -45,13 +45,25 @@ export const test = base.extend({
               email: 'person@example.test',
               name: 'Test Customer',
               verified: true,
-              role: auth.startsWith('Bearer a')
-                ? 'administrator'
-                : auth.startsWith('Bearer s')
-                  ? 'seller'
-                  : 'customer',
+              role: auth.startsWith('Bearer a') ? 'administrator' : 'customer',
             },
           },
+        });
+      }
+      if (path === '/api/v1/sellers/me/capabilities') {
+        if (route.request().headers().authorization?.startsWith('Bearer s'))
+          return route.fulfill({
+            json: {
+              data: {
+                sellerId: 'synthetic-seller',
+                status: 'approved',
+                canSell: true,
+              },
+            },
+          });
+        return route.fulfill({
+          status: 404,
+          json: { error: { code: 'NOT_FOUND' } },
         });
       }
       if (

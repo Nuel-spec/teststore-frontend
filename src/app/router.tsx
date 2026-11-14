@@ -12,6 +12,7 @@ import { SectionPage } from '../shared/ui/section-page';
 import { NotFound, RouteError } from '../shared/ui/route-fallbacks';
 import { AuthPage, RequireRole } from '../features/auth';
 import { SessionBoundary } from './session-boundary';
+import { RequireSellerApproval } from '../features/seller-access';
 
 export const routes: RouteObject[] = [
   {
@@ -52,29 +53,37 @@ export const routes: RouteObject[] = [
         ],
       },
       {
-        element: <RequireRole role="seller" />,
+        element: <RequireRole role={['customer', 'seller']} />,
         children: [
           {
-            path: '/seller',
-            element: <SellerLayout />,
+            element: <RequireSellerApproval />,
             children: [
               {
-                index: true,
-                element: (
-                  <WorkspaceOverview area="Seller" items={sellerNavigation} />
-                ),
+                path: '/seller',
+                element: <SellerLayout />,
+                children: [
+                  {
+                    index: true,
+                    element: (
+                      <WorkspaceOverview
+                        area="Seller"
+                        items={sellerNavigation}
+                      />
+                    ),
+                  },
+                  ...sellerNavigation.slice(1).map((item) => ({
+                    path: item.to.slice('/seller/'.length),
+                    element: (
+                      <SectionPage
+                        title={item.label}
+                        area="Seller dashboard"
+                        homeTo="/seller"
+                        icon={item.icon}
+                      />
+                    ),
+                  })),
+                ],
               },
-              ...sellerNavigation.slice(1).map((item) => ({
-                path: item.to.slice('/seller/'.length),
-                element: (
-                  <SectionPage
-                    title={item.label}
-                    area="Seller dashboard"
-                    homeTo="/seller"
-                    icon={item.icon}
-                  />
-                ),
-              })),
             ],
           },
         ],

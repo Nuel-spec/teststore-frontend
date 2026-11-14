@@ -3,6 +3,18 @@ import { setupServer } from 'msw/node';
 import { mockTokens, mockUser } from './auth-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/sellers/me/capabilities', () =>
+    HttpResponse.json({
+      data: {
+        sellerId: 'synthetic-seller',
+        status: 'approved',
+        canSell: true,
+        identityStatus: 'not_started',
+        identityVerified: false,
+        verificationEnabled: false,
+      },
+    }),
+  ),
   http.post('*/api/v1/auth/login', async ({ request }) => {
     const body: unknown = await request.json();
     const email =

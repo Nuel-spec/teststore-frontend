@@ -107,7 +107,10 @@ No automatic refresh-token retry is safe under that contract.
 
 Full page reloads intentionally require sign-in. Durable browser sessions need
 an approved server-side/BFF solution; backend cookies are not supported. Seller
-routes require `seller`, admin routes require `administrator`; other staff roles
+entry accepts `customer` or `seller`, then requires an approved seller record
+with `canSell: true` from `/api/v1/sellers/me/capabilities`. The backend preserves
+the customer role on seller approval; a global role alone does not establish
+selling eligibility. Admin routes require `administrator`; other staff roles
 do not acquire admin access by inference. Frontend guards control navigation;
 the backend remains responsible for all actual authorization.
 

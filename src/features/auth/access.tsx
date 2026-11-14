@@ -4,7 +4,11 @@ import { PageTitle } from '../../shared/ui/page-title';
 import type { User } from './contracts';
 import { authApi } from './api';
 
-export function RequireRole({ role }: { role: User['role'] }) {
+export function RequireRole({
+  role,
+}: {
+  role: User['role'] | readonly User['role'][];
+}) {
   const session = useSession();
   const me = authApi.useMeQuery(undefined, {
     skip: !session.user,
@@ -26,7 +30,11 @@ export function RequireRole({ role }: { role: User['role'] }) {
         to={`/login?returnTo=${encodeURIComponent(location.pathname + location.search + location.hash)}`}
       />
     );
-  if (session.user.role !== role)
+  if (
+    !(typeof role === 'string'
+      ? session.user.role === role
+      : role.includes(session.user.role))
+  )
     return (
       <main className="page">
         <PageTitle title="Access denied" />
