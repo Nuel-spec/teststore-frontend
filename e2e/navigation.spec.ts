@@ -1,11 +1,11 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, openPath } from './fixtures';
 
 for (const area of ['Seller', 'Admin']) {
   test(`${area} navigation reaches every section`, async ({
     page,
     isMobile,
   }) => {
-    await page.goto(`/${area.toLowerCase()}`);
+    await openPath(page, `/${area.toLowerCase()}`);
     const trigger = page.getByRole('button', {
       name: `Open ${area.toLowerCase()} navigation`,
     });
@@ -47,7 +47,7 @@ test('mobile drawer traps focus, supports Escape, restores focus and scrolling',
   isMobile,
 }) => {
   test.skip(!isMobile, 'Drawer is a narrow-screen interaction.');
-  await page.goto('/admin');
+  await openPath(page, '/admin');
   const trigger = page.getByRole('button', { name: 'Open admin navigation' });
   await trigger.click();
   const drawer = page.getByRole('dialog', { name: 'admin navigation' });
@@ -99,7 +99,7 @@ test('resizing to desktop closes the drawer and restores scrolling', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto('/seller');
+  await openPath(page, '/seller');
   await page.getByRole('button', { name: 'Open seller navigation' }).click();
   await expect(page.getByRole('dialog')).toBeVisible();
   await page.setViewportSize({ width: 1280, height: 800 });
@@ -114,7 +114,7 @@ for (const path of ['/', '/seller/products', '/admin/orders']) {
   test(`layout fits at 320px and tablet widths: ${path}`, async ({ page }) => {
     for (const width of [320, 768]) {
       await page.setViewportSize({ width, height: 900 });
-      await page.goto(path);
+      await openPath(page, path);
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -126,7 +126,7 @@ for (const path of ['/', '/seller/products', '/admin/orders']) {
 }
 
 test('keyboard skip link reaches the main landmark', async ({ page }) => {
-  await page.goto('/seller');
+  await page.goto('/');
   await page.keyboard.press('Tab');
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),

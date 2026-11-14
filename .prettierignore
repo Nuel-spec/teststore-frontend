@@ -4,5 +4,7 @@ coverage
 playwright-report
 test-results
 package-lock.json
-api
-teststore
+/api
+/teststore
+# Supplied execution reference; preserve the user's untracked original.
+TestStore_Codex_Milestone_Prompts.md

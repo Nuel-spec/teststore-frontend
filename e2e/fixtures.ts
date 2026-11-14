@@ -1,0 +1,134 @@
+import { test as base, expect } from '@playwright/test';
+import type { Page } from '@playwright/test';
+
+export const test = base.extend({
+  page: async ({ page }, use) => {
+    // Every API request is intercepted: browser tests never reach a real backend.
+    await page.route('**/api/v1/**', async (route) => {
+      const path = new URL(route.request().url()).pathname;
+      const body: unknown = route.request().postDataJSON();
+      const email =
+        typeof body === 'object' &&
+        body !== null &&
+        'email' in body &&
+        typeof body.email === 'string'
+          ? body.email
+          : '';
+      if (path === '/api/v1/auth/login') {
+        const prefix = email.startsWith('admin')
+          ? 'a'
+          : email.startsWith('seller')
+            ? 's'
+            : 'c';
+        return route.fulfill({
+          json: {
+            data: {
+              accessToken: prefix.repeat(43),
+              refreshToken: 'r'.repeat(43),
+              tokenType: 'Bearer',
+              expiresIn: 900,
+            },
+          },
+        });
+      }
+      if (path === '/api/v1/me') {
+        const auth = route.request().headers().authorization;
+        if (!auth)
+          return route.fulfill({
+            status: 401,
+            json: { error: { code: 'UNAUTHENTICATED' } },
+          });
+        return route.fulfill({
+          json: {
+            data: {
+              id: 'synthetic-user',
+              email: 'person@example.test',
+              name: 'Test Customer',
+              verified: true,
+              role: auth.startsWith('Bearer a') ? 'administrator' : 'customer',
+            },
+          },
+        });
+      }
+      if (path === '/api/v1/sellers/me/capabilities') {
+        if (route.request().headers().authorization?.startsWith('Bearer s'))
+          return route.fulfill({
+            json: {
+              data: {
+                sellerId: 'synthetic-seller',
+                status: 'approved',
+                canSell: true,
+              },
+            },
+          });
+        return route.fulfill({
+          status: 404,
+          json: { error: { code: 'NOT_FOUND' } },
+        });
+      }
+      if (
+        [
+          '/api/v1/auth/logout',
+          '/api/v1/auth/verify-email',
+          '/api/v1/auth/password/reset',
+        ].includes(path)
+      )
+        return route.fulfill({ status: 204 });
+      if (path === '/api/v1/auth/register')
+        return route.fulfill({
+          status: 201,
+          json: {
+            data: {
+              id: 'synthetic-user',
+              email: 'person@example.test',
+              name: 'Customer',
+              role: 'customer',
+              verified: false,
+            },
+          },
+        });
+      if (
+        [
+          '/api/v1/auth/password/forgot',
+          '/api/v1/auth/verification/request',
+        ].includes(path)
+      )
+        return route.fulfill({
+          status: 202,
+          json: { data: { status: 'accepted' } },
+        });
+      return route.fulfill({
+        status: 501,
+        json: { error: { code: 'UNMOCKED_TEST_REQUEST' } },
+      });
+    });
+    await use(page);
+  },
+});
+export { expect };
+
+export async function openPath(page: Page, path: string) {
+  await page.goto(path);
+  if (!/^\/(seller|admin)(\/|$)/.test(path)) return;
+  await page
+    .getByLabel('Email address')
+    .fill(`${path.startsWith('/admin') ? 'admin' : 'seller'}@example.test`);
+  await page
+    .getByLabel('Password', { exact: true })
+    .fill('Synthetic password 123!');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL(path);
+}
+
+export async function signIn(
+  page: Page,
+  role: 'customer' | 'seller' | 'admin',
+) {
+  await page.goto('/login');
+  await page.getByLabel('Email address').fill(`${role}@example.test`);
+  await page
+    .getByLabel('Password', { exact: true })
+    .fill('Synthetic password 123!');
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+  await expect(page).toHaveURL('/');
+}

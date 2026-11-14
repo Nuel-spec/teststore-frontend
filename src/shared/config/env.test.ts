@@ -1,7 +1,7 @@
 import { environmentSchema } from './env';
 
 it('uses a safe local placeholder when the API origin is not configured', () => {
-  expect(environmentSchema.parse({}).VITE_API_BASE_URL).toBe('/api');
+  expect(environmentSchema.parse({}).VITE_API_BASE_URL).toBe('/');
 });
 
 it.each(['https://api.example.com', '/api', 'http://localhost:3000'])(

@@ -3,13 +3,16 @@ import { Brand } from './brand';
 import { NavigationDrawer } from './navigation-drawer';
 import { WorkspaceNavigation } from './workspace-navigation';
 import type { NavigationItem } from './workspace-navigation';
+import type { ReactNode } from 'react';
 
 export function WorkspaceLayout({
   area,
   items,
+  account,
 }: {
   area: 'Seller' | 'Admin';
   items: readonly NavigationItem[];
+  account?: ReactNode;
 }) {
   return (
     <div className="workspace-root">
@@ -32,6 +35,7 @@ export function WorkspaceLayout({
               <span>TestStore marketplace</span>
             </div>
           </div>
+          {account}
         </aside>
         <div className="workspace-body">
           <header className="workspace-header">
@@ -44,6 +48,7 @@ export function WorkspaceLayout({
             </NavigationDrawer>
             <Brand />
             <span>{area} workspace</span>
+            {account}
           </header>
           <main id="main-content" tabIndex={-1}>
             <Outlet />

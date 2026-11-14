@@ -1,5 +1,24 @@
 # API audit
 
+## M02 contract resolution (2026-11-14)
+
+The user confirmed the collection is authoritative and supplied local backend
+source at `C:/xampp/htdocs/legit-backend-development`. Its implemented router,
+service, B02 API documentation and authentication decision at `3b14e4f` resolve
+the historical ambiguities below. All auth routes are under `/api/v1`; there
+is no unversioned login alias. `/me` requires bearer authorization; logout is
+POST without a body and returns 204. Verification resend exists at
+`/api/v1/auth/verification/request`. Source establishes input rules, errors,
+token rotation and role values. See ADR 009–010 and `milestones/M02.md`.
+
+The local API health endpoint returned 200. The Vite development proxy forwarded
+an unauthenticated `/api/v1/me` request and returned the expected 401
+`UNAUTHENTICATED`. No real account was created, modified, or authenticated during
+frontend verification; authenticated flows use sanitized mocks. Email delivery,
+production hosting and durable browser sessions remain release dependencies.
+
+## Historical M00 findings
+
 The [published Postman page](https://documenter.getpostman.com/view/57990507/2sBYHVxfN2)
 could not be read through the browsing tool. The existing supplied export,
 `api/legit_hair_dev.postman_collection.json`, provides inspectable requests and
