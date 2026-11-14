@@ -402,6 +402,11 @@ export function BasketPage() {
                   Refresh basket
                 </Button>
                 <Link to="/shop">Continue shopping</Link>
+                {basket.canQuote && !query.isFetching && (
+                  <Link className="button button--primary" to="/checkout">
+                    Proceed to checkout
+                  </Link>
+                )}
               </aside>
             </div>
           )}

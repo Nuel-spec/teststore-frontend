@@ -218,3 +218,63 @@ retry instead of silently changing owners. New pathname navigation scrolls to th
 top and focuses the main landmark. Query-only changes and POP navigation preserve
 their own position behavior; this prevents entering a detail/basket page halfway
 down the previous listing.
+
+## ADR 014: M05 quotes, order reservations and payment authority
+
+M04 was explicitly approved and PR #6 merged at `89af114`; M05 starts from that
+approved main. The checkout feature injects verified B02 address, B05 quote,
+B06 order and B07 payment endpoints into the existing RTK Query service.
+The storefront area owns a minimal branded checkout shell matching the reference
+checkout header; business forms and summaries remain in the checkout feature.
+The backend source and its API documents are authoritative, not raw collection
+examples. Saved addresses are optional: a typed one-off delivery address is sent
+with the quote, while configured pickup omits it entirely. Address creation is
+explicit and non-idempotent; it is not automatically retried after uncertainty.
+
+All displayed final totals, fulfilment snapshots, stock holds, expiry and payment
+state come from the server. Quote creation does not reserve stock. Order creation
+atomically revalidates the quote and reserves stock; the UI always GETs that order
+after creation/replay because creation receipts are historical. COD is disabled.
+Uncertain quote/order requests freeze their prepared body/key for explicit retry.
+Payment initialization uses one per-order key in store-local memory; uncertain
+responses do not generate another key/reference or imply a second charge.
+Verification is explicit to respect the backend's shared 30-attempt rate limit.
+Callback reference fields only populate verification input; callback status never
+changes payment state. Only a fresh backend paid order can expose receipt access.
+Closed orders can still reconcile a reference for late-payment review. Cancellation
+is deliberate, versioned and followed by a fresh read, even after failure.
+
+## ADR 015: Guest checkout isolation and provider handoff
+
+App composes a store-local checkout credential vault, containing guest order
+secrets and payment operation keys only. Remote order/payment/receipt state lives
+only in RTK Query. Guest order creation uses the basket secret; subsequent order,
+payment and receipt requests exclusively use X-Order-Token. Transport suppresses
+Bearer and bearer-refresh handling for either guest credential header. No tracking
+secret reaches Redux arguments/results, URLs, browser storage, logs or fixtures
+containing real accounts. Parsing errors are sanitized before returning to Redux.
+The non-secret `guest=1` URL flag selects guest routing, even when signed in.
+Account changes clear customer keys and reset API caches; local flows remount by
+owner. Guest credentials remain usable independently within the same app store.
+
+Hosted checkout opens in a separate tab so the original memory-only guest session
+survives. Only HTTPS checkout.paystack.com URLs without credentials/ports are
+rendered; fake and unrelated URLs cannot become payment links. No card fields or
+provider secrets exist in the frontend. Fake and Paystack test responses/receipts
+are explicitly labeled, including direct recovery of a paid order.
+
+Full reload still ends guest access and customer authentication. Signed-in buyers
+can recover their server order by URL after re-login and manually verify a retained
+reference. Payment initialization keys are not durable: after reload a new key may
+conflict with the existing intent. Do not bypass this with another payment or
+localStorage. Durable checkout recovery requires reviewed server-side session/key
+support. Keep an uncertain checkout open; prepared quote/order requests are local
+to that mounted checkout and lost on navigation/reload. Production readiness still
+requires actual Paystack sandbox acceptance, callback configuration, supervised
+workers/webhooks and commercial delivery/address review.
+
+Vitest keeps per-file isolation but caps concurrent jsdom/coverage workers at two.
+Nine simultaneous environments caused an existing catalogue assertion to miss its
+deadline on this machine. Bounded concurrency avoids resource contention without
+changing that test, its assertions or its deadline. The two long checkout journeys
+have explicit 15-second deadlines; shorter tests retain the standard deadline.

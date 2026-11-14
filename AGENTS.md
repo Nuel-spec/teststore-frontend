@@ -2,11 +2,11 @@
 
 ## Scope
 
-Implement only the active milestone. M00–M03 were merged and approved. M04 covers
-product details and cart: galleries, quantity/availability, verified basket
-creation/reads/writes/removal and explicit guest merge. Checkout/payments and
-seller/admin business features remain outside M04. Never begin M05 until M04 is
-reviewed and explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00–M04 were merged and approved. M05 covers
+checkout, address entry/selection, delivery quotes, order reservations and verified
+online payments/receipts. Seller/admin business features, customer order history
+and messaging remain outside M05. Never begin M06 until M05 is reviewed and
+explicitly approved. Never merge a PR automatically.
 
 ## Architecture and development
 
