@@ -1,12 +1,32 @@
 import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import { env } from '../config/env';
 import { BearerCredentials } from './bearer-credentials';
+import type { FetchArgs } from '@reduxjs/toolkit/query';
+
+function guestHeaders(headers: FetchArgs['headers']) {
+  if (headers instanceof Headers) return headers.has('X-Guest-Token');
+  if (Array.isArray(headers))
+    return headers.some(
+      ([key, value]) =>
+        value !== undefined && key?.toLowerCase() === 'x-guest-token',
+    );
+  return headers
+    ? Object.entries(headers).some(
+        ([key, value]) =>
+          value !== undefined && key.toLowerCase() === 'x-guest-token',
+      )
+    : false;
+}
 
 export const rawBaseQuery = fetchBaseQuery({
   baseUrl: env.VITE_API_BASE_URL,
   timeout: 15000,
   prepareHeaders(headers, { extra }) {
-    if (extra instanceof BearerCredentials && extra.accessToken) {
+    if (
+      !headers.has('X-Guest-Token') &&
+      extra instanceof BearerCredentials &&
+      extra.accessToken
+    ) {
       headers.set('Authorization', `Bearer ${extra.accessToken}`);
     }
     return headers;
@@ -15,7 +35,8 @@ export const rawBaseQuery = fetchBaseQuery({
 
 export const baseApi = createApi({
   reducerPath: 'api',
-  baseQuery: async (args, api, options) => {
+  baseQuery: async (args: string | FetchArgs, api, options) => {
+    const guestRequest = typeof args !== 'string' && guestHeaders(args.headers);
     const credentials = api.extra;
     const revision =
       credentials instanceof BearerCredentials
@@ -28,6 +49,7 @@ export const baseApi = createApi({
     let result = await rawBaseQuery(args, api, options);
     if (
       result.error?.status === 401 &&
+      !guestRequest &&
       credentials instanceof BearerCredentials &&
       credentials.revision === revision &&
       credentials.accessToken

@@ -1,5 +1,34 @@
 # API audit
 
+## M04 product and basket contracts (2026-11-14)
+
+Verified implemented catalogue and basket routers, validators, services and B05
+API documentation. Product GET `/api/v1/products/:id` supplies validated detail
+and image metadata; 404 means unavailable. Descriptive size/colour are not
+selectable variants. Basket identity POST `/api/v1/baskets` takes exactly `{}`:
+customer identity is idempotent, guest identity returns a one-time secret.
+GET `/baskets/:id` returns current version, items, prices/availability, nullable
+itemsSubtotalMinor and canQuote. It does not silently acknowledge changed prices.
+
+POST `/baskets/items` sends absolute quantity, expectedVersion and
+expectedPriceMinor. DELETE `/baskets/:id/items/:productId` sends expectedVersion.
+POST `/baskets/merge` uses the authenticated customer's and source guest's versions
+plus guestToken in JSON. These writes require Idempotency-Key; conflicts include
+PRICE_CHANGED, PRODUCT_UNAVAILABLE, STALE_BASKET_VERSION and BASKET_LIMIT_EXCEEDED.
+Ownership errors, rate limits, consumed guests and uncertain outcomes have explicit
+UI recovery. Guest reads/writes use X-Guest-Token without Bearer; merge uses Bearer
+without a guest header. Scope labels are client cache routing, never user-ID body
+overrides. Only customer accounts own customer baskets, including approved sellers
+whose account remains customer.
+
+No checkout/quote/payment endpoint is implemented here. Customer basket durability
+is server-backed; guest credentials stay in memory and reload loses access unless
+the user first signs in and explicitly transfers items. See ADR 012–013 and M04.
+Public read-only local listing/detail checks returned 200 with the documented NGN,
+stock and image fields. No real basket or account mutation was executed by tests;
+authenticated and guest write/merge evidence remains isolated mock integration
+coverage pending the user's manual local acceptance.
+
 ## M03 public catalogue integration (2026-11-14)
 
 Verified backend B04 router/validation/service/repository and API documentation.

@@ -6,6 +6,7 @@ import { CategoryNavigation } from './category-navigation';
 import './storefront.css';
 import { AccountControl } from '../../features/auth';
 import { CatalogueSearch } from '../../features/catalogue';
+import { BasketLink } from '../../features/basket';
 
 export function StorefrontLayout() {
   return (
@@ -36,6 +37,7 @@ export function StorefrontLayout() {
           <Brand />
           <CatalogueSearch />
           <AccountControl />
+          <BasketLink />
           <div className="delivery-location">
             <Icon name="pin" />
             <div>

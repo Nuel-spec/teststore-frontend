@@ -5,6 +5,8 @@ export type Session = {
   notice: string;
   user: User | undefined;
   pending: boolean;
+  accountUnavailable: boolean;
+  retryAccount: () => void;
   login: (input: LoginInput) => Promise<void>;
   logout: () => Promise<void>;
 };

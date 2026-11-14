@@ -1,7 +1,7 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { mockTokens, mockUser } from './auth-fixtures';
-import { mockCategories } from './catalogue-fixtures';
+import { mockCategories, mockProduct } from './catalogue-fixtures';
 
 export const server = setupServer(
   http.get('*/api/v1/categories', () =>
@@ -19,7 +19,7 @@ export const server = setupServer(
     });
   }),
   http.get('*/api/v1/products/:id', () =>
-    HttpResponse.json({ data: { images: [] } }),
+    HttpResponse.json({ data: { ...mockProduct, images: [] } }),
   ),
   http.get('*/api/v1/sellers/me/capabilities', () =>
     HttpResponse.json({

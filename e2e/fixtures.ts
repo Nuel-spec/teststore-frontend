@@ -1,6 +1,6 @@
 import { test as base, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
-import { mockCategories } from '../src/test/catalogue-fixtures';
+import { mockCategories, mockProduct } from '../src/test/catalogue-fixtures';
 
 export const test = base.extend({
   page: async ({ page }, use) => {
@@ -23,7 +23,9 @@ export const test = base.extend({
         });
       }
       if (/^\/api\/v1\/products\/[^/]+$/.test(path))
-        return route.fulfill({ json: { data: { images: [] } } });
+        return route.fulfill({
+          json: { data: { ...mockProduct, images: [] } },
+        });
       const body: unknown = route.request().postDataJSON();
       const email =
         typeof body === 'object' &&
