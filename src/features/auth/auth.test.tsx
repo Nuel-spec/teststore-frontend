@@ -214,3 +214,30 @@ it('shows an expired reset-token error without creating a session', async () => 
   );
   expect(store.credentials.accessToken).toBeUndefined();
 });
+
+it('does not retain partial authentication tokens in a malformed-response error', async () => {
+  const token = 't'.repeat(43);
+  server.use(
+    http.post(
+      '*/api/v1/auth/login',
+      () =>
+        new HttpResponse(`{"data":{"accessToken":"${token}"`, {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        }),
+    ),
+  );
+  const store = createAppStore();
+  await expect(
+    store
+      .dispatch(
+        authApi.endpoints.login.initiate({
+          email: 'customer@example.test',
+          password: 'Synthetic password 123!',
+        }),
+      )
+      .unwrap(),
+  ).rejects.toBeDefined();
+  expect(JSON.stringify(store.getState())).not.toContain(token);
+  expect(store.credentials.accessToken).toBeUndefined();
+});

@@ -1,10 +1,12 @@
-import { useState } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { Outlet } from 'react-router-dom';
 import { authApi, SessionContext } from '../features/auth';
 import { useAppStore } from './hooks';
+import { NavigationFocus } from './navigation-focus';
 
 export function SessionBoundary() {
   const store = useAppStore();
+  useSyncExternalStore(store.credentials.subscribe, store.credentials.snapshot);
   const [active, setActive] = useState(() =>
     Boolean(store.credentials.accessToken),
   );
@@ -13,19 +15,32 @@ export function SessionBoundary() {
   const [loginRequest] = authApi.useLoginMutation();
   const [logoutRequest] = authApi.useLogoutMutation();
   const [getMe] = authApi.useLazyMeQuery();
+  const hasSession = active && Boolean(store.credentials.accessToken);
   const me = authApi.useMeQuery(undefined, {
-    skip: !active,
+    skip: !hasSession,
     refetchOnFocus: true,
     refetchOnReconnect: true,
   });
-  const user = active && !me.isError ? me.data : undefined;
+  const user = hasSession && !me.isError ? me.data : undefined;
   return (
     <SessionContext.Provider
       value={{
         user,
-        notice,
-        pending: busy || (active && me.isLoading),
+        notice:
+          notice ||
+          (hasSession && me.isError
+            ? 'We could not verify your account. Check your connection and try again.'
+            : '') ||
+          (active && !hasSession
+            ? 'Your session has ended. Please sign in again.'
+            : ''),
+        pending: busy || (hasSession && me.isLoading),
+        accountUnavailable: hasSession && me.isError,
+        retryAccount: () => {
+          void me.refetch();
+        },
         async login(input) {
+          store.credentials.basket.clearCustomers();
           setNotice('');
           setBusy(true);
           setActive(false);
@@ -54,12 +69,14 @@ export function SessionBoundary() {
           } finally {
             store.credentials.clear();
             setActive(false);
+            store.credentials.basket.clearCustomers();
             store.dispatch(authApi.util.resetApiState());
             setBusy(false);
           }
         },
       }}
     >
+      <NavigationFocus />
       <Outlet />
     </SessionContext.Provider>
   );

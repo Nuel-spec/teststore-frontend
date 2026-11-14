@@ -13,6 +13,8 @@ import { NotFound, RouteError } from '../shared/ui/route-fallbacks';
 import { AuthPage, RequireRole } from '../features/auth';
 import { SessionBoundary } from './session-boundary';
 import { RequireSellerApproval } from '../features/seller-access';
+import { ProductPage } from '../features/product';
+import { BasketPage } from '../features/basket';
 
 export const routes: RouteObject[] = [
   {
@@ -41,6 +43,8 @@ export const routes: RouteObject[] = [
             element: <StorefrontHomePage />,
           },
           { path: 'shop', element: <CataloguePage /> },
+          { path: 'products/:id', element: <ProductPage /> },
+          { path: 'basket', element: <BasketPage /> },
           { path: 'categories', element: <CategoriesPage /> },
           { path: 'categories/:slug', element: <CataloguePage /> },
           ...[{ label: 'Help & support', to: '/support' }].map((item) => ({

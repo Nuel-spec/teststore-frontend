@@ -163,3 +163,58 @@ loading/failure placeholders. This avoids invented IDs and offscreen metadata
 requests, but still creates extra reads for visible cards; backend thumbnail
 references are a performance follow-up before scaling. No reference screenshots
 or fabricated product photographs are embedded in the application.
+
+## ADR 012: M04 product details and backend baskets
+
+M03 was explicitly accepted and merged. M04 uses the implemented B04/B05 routes,
+validators, services and API documentation, not guessed collection examples.
+Product DTOs expose images, descriptive colour/size metadata, price and stock;
+there is no selectable-variant contract. Product detail and basket are separate
+feature modules with small public exports. The single RTK Query API owns product
+and basket server state, including versions, prices, availability and subtotals.
+
+App composes per-store basket credential routing alongside bearer credentials.
+The basket vault holds only IDs, a one-time guest secret and creation coordination;
+it does not duplicate basket contents or versions. Customer basket identity is
+obtained with the documented idempotent POST and survives across authenticated
+visits on the server. Guest identity creation is serialized and never automatically
+retried; a lost creation response cannot recover its secret. An empty guest basket
+page does not create a backend basket until the user adds something.
+
+Guest credentials remain in memory under the approved browser-session policy.
+Reload ends guest access; the UI explains this and offers sign-in followed by an
+explicit transfer. Durable guest access needs a reviewed server-side integration
+and backend retention policy. No guest/access/refresh token is written to browser
+storage, Redux results, URLs, fixtures or logs. Malformed creation errors are
+redacted before entering Redux because a partial response can contain its secret.
+Only synthetic tokens/images are used in automated fixtures.
+
+Guest requests suppress bearer headers and bypass bearer refresh/revocation on
+guest failure. Transfer uses customer bearer authorization with the guest secret
+assembled privately in its JSON body, never in Redux mutation arguments. Guest
+items can be inspected and corrected before transfer without mixing credentials.
+Login/logout clear customer routing and reset API state; revision checks prevent
+late identity responses restoring an obsolete customer context.
+
+## ADR 013: Basket intent, recovery and account lifecycle
+
+Add reads the current basket and converts the selected increment into the absolute
+quantity required by the backend. Set/remove/merge send expected versions and a
+fresh Idempotency-Key for each new intent. Prepared requests are retained locally
+after uncertain outcomes; explicit retry reuses the exact body/key instead of
+recomputing quantities against a possibly committed result. No optimistic subtotal,
+stock reservation, automatic merge or blind mutation retry is introduced.
+
+Definitive conflicts refetch server state and require a newly intended action.
+Changed prices require explicit acceptance; price acceptance can include a reduced
+quantity when stock also changed. Hidden/unavailable items disclose no name/price
+and remain removable. Subtotals come from the server; canQuote is only a current
+eligibility snapshot, not permission to skip M05 checkout revalidation.
+
+Transport credential revocation notifies app session composition so an expired
+private request cannot leave a stale signed-in UI. A failed profile lookup is
+distinguished from a real guest session: basket actions pause and offer account
+retry instead of silently changing owners. New pathname navigation scrolls to the
+top and focuses the main landmark. Query-only changes and POP navigation preserve
+their own position behavior; this prevents entering a detail/basket page halfway
+down the previous listing.

@@ -1,0 +1,146 @@
+.basket-page {
+  padding-block: 40px 64px;
+}
+.basket-link {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.basket-session-note {
+  padding: 16px;
+  background: var(--color-mint);
+  border-radius: var(--radius-small);
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.basket-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+.basket-items {
+  display: grid;
+  gap: 16px;
+}
+.basket-item,
+.basket-summary,
+.basket-merge,
+.basket-empty {
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+  overflow-wrap: anywhere;
+}
+.basket-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(180px, 250px);
+  gap: 20px;
+}
+.basket-item h2 {
+  font-size: 1.1rem;
+}
+.basket-item p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.basket-item > [role='alert'],
+.basket-item > .basket-actions {
+  grid-column: 1 / -1;
+}
+.basket-quantity {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.basket-quantity .field {
+  min-width: 0;
+}
+.basket-quantity label {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.basket-summary h2,
+.basket-merge h2 {
+  font-size: 1.2rem;
+}
+.basket-summary dl {
+  display: grid;
+  gap: 12px;
+}
+.basket-summary dd {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.3rem;
+}
+.basket-summary p {
+  font-size: 0.8rem;
+  line-height: 1.6;
+}
+.basket-summary > a {
+  display: block;
+  padding-top: 20px;
+}
+.basket-merge {
+  background: var(--color-mint);
+  margin-bottom: 24px;
+}
+.basket-merge p {
+  line-height: 1.6;
+  font-size: 0.85rem;
+}
+.basket-guest-preview {
+  margin-block: 20px;
+}
+.basket-guest-preview > summary {
+  cursor: pointer;
+  min-height: 44px;
+  padding-block: 12px;
+  font-weight: 600;
+}
+.basket-empty {
+  text-align: center;
+  padding-block: 60px;
+}
+.basket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-block: 16px;
+}
+.basket-price-notice {
+  padding: 16px;
+  background: var(--color-mint);
+  border-radius: var(--radius-small);
+}
+.add-to-basket form {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  gap: 16px;
+  align-items: end;
+}
+.add-to-basket form > .button {
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .basket-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  .basket-item,
+  .add-to-basket form {
+    grid-template-columns: 1fr;
+  }
+  .basket-page {
+    padding-block: 28px 40px;
+  }
+  .basket-item,
+  .basket-summary {
+    padding: 18px;
+  }
+}

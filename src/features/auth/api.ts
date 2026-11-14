@@ -21,7 +21,13 @@ export const authApi = baseApi.injectEndpoints({
           api,
           {},
         );
-        if (result.error) return { error: result.error };
+        if (result.error)
+          return {
+            error:
+              result.error.status === 'PARSING_ERROR'
+                ? invalidResponse
+                : result.error,
+          };
         // Token pairs never enter mutation results, Redux state, or DevTools.
         if (!session.install(result.data)) return { error: invalidResponse };
         return { data: null };

@@ -2,11 +2,11 @@
 
 ## Scope
 
-Implement only the active milestone. M00, M01 and M02 were merged and approved.
-M03 covers storefront discovery and catalogue: live categories, listings, search,
-filters, pagination and responsive UI states. Product details/cart belong to M04;
-checkout and seller/admin business features remain outside M03. Never begin M04
-until M03 is reviewed and explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00–M03 were merged and approved. M04 covers
+product details and cart: galleries, quantity/availability, verified basket
+creation/reads/writes/removal and explicit guest merge. Checkout/payments and
+seller/admin business features remain outside M04. Never begin M05 until M04 is
+reviewed and explicitly approved. Never merge a PR automatically.
 
 ## Architecture and development
 

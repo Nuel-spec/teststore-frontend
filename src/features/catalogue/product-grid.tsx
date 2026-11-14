@@ -4,6 +4,7 @@ import { Icon } from '../../shared/ui/icon';
 import { catalogueApi } from './api';
 import { displayPrice } from './contracts';
 import type { Product } from './contracts';
+import { Link } from 'react-router-dom';
 
 function ProductMedia({ product }: { product: Product }) {
   const element = useRef<HTMLDivElement>(null);
@@ -56,14 +57,21 @@ export function ProductGrid({ products }: { products: readonly Product[] }) {
     <div className="product-grid">
       {products.map((product) => (
         <article key={product.id} className="product-card">
-          <ProductMedia product={product} />
+          <Link
+            to={`/products/${product.id}`}
+            aria-label={`View ${product.name}`}
+          >
+            <ProductMedia product={product} />
+          </Link>
           <div className="product-card-copy">
             <p className="eyebrow">
               {product.ownerType === 'company'
                 ? 'TestStore'
                 : 'Independent seller'}
             </p>
-            <h3>{product.name}</h3>
+            <h3>
+              <Link to={`/products/${product.id}`}>{product.name}</Link>
+            </h3>
             <p>
               {product.brand} · {product.colour} · {product.sizeMetadata}
             </p>
