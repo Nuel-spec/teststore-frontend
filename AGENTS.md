@@ -2,11 +2,12 @@
 
 ## Scope
 
-Implement only the active milestone. M00–M05 were merged and approved. M06 covers
-customer order details/tracking and support messaging; full order history is
-blocked until a verified customer listing endpoint exists. Seller/admin business
-features, returns/refund mutations and marketing remain outside M06. Never begin
-M07 until M06 is reviewed and explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00–M06 were merged and approved. M07 covers
+seller applications, owned profile/status reads, verification availability and
+account-security entry points. Identity collection/uploads and profile edits are
+blocked by the current backend contracts. Seller catalogue, financial and admin
+business features remain outside M07. Never begin M08 until M07 is reviewed and
+explicitly approved. Never merge a PR automatically.
 
 ## Architecture and development
 

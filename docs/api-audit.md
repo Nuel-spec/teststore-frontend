@@ -1,5 +1,34 @@
 # API audit
 
+## M07 seller application/profile/settings (2026-11-14)
+
+Inspected implemented `sellers/router.ts`, service/repository and B03 API document,
+plus B02 account/reset routes. No collection, seeding or identity provider was run.
+
+| Operation         | Verified contract                                                                                                                                                          |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Apply             | POST `/api/v1/sellers`, current verified customer/seller bearer; individual sellerType/displayName/phone or business plus businessName; strict body; 201 owned application |
+| Profile           | GET `/api/v1/sellers/me`, own application; 404 NOT_FOUND means absent; id/userId/sellerType/displayName/businessName nullable/phone/status/identityStatus/version          |
+| Eligibility       | Existing GET `/api/v1/sellers/me/capabilities`; canSell only for approved, identityStatus not_started, identityVerified=false, verificationEnabled=false                   |
+| Identity          | POST `/api/v1/sellers/me/verification` is explicitly deferred, 503 IDENTITY_VERIFICATION_DEFERRED; frontend sends no requests or identity data                             |
+| Security          | Existing authenticated GET `/api/v1/me` and email-token forgot/reset flow; no dedicated change-password endpoint                                                           |
+| Profile mutations | BLOCKED: no seller profile edit/resubmission/deletion or account name/email update route                                                                                   |
+
+Application displayName is trimmed 1–100 characters; phone matches
+`^\+?[0-9 ()-]{7,24}$`; businessName is trimmed 1–150 and forbidden for individuals.
+Unknown owner/status/role/identity/consent fields are rejected. One application per
+owner, no Idempotency-Key contract; duplicate 409 SELLER_EXISTS. Sensitive creates
+are limited to 15 per user/15 minutes, with 429 RATE_LIMITED and Retry-After:900.
+Other errors include 400 INVALID_INPUT, 401 UNAUTHENTICATED, 403 FORBIDDEN and safe
+500s. Client errors are redacted and responses must match the current owner.
+
+Statuses: pending/approved/rejected/suspended. Creation starts pending/version 1
+with identity not_started. Manual administrator approval never changes identity
+or grants a global staff role. Identity numbers/documents/biometrics/provider and
+bank details are not accepted in B03; the UI intentionally has no upload controls.
+Store address/category/separate email and profile editing are unsupported. No
+admin decision or later seller-business endpoint is exposed by M07.
+
 ## M06 orders, fulfilment and customer support (2026-11-14)
 
 Inspected implemented `orders/router.ts`, `fulfilment/router.ts`/service,

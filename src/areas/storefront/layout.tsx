@@ -18,7 +18,7 @@ export function StorefrontLayout() {
         <div className="store-container">
           <span>Discover sellers closer to home</span>
           <div>
-            <Link to="/seller">Sell on TestStore</Link>
+            <Link to="/seller/apply">Sell on TestStore</Link>
             <Link to="/support">Help & support</Link>
           </div>
         </div>
@@ -32,7 +32,7 @@ export function StorefrontLayout() {
               <Link to="/shop">Browse products</Link>
               <Link to="/orders">Track an order</Link>
               <Link to="/support">Help & support</Link>
-              <Link to="/seller">Sell on TestStore</Link>
+              <Link to="/seller/apply">Sell on TestStore</Link>
             </div>
           </NavigationDrawer>
           <Brand />

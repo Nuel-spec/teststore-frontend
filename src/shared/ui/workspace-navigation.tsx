@@ -13,8 +13,8 @@ export function WorkspaceNavigation({
 }) {
   return (
     <nav aria-label={label} className="workspace-navigation">
-      {items.map((item) => (
-        <NavLink key={item.to} to={item.to} end>
+      {items.map((item, index) => (
+        <NavLink key={item.to} to={item.to} end={index === 0}>
           <Icon name={item.icon} />
           <span>{item.label}</span>
         </NavLink>

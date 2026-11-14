@@ -322,3 +322,44 @@ read indicators are fabricated. Prepared intents remain local to the mounted
 conversation; navigating away or reloading loses them. The UI says to keep an
 uncertain conversation open. Durable recovery and push updates need reviewed
 server/session integration.
+
+## ADR 018: M07 separates seller onboarding/settings from approved operations
+
+M06 was accepted and PR #8 merged at `7b244d1`. B03 application/profile/status
+contracts are authoritative. App adds authenticated `/seller/apply` and seller
+settings routes outside RequireSellerApproval, while retaining that guard around
+the existing overview and all operational sections. Customer/seller role access
+still wraps both route groups. This lets applicants recover status and read their
+settings without incorrectly receiving business permissions. SellerLayout remains
+area-owned; the application has an area-owned split introduction/main shell.
+Workspace navigation matches the first (overview) item exactly and other sections
+by path prefix, keeping Settings active across its nested pages.
+
+The seller-profile feature injects owned GET/POST endpoints into the existing API.
+Query arguments include account scope and successful DTOs must match that owner.
+The backend enforces ownership/live-session/approval on actual protected actions.
+Creation invalidates profile and capability tags; operational guards continue to
+refetch capabilities on entry/focus/reconnect. No remote data is duplicated in a
+client slice. Authentication changes preserve the existing API reset policy.
+
+Application POST is not idempotent. The backend serializes ownership and uniquely
+rejects duplicate applications. The frontend locks uncertain/successful submission
+and recovers through owned reads; it does not blindly retry creation. A failed
+recovery read pauses the form and offers an explicit retry. Local form state ends
+on navigation/reload; a subsequent visit reads the owned application first.
+
+## ADR 019: M07 truthful verification and read-only settings
+
+B03 explicitly defers Dojah, consent/identity collection, uploads and provider
+outcomes. Manual approval does not verify identity or change global account roles.
+Application and verification pages disclose identity not started/not verified,
+including for approved sellers. No identity or payout data is collected and the
+disabled verification endpoint is not called. No mock success pretends to be a
+real identity integration.
+
+The implemented backend has no seller profile update/resubmit/delete endpoint or
+account name/email/dedicated password-change operation. Settings use semantic
+read-only values and clear availability text, instead of editable forms with fake
+Save actions. Security reuses authenticated account email/verification and links
+to the documented email-token password-reset flow. No timestamps, business
+registration proof, primary category or address are fabricated from screenshots.

@@ -61,7 +61,7 @@ export const test = base.extend({
         return route.fulfill({
           json: {
             data: {
-              id: 'synthetic-user',
+              id: '11111111-1111-4111-8111-111111111111',
               email: 'person@example.test',
               name: 'Test Customer',
               verified: true,
@@ -84,6 +84,23 @@ export const test = base.extend({
         return route.fulfill({
           status: 404,
           json: { error: { code: 'NOT_FOUND' } },
+        });
+      }
+      if (path === '/api/v1/sellers/me') {
+        return route.fulfill({
+          json: {
+            data: {
+              id: '77777777-7777-4777-8777-777777777777',
+              userId: '11111111-1111-4111-8111-111111111111',
+              sellerType: 'individual',
+              displayName: 'Synthetic Store',
+              businessName: null,
+              phone: '+2348000000000',
+              status: 'approved',
+              identityStatus: 'not_started',
+              version: 1,
+            },
+          },
         });
       }
       if (

@@ -1,0 +1,54 @@
+.seller-application-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(15rem, 30%) minmax(0, 1fr);
+}
+.seller-application-intro {
+  background: var(--color-forest);
+  color: white;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+}
+.seller-application-intro .brand,
+.seller-application-intro a {
+  color: white;
+}
+.seller-application-intro .eyebrow {
+  color: var(--color-mint);
+  margin-top: 2rem;
+}
+.seller-application-intro h2 {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+}
+.seller-application-intro nav {
+  display: grid;
+  gap: 1rem;
+  margin-block: 2rem;
+}
+.seller-application-layout main {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .seller-application-layout {
+    grid-template-columns: 1fr;
+  }
+  .seller-application-intro {
+    padding: 1.25rem;
+  }
+  .seller-application-intro h2 {
+    font-size: 1.5rem;
+    margin-block: 0.75rem;
+  }
+  .seller-application-intro > p:not(.eyebrow) {
+    display: none;
+  }
+  .seller-application-intro .eyebrow {
+    margin-top: 1rem;
+    margin-bottom: 0.5rem;
+  }
+  .seller-application-intro nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-block: 1rem;
+  }
+}

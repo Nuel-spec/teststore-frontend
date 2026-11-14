@@ -72,6 +72,15 @@ export function RequireSellerApproval() {
       <p>
         <Link to="/support">Help &amp; support</Link>
       </p>
+      <p>
+        <Link
+          to={
+            status === 404 ? '/seller/apply' : '/seller/settings/verification'
+          }
+        >
+          {status === 404 ? 'Apply to sell' : 'View application & verification'}
+        </Link>
+      </p>
       <AccountControl />
     </main>
   );
