@@ -2,11 +2,11 @@
 
 ## Scope
 
-Implement only the active milestone. M00–M04 were merged and approved. M05 covers
-checkout, address entry/selection, delivery quotes, order reservations and verified
-online payments/receipts. Seller/admin business features, customer order history
-and messaging remain outside M05. Never begin M06 until M05 is reviewed and
-explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00–M05 were merged and approved. M06 covers
+customer order details/tracking and support messaging; full order history is
+blocked until a verified customer listing endpoint exists. Seller/admin business
+features, returns/refund mutations and marketing remain outside M06. Never begin
+M07 until M06 is reviewed and explicitly approved. Never merge a PR automatically.
 
 ## Architecture and development
 

@@ -1,5 +1,38 @@
 # API audit
 
+## M06 orders, fulfilment and customer support (2026-11-14)
+
+Inspected implemented `orders/router.ts`, `fulfilment/router.ts`/service,
+`support/router.ts`/validation/service and B06/B07/B08/B11 API documents in the
+supplied local backend. No collection requests were executed and no backend file
+or private environment was changed.
+
+| Feature  | Verified route and behavior                                                                                                                                                                                    |
+| -------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Order    | Existing GET `/api/v1/orders/:id`, customer bearer or distinct guest X-Order-Token; wrong owner 404                                                                                                            |
+| Progress | GET `/api/v1/orders/:id/fulfilment`, same owner; paymentStatus, derived status, portions with version/estimate/completedAt, up to 200 chronological events; 60 operations/15 minutes                           |
+| History  | BLOCKED: no implemented customer order-list endpoint or pagination contract                                                                                                                                    |
+| Threads  | GET `/api/v1/support/threads?after=:uuid`, own customer threads, at most 50 and nextCursor UUID/null                                                                                                           |
+| Create   | POST `/api/v1/support/threads`, clientId UUID + subject 1–150 plain text; 201, same owner/clientId/body replay, changed body 409 IDEMPOTENCY_CONFLICT                                                          |
+| Thread   | GET `/api/v1/support/threads/:id`, owner-only customer use, other owners 404                                                                                                                                   |
+| Reopen   | PATCH `/api/v1/support/threads/:id`, status=open/expectedVersion; customer cannot assign or close; stale version 409                                                                                           |
+| Messages | GET `/api/v1/support/threads/:id/messages?after=0&limit=50`, chronological uint64 decimal-string IDs and nextCursor/null                                                                                       |
+| Send     | POST `/api/v1/support/threads/:id/messages`, clientId UUID + body 1–2000 plain text; 201 persisted message; stable author/thread/clientId replay even after closure; new closed-thread sends 409 THREAD_CLOSED |
+
+B11 requires verified/current customer bearer authentication, rejects mixed guest
+credentials, limits protected reads/writes to 100 attempts/15 minutes and sends to
+30/15 minutes. Plain text rejects angle brackets and control characters except
+tab/CR/LF. No attachments/orderId association/message timestamps/agent presence or
+read receipts exist in these DTOs. Unknown/malformed responses are rejected; exact
+decimal cursors never pass through JavaScript Number. No invented endpoints.
+
+Socket.IO is separately documented at `/socket.io`, websocket transport and
+auth.token with acknowledgement/history/rejoin rules. M06 uses the supported
+HTTP fallback and explicit refresh; no raw WebSocket assumption, auto polling,
+socket SDK, staff assignment, notifications or marketing endpoint is added.
+Actual support messaging/fulfilment acceptance remains user review; synthetic
+MSW/Playwright tests cannot establish staffing, retention or live socket delivery.
+
 ## M05 checkout, address, order and payment contracts (2026-11-14)
 
 Verified the implemented local backend B02 auth/address router/service, B05

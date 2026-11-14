@@ -1,0 +1,90 @@
+.orders-page {
+  padding-block: 2rem 4rem;
+}
+.order-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: clamp(1.2rem, 3vw, 2rem);
+  margin-bottom: 1.25rem;
+  min-width: 0;
+}
+.order-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2.5fr) minmax(17rem, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+.order-actions,
+.order-lookup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+.order-lookup .field {
+  flex: 1;
+  min-width: 12rem;
+}
+.order-id {
+  overflow-wrap: anywhere;
+}
+.order-note {
+  padding: 1rem;
+  background: var(--color-mint);
+  border-radius: var(--radius-small);
+}
+.order-items {
+  padding: 0;
+  list-style: none;
+}
+.order-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-block: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.order-items small {
+  display: block;
+}
+.order-portion {
+  border-top: 1px solid var(--color-border);
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+}
+.order-timeline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  padding: 0;
+  list-style: none;
+}
+.order-timeline li {
+  border: 1px solid var(--color-border);
+  border-radius: 2rem;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.8rem;
+}
+.order-timeline [aria-current] {
+  color: var(--color-primary);
+  font-weight: 700;
+  background: var(--color-mint);
+}
+.order-card dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.75rem;
+}
+.order-card dd {
+  margin: 0;
+}
+.order-card address {
+  font-style: normal;
+}
+@media (max-width: 760px) {
+  .order-layout {
+    grid-template-columns: 1fr;
+  }
+}
