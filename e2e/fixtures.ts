@@ -1,11 +1,29 @@
 import { test as base, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
+import { mockCategories } from '../src/test/catalogue-fixtures';
 
 export const test = base.extend({
   page: async ({ page }, use) => {
     // Every API request is intercepted: browser tests never reach a real backend.
     await page.route('**/api/v1/**', async (route) => {
       const path = new URL(route.request().url()).pathname;
+      if (path === '/api/v1/categories')
+        return route.fulfill({ json: { data: mockCategories } });
+      if (path === '/api/v1/products') {
+        const q = new URL(route.request().url()).searchParams;
+        return route.fulfill({
+          json: {
+            data: {
+              items: [],
+              page: Number(q.get('page') ?? 1),
+              limit: Number(q.get('limit') ?? 12),
+              hasMore: false,
+            },
+          },
+        });
+      }
+      if (/^\/api\/v1\/products\/[^/]+$/.test(path))
+        return route.fulfill({ json: { data: { images: [] } } });
       const body: unknown = route.request().postDataJSON();
       const email =
         typeof body === 'object' &&

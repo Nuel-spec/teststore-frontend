@@ -1,5 +1,26 @@
 # API audit
 
+## M03 public catalogue integration (2026-11-14)
+
+Verified backend B04 router/validation/service/repository and API documentation.
+Public GET `/api/v1/categories` supplies active category UUID/name/slug/version.
+GET `/api/v1/products` supports name-substring search, exact brand/colour/size,
+categoryId, integer minor-unit price bounds, sort, page and limit. It returns
+items/page/limit/hasMore, without totals or facet counts. Inputs and responses
+are validated in the catalogue feature; errors have the established safe envelope.
+
+GET `/api/v1/products/:id` supplies image metadata for cards near the viewport;
+GET `/api/v1/products/:id/images/:imageId` supplies public image bytes. Hidden or
+unpublished records/media return 404. No thumbnail IDs are invented; adding image
+references to listings is a backend performance dependency. No detail screen,
+cart, mutations, stock filter, fake ratings or delivery estimates are introduced.
+
+Separate read-only local checks returned 200 for category/listing/detail reads
+and confirmed actual response shapes. A local browser check rendered three
+products and real image bytes through the development proxy, with all non-GET
+requests blocked. Unit/browser suites remain fully mocked and isolated from
+real APIs. This is local integration evidence, not production acceptance.
+
 ## M02 contract resolution (2026-11-14)
 
 The user confirmed the collection is authoritative and supplied local backend

@@ -1,8 +1,26 @@
 import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { mockTokens, mockUser } from './auth-fixtures';
+import { mockCategories } from './catalogue-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/categories', () =>
+    HttpResponse.json({ data: mockCategories }),
+  ),
+  http.get('*/api/v1/products', ({ request }) => {
+    const q = new URL(request.url).searchParams;
+    return HttpResponse.json({
+      data: {
+        items: [],
+        page: Number(q.get('page') ?? 1),
+        limit: Number(q.get('limit') ?? 12),
+        hasMore: false,
+      },
+    });
+  }),
+  http.get('*/api/v1/products/:id', () =>
+    HttpResponse.json({ data: { images: [] } }),
+  ),
   http.get('*/api/v1/sellers/me/capabilities', () =>
     HttpResponse.json({
       data: {

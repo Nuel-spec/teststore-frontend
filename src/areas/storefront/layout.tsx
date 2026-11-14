@@ -5,6 +5,7 @@ import { NavigationDrawer } from '../../shared/ui/navigation-drawer';
 import { CategoryNavigation } from './category-navigation';
 import './storefront.css';
 import { AccountControl } from '../../features/auth';
+import { CatalogueSearch } from '../../features/catalogue';
 
 export function StorefrontLayout() {
   return (
@@ -33,14 +34,7 @@ export function StorefrontLayout() {
             </div>
           </NavigationDrawer>
           <Brand />
-          <Link to="/shop" className="browse-link">
-            <Icon name="search" />
-            <span>Explore the marketplace</span>
-            <span className="browse-link-action">
-              Browse
-              <Icon name="arrow" />
-            </span>
-          </Link>
+          <CatalogueSearch />
           <AccountControl />
           <div className="delivery-location">
             <Icon name="pin" />

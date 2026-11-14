@@ -130,3 +130,36 @@ Postman examples. Existing layout tests now authenticate and verify that reload
 returns protected routes to sign-in. The supplied untracked execution prompt is
 excluded from Prettier like the existing raw reference resources, preserving its
 original contents while allowing application quality checks to run.
+
+## ADR 011: M03 live catalogue and URL state
+
+M02 was manually tested and approved by the user and PR #4 was confirmed merged.
+M03 starts from approved main `e06f3e3`. The backend's implemented B04 router,
+validation, service, repository and API documentation define the contracts.
+Read-only local responses confirmed category/product field types and media shape.
+
+Storefront categories now come from the active-category endpoint, replacing M01
+UI placeholders. Slugs resolve to real category UUIDs; an unknown/unavailable slug
+does not fall back to an unfiltered query. `/shop` and `/categories/:slug` own
+shareable search/filter/sort/page URL state. Forms use React Hook Form/Zod, with
+new defaults only after committed URL changes, not late category responses.
+Search is submitted explicitly and matches product names, as the API documents.
+Mobile filters use a native disclosure that preserves form contents while closed;
+the desktop sidebar stays open. Category navigation scrolls within its own bounds
+when the backend supplies many names, instead of widening the page.
+Brand, colour and size are exact metadata filters. Price input uses NGN decimal
+strings converted to integer minor units without floating-point multiplication
+of the fractional part. Changing filters/sort resets pagination.
+
+Use the backend page/limit/hasMore fields without inventing total pages, counts,
+facet counts, ratings, discounts or delivery charges. Default listing size is 12;
+supported URL limits follow the verified 1–50 contract. The homepage requests
+eight newest products. Product-detail screens, cart and mutations remain M04+.
+
+The listing has no thumbnail identifiers. Cards near the viewport request the
+verified product endpoint only for image metadata, caching only that metadata in
+the single RTK Query service. Images use verified public image routes, with
+loading/failure placeholders. This avoids invented IDs and offscreen metadata
+requests, but still creates extra reads for visible cards; backend thumbnail
+references are a performance follow-up before scaling. No reference screenshots
+or fabricated product photographs are embedded in the application.

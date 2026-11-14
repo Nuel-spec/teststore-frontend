@@ -2,12 +2,11 @@
 
 ## Scope
 
-Implement only the active milestone. M00 and M01 were merged and approved.
-M01 delivered responsive storefront/seller/admin layouts, navigation, and shared
-UI. The user approved M02 as authentication and role access: account forms,
-verified auth integration, memory-only sessions, and role guards. Catalogue,
-checkout, and dashboard business features remain outside M02. Never begin M03
-until M02 is reviewed and explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00, M01 and M02 were merged and approved.
+M03 covers storefront discovery and catalogue: live categories, listings, search,
+filters, pagination and responsive UI states. Product details/cart belong to M04;
+checkout and seller/admin business features remain outside M03. Never begin M04
+until M03 is reviewed and explicitly approved. Never merge a PR automatically.
 
 ## Architecture and development
 

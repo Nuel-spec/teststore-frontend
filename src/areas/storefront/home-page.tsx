@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Icon } from '../../shared/ui/icon';
 import { Card } from '../../shared/ui/card';
-import { storeNavigation } from './navigation';
+import { CategoryDiscovery, LatestProducts } from '../../features/catalogue';
 import { PageTitle } from '../../shared/ui/page-title';
 
 export function StorefrontHomePage() {
@@ -73,35 +73,8 @@ export function StorefrontHomePage() {
           <Icon name="chevron" />
         </Link>
       </section>
-      <section
-        className="home-categories"
-        aria-labelledby="home-categories-title"
-      >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Find your everyday</p>
-            <h2 id="home-categories-title">A place for every kind of find.</h2>
-          </div>
-          <Link to="/categories">
-            All categories
-            <Icon name="arrow" />
-          </Link>
-        </div>
-        <div className="category-tiles">
-          {storeNavigation.slice(1).map((item, index) => (
-            <Link className="category-tile" to={item.to} key={item.to}>
-              <span className={`category-number category-number--${index}`}>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3>{item.label}</h3>
-              <span>
-                Explore category
-                <Icon name="arrow" />
-              </span>
-            </Link>
-          ))}
-        </div>
-      </section>
+      <CategoryDiscovery />
+      <LatestProducts />
       <Card className="seller-callout">
         <div>
           <p className="eyebrow">For the next chapter</p>

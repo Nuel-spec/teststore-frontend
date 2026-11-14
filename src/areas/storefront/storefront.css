@@ -115,6 +115,22 @@
   gap: 24px;
 }
 
+.category-navigation:not(.category-navigation--mobile) {
+  padding: 4px;
+  flex: 1;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.category-navigation a {
+  flex-shrink: 0;
+}
+
+.category-navigation.category-navigation--mobile a {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
 .category-navigation a {
   display: inline-flex;
   align-items: center;
@@ -309,6 +325,8 @@
 }
 
 .category-tile {
+  min-width: 0;
+  overflow-wrap: anywhere;
   padding: 22px;
   background: white;
   border: 1px solid var(--color-border);
