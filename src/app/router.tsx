@@ -4,7 +4,7 @@ import { StorefrontLayout } from '../areas/storefront/layout';
 import { SellerLayout } from '../areas/seller/layout';
 import { AdminLayout } from '../areas/admin/layout';
 import { StorefrontHomePage } from '../areas/storefront/home-page';
-import { storeNavigation } from '../areas/storefront/navigation';
+import { CataloguePage, CategoriesPage } from '../features/catalogue';
 import { sellerNavigation } from '../areas/seller/navigation';
 import { adminNavigation } from '../areas/admin/navigation';
 import { WorkspaceOverview } from '../shared/ui/workspace-overview';
@@ -40,11 +40,10 @@ export const routes: RouteObject[] = [
             index: true,
             element: <StorefrontHomePage />,
           },
-          ...[
-            { label: 'Browse products', to: '/shop' },
-            ...storeNavigation,
-            { label: 'Help & support', to: '/support' },
-          ].map((item) => ({
+          { path: 'shop', element: <CataloguePage /> },
+          { path: 'categories', element: <CategoriesPage /> },
+          { path: 'categories/:slug', element: <CataloguePage /> },
+          ...[{ label: 'Help & support', to: '/support' }].map((item) => ({
             path: item.to.slice(1),
             element: (
               <SectionPage title={item.label} area="Storefront" homeTo="/" />

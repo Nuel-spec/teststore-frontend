@@ -1,13 +1,21 @@
 # TestStore frontend
 
 React + TypeScript + Vite foundation for customer storefront, seller dashboard,
-and admin dashboard. M00 established the infrastructure; M01 adds responsive
-layouts, navigation, and shared UI. Business sections show coming-soon states.
+and admin dashboard. M00 established the infrastructure, M01 the shared layouts,
+and M02 authentication/access. M03 adds the live storefront catalogue. Other
+business sections retain coming-soon states; product details/cart belong to M04.
 
 Use Node 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then
-`npm run dev`. Routes: `/`, `/seller`, `/admin`. The default API URL `/api` is a
-placeholder; M00 makes no backend calls. Configure the verified backend origin
-with `VITE_API_BASE_URL` before integration. All Vite variables are public; no secrets.
+`npm run dev`. The public API base defaults to `/`; Vite development proxies
+`/api/v1` to the local backend at `http://localhost:4000`. Start that backend
+separately. Endpoint paths retain `/api/v1`, so do not duplicate that prefix in
+`VITE_API_BASE_URL`. All Vite variables are public; no secrets.
+
+Routes include `/`, `/shop`, `/categories`, `/categories/:slug`, account forms,
+`/seller` and `/admin`. Search, filters, sort and pagination are shareable URL
+state. Seller entry requires an approved seller record; admin requires the
+administrator role. Sessions stay in memory, so reload requires sign-in. Backend
+email delivery requires its separately configured email worker.
 
 ```sh
 npm run check
@@ -23,7 +31,7 @@ CI installs Chromium with system dependencies and tests desktop/mobile layouts.
 | ---------------- | ----------------------------------------------------- |
 | src/app          | Providers, store, typed hooks, route composition      |
 | src/areas        | Customer, seller, admin shells                        |
-| src/features     | Future approved business modules                      |
+| src/features     | Auth, seller access and storefront catalogue modules  |
 | src/shared       | API infrastructure, config, CSS tokens, UI primitives |
 | src/test and e2e | Unit setup and browser smoke tests                    |
 | docs             | Architecture, audits, milestone records               |
@@ -31,13 +39,14 @@ CI installs Chromium with system dependencies and tests desktop/mobile layouts.
 
 Read [architecture](docs/architecture.md), [design audit](docs/design-audit.md),
 [API audit](docs/api-audit.md), [Git workflow](docs/git-workflow.md),
-[M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md), and
+[M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md),
+[M02 summary](docs/milestones/M02.md), [M03 summary](docs/milestones/M03.md), and
 [AGENTS.md](AGENTS.md).
 Local references are in `teststore/` and `api/`. Production hosting must rewrite
-SPA deep links to `index.html`. M01 requires human review before M02; never auto-merge.
+SPA deep links to `index.html` and proxy API routes separately. Vite preview does
+not proxy the real backend. M03 requires human review before M04; never auto-merge.
 
-M01 adds `/shop`, `/categories` and category subroutes, `/support`, and the section
-routes linked from each dashboard. These are layout placeholders, with no API or
-authentication behavior. Workspace sidebars become accessible modal navigation
+`/support` and the unimplemented dashboard business sections remain placeholders.
+Workspace sidebars become accessible modal navigation
 below 901px. Browser tests save layout screenshots under ignored `test-results/`.
 CI retains them in the `playwright-results` artifact for seven days.
