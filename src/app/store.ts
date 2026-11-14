@@ -2,10 +2,12 @@ import { configureStore } from '@reduxjs/toolkit';
 import { baseApi } from '../shared/api/base-api';
 import { AuthCredentials } from '../features/auth/credentials';
 import { BasketCredentials } from '../features/basket/credentials';
+import { CheckoutCredentials } from '../features/checkout/credentials';
 
 export const createAppStore = () => {
   const credentials = Object.assign(new AuthCredentials(), {
     basket: new BasketCredentials(),
+    checkout: new CheckoutCredentials(),
   });
   const store = configureStore({
     reducer: { [baseApi.reducerPath]: baseApi.reducer },

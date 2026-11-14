@@ -1,6 +1,7 @@
 import { createBrowserRouter } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
 import { StorefrontLayout } from '../areas/storefront/layout';
+import { CheckoutLayout } from '../areas/storefront/checkout-layout';
 import { SellerLayout } from '../areas/seller/layout';
 import { AdminLayout } from '../areas/admin/layout';
 import { StorefrontHomePage } from '../areas/storefront/home-page';
@@ -15,6 +16,7 @@ import { SessionBoundary } from './session-boundary';
 import { RequireSellerApproval } from '../features/seller-access';
 import { ProductPage } from '../features/product';
 import { BasketPage } from '../features/basket';
+import { CheckoutPage, CheckoutOrderPage } from '../features/checkout';
 
 export const routes: RouteObject[] = [
   {
@@ -53,6 +55,14 @@ export const routes: RouteObject[] = [
               <SectionPage title={item.label} area="Storefront" homeTo="/" />
             ),
           })),
+        ],
+      },
+      {
+        path: '/checkout',
+        element: <CheckoutLayout />,
+        children: [
+          { index: true, element: <CheckoutPage /> },
+          { path: 'orders/:id', element: <CheckoutOrderPage /> },
         ],
       },
       {

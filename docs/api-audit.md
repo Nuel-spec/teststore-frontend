@@ -1,5 +1,47 @@
 # API audit
 
+## M05 checkout, address, order and payment contracts (2026-11-14)
+
+Verified the implemented local backend B02 auth/address router/service, B05
+basket/checkout validation/service, B06 order router/service and B07 payment
+router/service/provider documentation. Backend HEAD is `3b14e4f`; only its
+readable source/docs were inspected, never private environment configuration.
+
+| Operation    | Verified contract                                                                                                                                 |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Options      | GET `/api/v1/checkout/options`, public; active options/settings, NGN and 900-second quotes                                                        |
+| Addresses    | GET/POST `/api/v1/me/addresses`, customer bearer; list or explicit create using recipient/phone/line1/line2/city/state/country=NG                 |
+| Quote        | POST `/api/v1/checkout/quotes`, basket owner; basketId/expectedVersion/optionId/address for delivery, no address for pickup; Idempotency-Key, 201 |
+| Create order | POST `/api/v1/orders`, basket owner; basketId/quoteId/paymentMethod=online, Idempotency-Key, 201 including replay                                 |
+| Read order   | GET `/api/v1/orders/:id`, customer bearer or distinct X-Order-Token; current status/version and immutable snapshot                                |
+| Cancel       | PATCH `/api/v1/orders/:id/status`, order owner; status=cancelled/expectedVersion/reasonCode=customer_request; fresh read after uncertainty        |
+| Initialize   | POST `/api/v1/payments/initialize`, order owner; orderId and guest email, Idempotency-Key; 200 persisted state/reference/nullable hosted URL      |
+| Verify       | POST `/api/v1/payments/verify`, order owner; orderId/reference; server amount/currency/provider/owner/reservation verification                    |
+| Receipt      | GET `/api/v1/orders/:id/receipt`, order owner; paid-only JSON attachment, 409 before confirmation                                                 |
+
+Delivery requires selected city, Lagos, NG. Address save has no idempotency
+contract; the UI does not automatically retry it. Quote/order creation retries
+must preserve their original normalized body/key. Replayed creation is historical;
+GET order determines current status. Quotes/order holds each last 15 minutes.
+Order creation clears the basket and reserves stock; cancellation does not restore
+it. COD is disabled. Payment initialize is one intent per order: a new key is a
+conflict, not another safe attempt. Null hosted URL means uncertainty. Verification
+may remain pending, return 503 uncertainty or require sticky support review.
+Only the server confirms paid; callback query status is never evidence.
+
+Guest quotes/creation use X-Guest-Token; guest order/payment/receipt use exclusively
+X-Order-Token. No combined bearer/guest headers or tracking secrets in URLs.
+Per-store secret routing is memory-only. One explicit verification at a time
+respects the 30-attempt/15-minute owner payment bucket; no automatic polling.
+Only HTTPS checkout.paystack.com hosted URLs are rendered. Fake/test modes are
+labeled and fake URLs are never linked. No webhook/admin endpoint is exposed.
+
+Local public options read confirmed NGN/four options/900 seconds/once_per_basket.
+No real mutation or provider transaction was exercised. Actual sandbox acceptance,
+durable guest/checkout recovery and per-order callback routing remain dependencies.
+The backend exposes no owner payment lookup, so after reload a retained reference
+is needed to verify an existing intent without its memory-only initialization key.
+
 ## M04 product and basket contracts (2026-11-14)
 
 Verified implemented catalogue and basket routers, validators, services and B05

@@ -4,16 +4,19 @@ import { BearerCredentials } from './bearer-credentials';
 import type { FetchArgs } from '@reduxjs/toolkit/query';
 
 function guestHeaders(headers: FetchArgs['headers']) {
-  if (headers instanceof Headers) return headers.has('X-Guest-Token');
+  if (headers instanceof Headers)
+    return headers.has('X-Guest-Token') || headers.has('X-Order-Token');
   if (Array.isArray(headers))
     return headers.some(
       ([key, value]) =>
-        value !== undefined && key?.toLowerCase() === 'x-guest-token',
+        value !== undefined &&
+        ['x-guest-token', 'x-order-token'].includes(key?.toLowerCase() ?? ''),
     );
   return headers
     ? Object.entries(headers).some(
         ([key, value]) =>
-          value !== undefined && key.toLowerCase() === 'x-guest-token',
+          value !== undefined &&
+          ['x-guest-token', 'x-order-token'].includes(key.toLowerCase()),
       )
     : false;
 }
@@ -24,6 +27,7 @@ export const rawBaseQuery = fetchBaseQuery({
   prepareHeaders(headers, { extra }) {
     if (
       !headers.has('X-Guest-Token') &&
+      !headers.has('X-Order-Token') &&
       extra instanceof BearerCredentials &&
       extra.accessToken
     ) {

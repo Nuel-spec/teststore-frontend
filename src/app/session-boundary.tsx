@@ -41,6 +41,7 @@ export function SessionBoundary() {
         },
         async login(input) {
           store.credentials.basket.clearCustomers();
+          store.credentials.checkout.clearCustomers();
           setNotice('');
           setBusy(true);
           setActive(false);
@@ -70,6 +71,7 @@ export function SessionBoundary() {
             store.credentials.clear();
             setActive(false);
             store.credentials.basket.clearCustomers();
+            store.credentials.checkout.clearCustomers();
             store.dispatch(authApi.util.resetApiState());
             setBusy(false);
           }

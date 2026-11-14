@@ -1,0 +1,41 @@
+.checkout-shell-header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+.checkout-shell-header > div {
+  width: min(100% - 48px, 1080px);
+  margin-inline: auto;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.checkout-shell-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  font-size: 0.85rem;
+}
+.checkout-shell-header nav span {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-muted);
+}
+.checkout-layout-shell .checkout-page {
+  width: min(100% - 48px, 1080px);
+  margin-inline: auto;
+}
+@media (max-width: 520px) {
+  .checkout-shell-header > div {
+    align-items: start;
+    padding-block: 1rem;
+  }
+  .checkout-shell-header nav {
+    flex-direction: column;
+    align-items: end;
+    gap: 0.5rem;
+  }
+}

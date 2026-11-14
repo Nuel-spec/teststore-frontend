@@ -1,0 +1,124 @@
+.checkout-page {
+  padding-block: 2rem 4rem;
+}
+.checkout-steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  list-style: none;
+  padding: 1rem 0 2rem;
+  color: var(--color-muted);
+}
+.checkout-steps [aria-current] {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+.checkout-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+.checkout-card {
+  background: var(--color-surface, white);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  min-width: 0;
+}
+.checkout-card h2 {
+  margin-top: 0;
+}
+.checkout-card > p {
+  line-height: 1.7;
+}
+.checkout-eyebrow {
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 700;
+}
+.checkout-form {
+  display: grid;
+  gap: 1.25rem;
+  margin-block: 1.5rem;
+}
+.checkout-form fieldset {
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.checkout-form legend {
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.checkout-fields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+.checkout-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+.checkout-note {
+  background: var(--color-background, #f2f7f4);
+  border: 1px solid var(--color-border);
+  padding: 1rem;
+  border-radius: 0.65rem;
+  line-height: 1.6;
+  margin-block: 1rem;
+}
+.checkout-summary ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 1.25rem;
+}
+.checkout-summary li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.checkout-summary small {
+  display: block;
+  margin-top: 0.3rem;
+}
+.checkout-summary dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 1rem;
+  border-block: 1px solid var(--color-border);
+  padding-block: 1.25rem;
+}
+.checkout-summary dd {
+  margin: 0;
+}
+.checkout-id {
+  overflow-wrap: anywhere;
+}
+.checkout-payment details {
+  margin-top: 2rem;
+}
+.checkout-payment summary {
+  cursor: pointer;
+}
+@media (max-width: 760px) {
+  .checkout-layout {
+    grid-template-columns: 1fr;
+  }
+  .checkout-fields {
+    grid-template-columns: 1fr;
+  }
+  .checkout-steps {
+    justify-content: start;
+    gap: 1rem;
+  }
+}
