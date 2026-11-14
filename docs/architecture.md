@@ -278,3 +278,47 @@ Nine simultaneous environments caused an existing catalogue assertion to miss it
 deadline on this machine. Bounded concurrency avoids resource contention without
 changing that test, its assertions or its deadline. The two long checkout journeys
 have explicit 15-second deadlines; shorter tests retain the standard deadline.
+
+## ADR 016: M06 known-order tracking and an explicit history dependency
+
+M05 was accepted by the user and merged in PR #7 at `3bde5db`. M06 reuses checkout's
+existing owner order and receipt queries; the shared receipt presentation is a
+small checkout public export. The orders feature injects verified B08 fulfilment
+reads into the same RTK Query API and uses the checkout credential bridge for
+guest order-token routing. No duplicated order store, guest credential or payment
+contract is introduced. App composes routes; the storefront owns navigation.
+
+There is no implemented customer order-list endpoint. `/orders` therefore offers
+known-ID lookup and explicitly reports unavailable history. No seller/admin API,
+notification feed, mock list or browser history cache is promoted to a complete
+purchase history. Delivery/pickup status and server estimates are distinct from
+the immutable paid status; a fulfilment failure does not imply payment failure.
+Failed tracking refresh hides stale delivery progress. No arrival guarantees,
+courier data or unsupported fulfilment mutations are inferred from screenshots.
+
+## ADR 017: M06 HTTP support, cursor precision and deliberate recovery
+
+The support feature implements verified B11 HTTP fallback contracts with no new
+dependency. Customer-only UI avoids exposing staff shared-queue functionality;
+guest order/basket credentials cannot authorize chat. Automatic thread/order
+association is unsupported; customers may include order IDs in ordinary messages.
+Create/send/reopen bodies contain only verified fields. Plain-text RHF/Zod forms
+enforce backend length/content rules and React renders escaped text.
+
+RTK Query infinite queries own thread/message pages. Message IDs and offsets stay
+decimal strings, validated within uint64, compared using BigInt and deduplicated
+by persistent ID in a derived view. No duplicate server-state slice/local array is
+maintained. Account-scoped query arguments, session resets and component keys
+isolate users and local drafts. Unknown/malformed responses are rejected and
+errors redacted before returning to Redux. Explicit refresh refetches loaded
+pages, while nextCursor loads remaining history. There is no background polling.
+
+Thread/message creation uses a stable clientId and exact prepared body for manual
+retry after uncertainty; text remains locked until recovery. Reopen is versioned
+and always invalidates/refetches the thread, including on uncertain failure. Do not
+blindly retry a versioned mutation. A saved-message acknowledgement only proves
+server acceptance, never delivery or reading. No timestamps, online presence or
+read indicators are fabricated. Prepared intents remain local to the mounted
+conversation; navigating away or reloading loses them. The UI says to keep an
+uncertain conversation open. Durable recovery and push updates need reviewed
+server/session integration.

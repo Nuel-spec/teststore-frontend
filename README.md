@@ -5,7 +5,9 @@ and admin dashboard. M00 established the infrastructure, M01 the shared layouts,
 and M02 authentication/access. M03 adds the live storefront catalogue; M04 adds
 product details and baskets. M05 adds checkout, address selection/entry, delivery
 quotes, order reservations and server-verified online payment/receipts. Other
-business sections retain coming-soon states.
+business sections retain coming-soon states. M06 adds known-order tracking and
+private company support messaging. Full customer order history remains blocked
+until the backend provides an owned order-list endpoint.
 
 Use Node 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then
 `npm run dev`. The public API base defaults to `/`; Vite development proxies
@@ -14,7 +16,8 @@ separately. Endpoint paths retain `/api/v1`, so do not duplicate that prefix in
 `VITE_API_BASE_URL`. All Vite variables are public; no secrets.
 
 Routes include `/`, `/shop`, `/categories`, `/categories/:slug`, `/products/:id`,
-`/basket`, `/checkout`, `/checkout/orders/:id`, account forms,
+`/basket`, `/checkout`, `/checkout/orders/:id`, `/orders`, `/orders/:id`,
+`/support`, `/support/:id`, account forms,
 `/seller` and `/admin`. Search, filters, sort and pagination are shareable URL
 state. Seller entry requires an approved seller record; admin requires the
 administrator role. Sessions stay in memory, so reload requires sign-in. Backend
@@ -39,6 +42,15 @@ Keep the payment reference for verification after reload; initialization keys ar
 memory-only and a new key cannot replace an existing payment intent. No card data
 or payment secret belongs in frontend configuration.
 
+Use the checkout confirmation's tracking link or enter a known order ID at
+`/orders`. Tracking shows server-reported fulfilment independently of payment;
+no courier dates are invented. Paid orders retain protected receipt access.
+Support requires a customer sign-in and uses documented HTTP threads/messages.
+Refresh explicitly for replies and load additional history as needed. Message
+acceptance does not prove delivery/read status. After a lost create/send response,
+keep that conversation open and retry the same prepared request. Message IDs stay
+exact decimal strings, including values above JavaScript's safe integer range.
+
 ```sh
 npm run check
 npx playwright install chromium
@@ -53,7 +65,7 @@ CI installs Chromium with system dependencies and tests desktop/mobile layouts.
 | ---------------- | -------------------------------------------------------------- |
 | src/app          | Providers, store, typed hooks, route composition               |
 | src/areas        | Customer, seller, admin shells                                 |
-| src/features     | Auth, seller access, catalogue, products, baskets and checkout |
+| src/features     | Auth, catalogue, baskets, checkout, order tracking and support |
 | src/shared       | API infrastructure, config, CSS tokens, UI primitives          |
 | src/test and e2e | Unit setup and browser smoke tests                             |
 | docs             | Architecture, audits, milestone records                        |
@@ -63,13 +75,14 @@ Read [architecture](docs/architecture.md), [design audit](docs/design-audit.md),
 [API audit](docs/api-audit.md), [Git workflow](docs/git-workflow.md),
 [M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md),
 [M02 summary](docs/milestones/M02.md), [M03 summary](docs/milestones/M03.md),
-[M04 summary](docs/milestones/M04.md), [M05 summary](docs/milestones/M05.md), and
+[M04 summary](docs/milestones/M04.md), [M05 summary](docs/milestones/M05.md),
+[M06 summary](docs/milestones/M06.md), and
 [AGENTS.md](AGENTS.md).
 Local references are in `teststore/` and `api/`. Production hosting must rewrite
 SPA deep links to `index.html` and proxy API routes separately. Vite preview does
-not proxy the real backend. M05 requires human review before M06; never auto-merge.
+not proxy the real backend. M06 requires human review before M07; never auto-merge.
 
-`/support` and the unimplemented dashboard business sections remain placeholders.
+The unimplemented dashboard business sections remain placeholders.
 Workspace sidebars become accessible modal navigation
 below 901px. Browser tests save layout screenshots under ignored `test-results/`.
 CI retains them in the `playwright-results` artifact for seven days.

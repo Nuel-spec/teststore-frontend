@@ -1,3 +1,4 @@
+import { CheckoutReceipt } from './receipt';
 import { useState } from 'react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { z } from 'zod';
@@ -28,37 +29,6 @@ function hostedUrl(payment: Payment | undefined) {
   } catch {
     return undefined;
   }
-}
-function Receipt({ owner }: { owner: OrderOwner }) {
-  const receipt = checkoutApi.useCheckoutReceiptQuery(owner);
-  if (receipt.isLoading) return <p role="status">Loading receipt…</p>;
-  if (!receipt.data || receipt.isError)
-    return (
-      <div role="alert">
-        <p>{checkoutError(receipt.error)}</p>
-        <Button onClick={() => void receipt.refetch()}>Retry receipt</Button>
-      </div>
-    );
-  return (
-    <>
-      {receipt.data.provider !== 'paystack_live' && (
-        <p role="status">
-          {receipt.data.provider === 'fake'
-            ? 'FAKE receipt: synthetic payment only; no money transferred.'
-            : 'TEST receipt: not evidence of a live payment.'}
-        </p>
-      )}
-      <p>
-        <a
-          className="button button--secondary"
-          href={`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify({ data: receipt.data }, null, 2))}`}
-          download={`receipt-${owner.id}.json`}
-        >
-          Download JSON receipt
-        </a>
-      </p>
-    </>
-  );
 }
 export function CheckoutOrderPage() {
   const { id = '' } = useParams();
@@ -138,6 +108,13 @@ function OrderFlow({
         </p>
       )}
       <p className="checkout-id">Order {owner.id}</p>
+      <p>
+        <Link
+          to={`/orders/${owner.id}${owner.scope === 'guest' ? '?guest=1' : ''}`}
+        >
+          View order & tracking
+        </Link>
+      </p>
       {blocked ? (
         <section className="checkout-card">
           {owner.scope === 'session-unavailable' ? (
@@ -202,7 +179,7 @@ function OrderFlow({
             {paid ? (
               <>
                 <p>Your order is marked paid by the backend.</p>
-                <Receipt owner={owner} />
+                <CheckoutReceipt owner={owner} />
               </>
             ) : (
               <>

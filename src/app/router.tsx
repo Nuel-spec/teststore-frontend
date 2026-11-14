@@ -17,6 +17,8 @@ import { RequireSellerApproval } from '../features/seller-access';
 import { ProductPage } from '../features/product';
 import { BasketPage } from '../features/basket';
 import { CheckoutPage, CheckoutOrderPage } from '../features/checkout';
+import { OrdersPage, OrderPage } from '../features/orders';
+import { SupportPage } from '../features/support';
 
 export const routes: RouteObject[] = [
   {
@@ -47,14 +49,12 @@ export const routes: RouteObject[] = [
           { path: 'shop', element: <CataloguePage /> },
           { path: 'products/:id', element: <ProductPage /> },
           { path: 'basket', element: <BasketPage /> },
+          { path: 'orders', element: <OrdersPage /> },
+          { path: 'orders/:id', element: <OrderPage /> },
+          { path: 'support', element: <SupportPage /> },
+          { path: 'support/:id', element: <SupportPage /> },
           { path: 'categories', element: <CategoriesPage /> },
           { path: 'categories/:slug', element: <CataloguePage /> },
-          ...[{ label: 'Help & support', to: '/support' }].map((item) => ({
-            path: item.to.slice(1),
-            element: (
-              <SectionPage title={item.label} area="Storefront" homeTo="/" />
-            ),
-          })),
         ],
       },
       {
