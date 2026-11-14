@@ -3,7 +3,14 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  // Local development only. Production hosting must supply its own API proxy.
+  server: {
+    proxy: {
+      '/api/v1': { target: 'http://localhost:4000', changeOrigin: true },
+    },
+  },
   test: {
+    env: { VITE_API_BASE_URL: 'http://frontend.test' },
     globals: true,
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],

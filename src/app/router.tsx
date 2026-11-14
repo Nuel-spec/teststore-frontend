@@ -10,11 +10,27 @@ import { adminNavigation } from '../areas/admin/navigation';
 import { WorkspaceOverview } from '../shared/ui/workspace-overview';
 import { SectionPage } from '../shared/ui/section-page';
 import { NotFound, RouteError } from '../shared/ui/route-fallbacks';
+import { AuthPage, RequireRole } from '../features/auth';
+import { SessionBoundary } from './session-boundary';
 
 export const routes: RouteObject[] = [
   {
     errorElement: <RouteError />,
+    element: <SessionBoundary />,
     children: [
+      ...(
+        [
+          'login',
+          'signup',
+          'forgot-password',
+          'reset-password',
+          'verify-email',
+          'request-verification',
+        ] as const
+      ).map((mode) => ({
+        path: `/${mode}`,
+        element: <AuthPage key={mode} mode={mode} />,
+      })),
       {
         path: '/',
         element: <StorefrontLayout />,
@@ -36,47 +52,59 @@ export const routes: RouteObject[] = [
         ],
       },
       {
-        path: '/seller',
-        element: <SellerLayout />,
+        element: <RequireRole role="seller" />,
         children: [
           {
-            index: true,
-            element: (
-              <WorkspaceOverview area="Seller" items={sellerNavigation} />
-            ),
+            path: '/seller',
+            element: <SellerLayout />,
+            children: [
+              {
+                index: true,
+                element: (
+                  <WorkspaceOverview area="Seller" items={sellerNavigation} />
+                ),
+              },
+              ...sellerNavigation.slice(1).map((item) => ({
+                path: item.to.slice('/seller/'.length),
+                element: (
+                  <SectionPage
+                    title={item.label}
+                    area="Seller dashboard"
+                    homeTo="/seller"
+                    icon={item.icon}
+                  />
+                ),
+              })),
+            ],
           },
-          ...sellerNavigation.slice(1).map((item) => ({
-            path: item.to.slice('/seller/'.length),
-            element: (
-              <SectionPage
-                title={item.label}
-                area="Seller dashboard"
-                homeTo="/seller"
-                icon={item.icon}
-              />
-            ),
-          })),
         ],
       },
       {
-        path: '/admin',
-        element: <AdminLayout />,
+        element: <RequireRole role="administrator" />,
         children: [
           {
-            index: true,
-            element: <WorkspaceOverview area="Admin" items={adminNavigation} />,
+            path: '/admin',
+            element: <AdminLayout />,
+            children: [
+              {
+                index: true,
+                element: (
+                  <WorkspaceOverview area="Admin" items={adminNavigation} />
+                ),
+              },
+              ...adminNavigation.slice(1).map((item) => ({
+                path: item.to.slice('/admin/'.length),
+                element: (
+                  <SectionPage
+                    title={item.label}
+                    area="Admin dashboard"
+                    homeTo="/admin"
+                    icon={item.icon}
+                  />
+                ),
+              })),
+            ],
           },
-          ...adminNavigation.slice(1).map((item) => ({
-            path: item.to.slice('/admin/'.length),
-            element: (
-              <SectionPage
-                title={item.label}
-                area="Admin dashboard"
-                homeTo="/admin"
-                icon={item.icon}
-              />
-            ),
-          })),
         ],
       },
       { path: '*', element: <NotFound /> },

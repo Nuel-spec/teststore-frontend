@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, openPath } from './fixtures';
 
 for (const [path, title] of [
   ['/', 'Great products, closer to home.'],
@@ -8,11 +8,23 @@ for (const [path, title] of [
   test(`direct entry and reload: ${title}`, async ({ page }, testInfo) => {
     const errors: string[] = [];
     page.on('pageerror', (error) => errors.push(error.message));
-    await page.goto(path);
+    await openPath(page, path);
     await expect(
       page.getByRole('heading', { level: 1, name: title }),
     ).toBeVisible();
     await page.reload();
+    if (path !== '/') {
+      await expect(
+        page.getByRole('heading', { name: 'Sign in to your account' }),
+      ).toBeVisible();
+      await page
+        .getByLabel('Email address')
+        .fill(`${path.slice(1)}@example.test`);
+      await page
+        .getByLabel('Password', { exact: true })
+        .fill('Synthetic password 123!');
+      await page.getByRole('button', { name: 'Sign in', exact: true }).click();
+    }
     await expect(
       page.getByRole('heading', { level: 1, name: title }),
     ).toBeVisible();

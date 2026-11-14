@@ -4,6 +4,7 @@ import { Icon } from '../../shared/ui/icon';
 import { NavigationDrawer } from '../../shared/ui/navigation-drawer';
 import { CategoryNavigation } from './category-navigation';
 import './storefront.css';
+import { AccountControl } from '../../features/auth';
 
 export function StorefrontLayout() {
   return (
@@ -40,6 +41,7 @@ export function StorefrontLayout() {
               <Icon name="arrow" />
             </span>
           </Link>
+          <AccountControl />
           <div className="delivery-location">
             <Icon name="pin" />
             <div>

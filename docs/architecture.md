@@ -78,3 +78,52 @@ dependencies. Dashboards display navigation cards rather than fabricated metrics
 Tables, charts, search, and other business interactions remain feature-milestone
 work. Original branding assets, exact fonts/tokens, and mobile dashboard designs
 remain review dependencies. No new packages were added in M01.
+
+## ADR 009: M02 memory-only bearer sessions
+
+M01 was explicitly approved; the user reassigned authentication and role access
+to M02. Verified contracts come from backend `src/auth/router.ts`,
+`src/auth/service.ts`, `docs/api/B02.md`, and its B02 authentication decision at
+backend commit `3b14e4f`, inspected locally without changing backend files.
+These resolve the stale public collection's unversioned login example and
+incorrect unauthenticated profile marker. Login is `/api/v1/auth/login`, and
+`/api/v1/me` requires bearer authorization. Public registration creates only a
+customer; staff/seller provisioning is not a frontend capability.
+
+Each app store owns an isolated memory-only credentials instance, supplied as
+the thunk extra argument. Generic shared transport accepts bearer credentials
+and a recovery callback; feature-owned auth code handles the verified refresh
+contract. Tokens never enter RTK Query results, Redux state, browser storage,
+or URLs. Redux DevTools is disabled because auth action arguments can contain
+passwords. RTK Query exclusively caches the remote current-user profile.
+App owns session-provider composition and resets API state across account changes.
+
+401 recovery serializes refresh, consumes the refresh token locally before
+sending it, retries a protected request at most once, and fails closed after
+uncertain outcomes. A credentials revision prevents late refresh responses from
+restoring a signed-out session or clearing a newer login. Backend rotation
+invalidates preceding access tokens and refresh reuse revokes the session family.
+No automatic refresh-token retry is safe under that contract.
+
+Full page reloads intentionally require sign-in. Durable browser sessions need
+an approved server-side/BFF solution; backend cookies are not supported. Seller
+routes require `seller`, admin routes require `administrator`; other staff roles
+do not acquire admin access by inference. Frontend guards control navigation;
+the backend remains responsible for all actual authorization.
+
+## ADR 010: Local API proxy and test isolation
+
+The user supplied `http://localhost:4000/api/v1`. Endpoint definitions retain
+their version prefix and the public config default is now `/`, superseding ADR
+003's placeholder. Vite development proxies `/api/v1` to the loopback backend
+origin, because that backend does not define browser CORS. Production hosting
+must configure an equivalent same-origin reverse proxy or an approved CORS
+policy. Vite preview does not proxy real APIs. No private backend configuration
+is copied to the frontend.
+
+MSW rejects unhandled unit-test network traffic; Playwright intercepts every
+API request. Synthetic role/session fixtures are separate from supplied raw
+Postman examples. Existing layout tests now authenticate and verify that reload
+returns protected routes to sign-in. The supplied untracked execution prompt is
+excluded from Prettier like the existing raw reference resources, preserving its
+original contents while allowing application quality checks to run.

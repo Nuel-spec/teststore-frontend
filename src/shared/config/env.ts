@@ -20,7 +20,7 @@ export const environmentSchema = z.object({
         return false;
       }
     }, 'Use a root-relative path or an HTTP(S) URL without query parameters.')
-    .default('/api'),
+    .default('/'),
 });
 
 export const env = environmentSchema.parse(import.meta.env);

@@ -2,10 +2,12 @@
 
 ## Scope
 
-Implement only the active milestone. M00 was merged and approved. M01 covers
-responsive storefront/seller/admin layouts, navigation, and shared UI only.
-Do not implement authentication or business features in M01. Never begin M02
-until M01 is reviewed and explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00 and M01 were merged and approved.
+M01 delivered responsive storefront/seller/admin layouts, navigation, and shared
+UI. The user approved M02 as authentication and role access: account forms,
+verified auth integration, memory-only sessions, and role guards. Catalogue,
+checkout, and dashboard business features remain outside M02. Never begin M03
+until M02 is reviewed and explicitly approved. Never merge a PR automatically.
 
 ## Architecture and development
 

@@ -4,11 +4,16 @@ import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { Provider } from 'react-redux';
 import { routes } from './router';
 import { createAppStore } from './store';
+import { mockTokens } from '../test/auth-fixtures';
 
 function renderRoute(path: string) {
+  const store = createAppStore();
+  store.credentials.install(
+    mockTokens(path.startsWith('/admin') ? 'administrator' : 'seller'),
+  );
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(
-    <Provider store={createAppStore()}>
+    <Provider store={store}>
       <RouterProvider router={router} />
     </Provider>,
   );
@@ -94,7 +99,7 @@ it('marks the selected category active on category routes', async () => {
 it('recovers from a section placeholder to its own workspace', async () => {
   renderRoute('/admin/finance');
   await userEvent.click(
-    screen.getByRole('link', { name: 'Back to admin dashboard' }),
+    await screen.findByRole('link', { name: 'Back to admin dashboard' }),
   );
   expect(
     await screen.findByRole('heading', { name: 'Admin dashboard' }),
