@@ -2,13 +2,14 @@
 
 ## Scope
 
-Implement only the active milestone. M00–M07 were merged and approved. M08 covers
-seller catalogue creation/reads/content replacement, product images and versioned
-stock adjustments using verified B04 contracts. Product deletion, seller
-publication, stock history and reservation totals are unavailable. Seller orders,
-financial and admin business features remain outside M08. Identity collection
-and seller-profile edits remain blocked. Never begin M09 until M08 is reviewed
-and explicitly approved. Never merge a PR automatically.
+Implement only the active milestone. M00–M08 were merged and approved. M09 covers
+seller-owned order portions and server-enforced preparation transitions using
+verified B08 contracts. Customer contact access, standalone seller-detail reads and
+seller returns APIs are unavailable. Do not use customer/admin endpoints to fill
+these gaps. Product deletion, seller publication, stock history and reservation
+totals remain unavailable. Financial/admin business features, identity collection
+and seller-profile edits remain outside M09. Never begin M10 without explicit
+approval and authorization. Never merge a PR automatically.
 
 ## Architecture and development
 

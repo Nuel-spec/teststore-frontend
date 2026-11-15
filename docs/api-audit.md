@@ -1,5 +1,37 @@
 # API audit
 
+## M09 seller orders and preparation (2026-11-15)
+
+Verified B08 router/validation/service and B05/B06 snapshot construction in the
+supplied backend. No collection, backend service, seed or worker was run. Verified bearer and
+approved seller profile required for customer/seller accounts; other portions 404.
+
+| Operation      | Contract                                                                                                                                              |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Owned portions | GET `/api/v1/seller/orders?after=:uuid`; at most 50 ascending portion IDs, items/nextCursor; parent payment status paid                               |
+| Prepare        | PATCH `/api/v1/seller/orders/:suborderId/status`; strict status/expectedVersion/reasonCode; response suborderId/status/version                        |
+| Detail         | No standalone seller route; list snapshot provides portion/seller IDs and original item names/product IDs/quantities/unit prices/line totals/subtotal |
+| Unsupported    | No seller contact, parent-order access, seller returns, cancellation, shipping/delivery or customer-pickup mutation                                   |
+
+Seller actions: paid → processing → ready_for_handoff with seller_ready reason.
+Only administrators record shipped/delivered/ready_for_pickup/collected; cancelled
+portions are read-only. Parent payment remains paid after fulfilment cancellation.
+List does not supply fulfilment kind/estimate, contacts or dates. Do not fill gaps
+using customer/admin routes. Status filtering is current-page client navigation;
+only the optional UUID cursor is supported by the list API.
+
+expectedVersion is integer 1–4294967294; receipt increments exactly once. No
+transition idempotency-key contract exists. Uncertain results require a current
+read and review, never automatic replay. Reads/mutations share 60 attempts per
+15 minutes; responses are no-store. No polling is added. Extra SQL projection
+metadata is stripped; seller, item ownership and portion identity are checked.
+
+Errors include INVALID_INPUT/AMBIGUOUS_CREDENTIALS (400), UNAUTHENTICATED (401),
+FORBIDDEN/SELLER_NOT_APPROVED (403), NOT_FOUND (404), STALE_FULFILMENT_VERSION/
+INVALID_FULFILMENT_TRANSITION/ORDER_NOT_FULFILLABLE/CANCELLATION_PENDING (409),
+RATE_LIMITED (429) and safe 500s. Cancellation/failed-delivery reviews block
+preparation even though seller lists do not expose those underlying requests.
+
 ## M08 seller catalogue, images and stock (2026-11-14)
 
 Inspected B04 API documentation and implemented catalogue router/validation/
