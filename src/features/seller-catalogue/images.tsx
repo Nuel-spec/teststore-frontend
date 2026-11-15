@@ -40,12 +40,18 @@ export function ProductImages({
   owner,
   product,
   blocked,
+  uploading,
+  feedback,
+  failed,
   onUpload,
   onRemove,
 }: {
   owner: SellerScope;
   product: SellerProductDetail;
   blocked: boolean;
+  uploading: boolean;
+  feedback: string;
+  failed: boolean;
   onUpload: (file: File, alt: string) => Promise<void>;
   onRemove: (imageId: string) => Promise<void>;
 }) {
@@ -135,15 +141,29 @@ export function ProductImages({
             onChange={(event) => setAlt(event.target.value)}
           />
           <p id="upload-help">
+            Choose a file, enter alternative text, then select Upload image.{' '}
             JPEG, PNG or WebP, up to 5 MiB. Use a single frame under 16 million
             pixels. The server validates and re-encodes images; source metadata
             is removed.
           </p>
           <Button type="submit" variant="secondary">
-            Upload image
+            {uploading ? 'Uploading image…' : 'Upload image'}
           </Button>
         </fieldset>
         {error && <p role="alert">{error}</p>}
+        {uploading && <p role="status">Uploading image. Please wait…</p>}
+        {feedback && (
+          <div role={failed ? 'alert' : 'status'}>
+            <p>{feedback}</p>
+            {failed && (
+              <p>
+                Further changes are locked. Use Refresh product above, then
+                review the images before trying another upload. Do not blindly
+                repeat the upload.
+              </p>
+            )}
+          </div>
+        )}
       </form>
     </section>
   );

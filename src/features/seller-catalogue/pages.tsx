@@ -396,12 +396,18 @@ function Editor({
     [upload] = sellerCatalogueApi.useUploadSellerImageMutation(),
     [remove] = sellerCatalogueApi.useRemoveSellerImageMutation();
   const [busy, setBusy] = useState(false),
+    [imageUpload, setImageUpload] = useState(false),
     [recovery, setRecovery] = useState(false),
     [message, setMessage] = useState(''),
     [retry, setRetry] = useState<() => Promise<unknown>>();
   const owned = { ...owner, id: product.id },
     blocked = busy || fetching || recovery || product.version >= 4294967295;
-  async function perform(action: () => Promise<unknown>, replayable = false) {
+  async function perform(
+    action: () => Promise<unknown>,
+    replayable = false,
+    uploadingImage = false,
+  ) {
+    setImageUpload(uploadingImage);
     setBusy(true);
     setMessage('');
     setRetry(undefined);
@@ -453,7 +459,7 @@ function Editor({
           Refresh product
         </Button>
       </div>
-      {message && (
+      {message && !imageUpload && (
         <div
           className="seller-action-review"
           role={recovery ? 'alert' : 'status'}
@@ -505,14 +511,20 @@ function Editor({
           owner={owner}
           product={product}
           blocked={blocked}
+          uploading={imageUpload && busy}
+          feedback={imageUpload ? message : ''}
+          failed={recovery}
           onUpload={(file, alt) =>
-            perform(() =>
-              upload({
-                ...owned,
-                file,
-                alt,
-                expectedVersion: product.version,
-              }).unwrap(),
+            perform(
+              () =>
+                upload({
+                  ...owned,
+                  file,
+                  alt,
+                  expectedVersion: product.version,
+                }).unwrap(),
+              false,
+              true,
             )
           }
           onRemove={(imageId) =>

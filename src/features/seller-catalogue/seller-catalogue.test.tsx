@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { Provider } from 'react-redux';
-import { http, HttpResponse } from 'msw';
+import { delay, http, HttpResponse } from 'msw';
 import { routes } from '../../app/router';
 import { createAppStore } from '../../app/store';
 import { server } from '../../test/server';
@@ -251,6 +251,40 @@ it('uploads raw image bytes with MIME, alt text and version, without a multipart
   expect(request?.url).toContain('alt=Synthetic+product+image');
   expect(request?.url).not.toContain('not-sent');
   expect(fixture.products[0]?.published).toBe(false);
+});
+it('shows upload progress and a server rejection beside the upload form without retrying', async () => {
+  const { fixture } = setup(undefined, editPath);
+  let uploads = 0;
+  server.use(
+    http.post('*/api/v1/seller/products/:id/images', async () => {
+      uploads += 1;
+      await delay(300);
+      return HttpResponse.json(
+        { error: { code: 'INVALID_IMAGE' } },
+        { status: 422 },
+      );
+    }),
+  );
+  const input = await screen.findByLabelText('Product image file');
+  await waitFor(() => expect(input).toBeEnabled());
+  await userEvent.upload(
+    input,
+    new File(['invalid'], 'example.png', { type: 'image/png' }),
+  );
+  await userEvent.type(
+    screen.getByLabelText('Image alternative text'),
+    'Example image',
+  );
+  await userEvent.click(await enabledButton('Upload image'));
+  expect(
+    await screen.findByRole('button', { name: 'Uploading image…' }),
+  ).toBeDisabled();
+  await screen.findByText(
+    'The server could not validate this image. Use a single-frame JPEG, PNG or WebP under 16 million pixels.',
+  );
+  expect(screen.getByRole('button', { name: 'Upload image' })).toBeDisabled();
+  expect(uploads).toBe(1);
+  expect(fixture.products[0]?.images).toEqual([]);
 });
 it('requires confirmation to remove images and does not expose product deletion or publishing', async () => {
   URL.createObjectURL = vi.fn(() => 'blob:synthetic-image');
