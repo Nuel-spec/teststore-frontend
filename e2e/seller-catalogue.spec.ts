@@ -91,6 +91,18 @@ test('seller can create, edit, upload, restock and remove images without publish
       'base64',
     ),
   });
+  const selectedPreview = page.getByRole('img', {
+    name: 'Selected image preview',
+  });
+  await expect(selectedPreview).toBeVisible();
+  await expect
+    .poll(() =>
+      selectedPreview.evaluate((img: HTMLImageElement) => img.naturalWidth),
+    )
+    .toBe(1);
+  await expect(
+    page.getByText('Selected, not uploaded yet', { exact: false }),
+  ).toBeVisible();
   await page
     .getByLabel('Image alternative text')
     .fill('Synthetic mug on white');

@@ -26,12 +26,12 @@ function setup(
   const store = createAppStore();
   store.credentials.install(mockTokens('seller'));
   const router = createMemoryRouter(routes, { initialEntries: [path] });
-  render(
+  const view = render(
     <Provider store={store}>
       <RouterProvider router={router} />
     </Provider>,
   );
-  return { fixture, store, router };
+  return { fixture, store, router, unmount: view.unmount };
 }
 async function createFields() {
   const name = await screen.findByLabelText('Product name');
@@ -225,6 +225,62 @@ it('rejects zero and negative resulting stock before submitting an adjustment', 
     screen.getByRole('button', { name: 'Confirm stock adjustment' }),
   ).toBeDisabled();
   expect(fixture.requests.some((r) => r.method === 'PATCH')).toBe(false);
+});
+it('previews selected images without uploading and releases previews on replacement and unmount', async () => {
+  URL.createObjectURL = vi
+    .fn()
+    .mockReturnValueOnce('blob:first')
+    .mockReturnValueOnce('blob:second');
+  URL.revokeObjectURL = vi.fn();
+  const { fixture, unmount } = setup(undefined, editPath);
+  const input = await screen.findByLabelText('Product image file');
+  await waitFor(() => expect(input).toBeEnabled());
+  await userEvent.upload(
+    input,
+    new File(['first'], 'first.png', { type: 'image/png' }),
+  );
+  expect(
+    screen.getByRole('img', { name: 'Selected image preview' }),
+  ).toHaveAttribute('src', 'blob:first');
+  expect(
+    screen.getByText('first.png · Selected, not uploaded yet'),
+  ).toBeVisible();
+  await userEvent.upload(
+    input,
+    new File(['second'], 'second.png', { type: 'image/png' }),
+  );
+  expect(
+    screen.getByRole('img', { name: 'Selected image preview' }),
+  ).toHaveAttribute('src', 'blob:second');
+  expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:first');
+  expect(fixture.requests.every((request) => request.method === 'GET')).toBe(
+    true,
+  );
+  unmount();
+  expect(URL.revokeObjectURL).toHaveBeenCalledWith('blob:second');
+});
+it('keeps unsupported-file validation after submission without creating a preview or uploading', async () => {
+  URL.createObjectURL = vi.fn();
+  const { fixture } = setup(undefined, editPath);
+  const input = await screen.findByLabelText('Product image file');
+  await waitFor(() => expect(input).toBeEnabled());
+  await userEvent
+    .setup({ applyAccept: false })
+    .upload(
+      input,
+      new File(['<svg/>'], 'unsafe.svg', { type: 'image/svg+xml' }),
+    );
+  await userEvent.click(await enabledButton('Upload image'));
+  expect(screen.getByRole('alert')).toHaveTextContent(
+    'Choose a JPEG, PNG or WebP image.',
+  );
+  expect(
+    screen.queryByRole('img', { name: 'Selected image preview' }),
+  ).toBeNull();
+  expect(URL.createObjectURL).not.toHaveBeenCalled();
+  expect(fixture.requests.every((request) => request.method === 'GET')).toBe(
+    true,
+  );
 });
 it('uploads raw image bytes with MIME, alt text and version, without a multipart or filename contract', async () => {
   URL.createObjectURL = vi.fn(() => 'blob:synthetic-image');

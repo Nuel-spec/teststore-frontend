@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../../shared/ui/button';
 import { Field } from '../../shared/ui/field';
 import { sellerCatalogueApi } from './api';
@@ -55,10 +55,20 @@ export function ProductImages({
   onUpload: (file: File, alt: string) => Promise<void>;
   onRemove: (imageId: string) => Promise<void>;
 }) {
-  const [file, setFile] = useState<File>(),
+  const [selection, setSelection] = useState<{
+      file: File;
+      url: string | undefined;
+    }>(),
+    [previewFailed, setPreviewFailed] = useState(false),
     [alt, setAlt] = useState(''),
     [error, setError] = useState(''),
     [removing, setRemoving] = useState<string>();
+  const file = selection?.file;
+  useEffect(() => {
+    return () => {
+      if (selection?.url) URL.revokeObjectURL(selection.url);
+    };
+  }, [selection]);
   return (
     <section className="seller-catalogue-card" aria-labelledby="images-title">
       <h2 id="images-title">Product images</h2>
@@ -131,9 +141,41 @@ export function ProductImages({
             label="Product image file"
             type="file"
             accept="image/jpeg,image/png,image/webp"
-            onChange={(event) => setFile(event.target.files?.[0])}
+            onChange={(event) => {
+              const next = event.target.files?.[0];
+              const problem = imageValidation(next);
+              setError(next ? problem : '');
+              setPreviewFailed(false);
+              setSelection(
+                next
+                  ? {
+                      file: next,
+                      url: problem ? undefined : URL.createObjectURL(next),
+                    }
+                  : undefined,
+              );
+            }}
             aria-describedby="upload-help"
           />
+          {selection?.url && (
+            <figure className="seller-selected-image">
+              {!previewFailed && (
+                <img
+                  src={selection.url}
+                  alt="Selected image preview"
+                  onError={() => {
+                    setPreviewFailed(true);
+                    setError(
+                      'This image could not be previewed. Choose a valid JPEG, PNG or WebP image.',
+                    );
+                  }}
+                />
+              )}
+              <figcaption>
+                {selection.file.name} · Selected, not uploaded yet
+              </figcaption>
+            </figure>
+          )}
           <Field
             label="Image alternative text"
             value={alt}
