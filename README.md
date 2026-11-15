@@ -11,6 +11,9 @@ until the backend provides an owned order-list endpoint.
 M07 adds seller applications, approval status and read-only profile/verification/
 security settings. Identity collection and seller-profile editing are blocked by
 the current backend contracts.
+M08 adds owned seller product lists, draft creation/editing, protected product
+images and confirmed stock adjustments. Only administrators can publish products;
+product deletion, stock history and reserved totals are unavailable.
 
 Use Node 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then
 `npm run dev`. The public API base defaults to `/`; Vite development proxies
@@ -21,7 +24,8 @@ separately. Endpoint paths retain `/api/v1`, so do not duplicate that prefix in
 Routes include `/`, `/shop`, `/categories`, `/categories/:slug`, `/products/:id`,
 `/basket`, `/checkout`, `/checkout/orders/:id`, `/orders`, `/orders/:id`,
 `/support`, `/support/:id`, account forms,
-`/seller`, `/seller/apply`, `/seller/settings/profile`,
+`/seller`, `/seller/apply`, `/seller/products`, `/seller/products/new`,
+`/seller/products/:productId/edit`, `/seller/inventory`, `/seller/settings/profile`,
 `/seller/settings/verification`, `/seller/settings/security` and `/admin`.
 Search, filters, sort and pagination are shareable URL state. Seller operations
 require an approved seller record; authenticated applicants can open application
@@ -65,6 +69,15 @@ profiles or reopen rejected applications. Settings therefore show actual profile
 values and availability explanations. Security links to the existing email-token
 password-reset flow; there is no invented dedicated password-change API.
 
+Approved sellers can add a draft product, then upload images and adjust stock
+separately. Prices are entered in NGN and sent as exact integer minor units.
+Content/image changes return products to draft; stock-only changes preserve
+publication. Review and confirm signed stock adjustments before submitting.
+After uncertain creation or stock responses, keep the page open and retry the
+same prepared request. Content/image changes require fresh reads and review,
+never blind retries. Prepared requests are memory-only and are lost when leaving
+the page. Inventory summaries describe the current page, not catalogue-wide totals.
+
 ```sh
 npm run check
 npx playwright install chromium
@@ -90,11 +103,12 @@ Read [architecture](docs/architecture.md), [design audit](docs/design-audit.md),
 [M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md),
 [M02 summary](docs/milestones/M02.md), [M03 summary](docs/milestones/M03.md),
 [M04 summary](docs/milestones/M04.md), [M05 summary](docs/milestones/M05.md),
-[M06 summary](docs/milestones/M06.md), [M07 summary](docs/milestones/M07.md), and
+[M06 summary](docs/milestones/M06.md), [M07 summary](docs/milestones/M07.md),
+[M08 summary](docs/milestones/M08.md), and
 [AGENTS.md](AGENTS.md).
 Local references are in `teststore/` and `api/`. Production hosting must rewrite
 SPA deep links to `index.html` and proxy API routes separately. Vite preview does
-not proxy the real backend. M07 requires human review before M08; never auto-merge.
+not proxy the real backend. M08 requires human review before M09; never auto-merge.
 
 The unimplemented dashboard business sections remain placeholders.
 Workspace sidebars become accessible modal navigation

@@ -363,3 +363,43 @@ read-only values and clear availability text, instead of editable forms with fak
 Save actions. Security reuses authenticated account email/verification and links
 to the documented email-token password-reset flow. No timestamps, business
 registration proof, primary category or address are fabricated from screenshots.
+
+## ADR 020: M08 owned seller catalogue and deliberate stock writes
+
+M07 was approved and PR #9 merged at `8374d38`. App composes product list/new/edit
+and inventory routes within the existing approved seller shell. The seller-catalogue
+feature owns forms, private DTOs and injected endpoints; existing public categories
+and shared UI/tokens are reused. Account and seller IDs scope query caches; private
+DTOs must match the seller and requested product. Backend approval/ownership checks
+remain authoritative on every operation, including after suspension.
+
+One RTK Query API owns server state. URL state owns cursors/low-stock filtering;
+local React/RHF state holds drafts and immutable prepared operations. Lists are
+cursor pages, with page-local inventory counts and no speculative totals.
+The controlled low-stock checkbox commits URL navigation synchronously to prevent
+native checked-state rollback while the router transition is pending. Monetary
+strings allow at most two decimals and convert whole/fraction digits separately to
+integer minor units. Full replacement cannot silently write stock/publication or
+owner fields. Only administrator publication is implemented by the backend; seller
+content/media edits deliberately return to draft. There is no product deletion API.
+
+No optimistic update is necessary. Create and signed stock adjustment keep exact
+request keys/bodies for manual replay after network uncertainty. Stock replays may
+return historical receipts, so every success is followed by a fresh product read.
+Version conflicts and non-idempotent image/content uncertainty block further
+changes until refresh/review. Local prepared operations are lost on navigation or
+reload; no durable reconciliation is claimed. Seller writes invalidate public
+catalogue lists/detail/media as well as owned product caches.
+
+## ADR 021: M08 protected raw-binary product images
+
+The B04 upload contract is raw JPEG/PNG/WebP, not multipart or JSON. Client checks
+bound type, size and alt text; decoded format/frame/pixel validation, WebP encoding,
+metadata stripping and transactional attachment remain server responsibilities.
+No arbitrary remote URL, SVG, filename storage or frontend secret is introduced.
+Private image bytes pass through authenticated API transport, with only revocable
+blob URLs returned to the query cache. Cache removal revokes previews; account
+changes retain the existing API-reset policy. No bearer value appears in img src.
+Image removal requires explicit confirmation and both upload/removal respect the
+shared product version. Uncertain uploads are recovered through a current image
+list; no automatic binary retry risks duplicate attachment.

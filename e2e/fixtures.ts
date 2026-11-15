@@ -26,6 +26,13 @@ export const test = base.extend({
         return route.fulfill({
           json: { data: { ...mockProduct, images: [] } },
         });
+      if (
+        path === '/api/v1/seller/products' &&
+        route.request().method() === 'GET'
+      )
+        return route.fulfill({
+          json: { data: { items: [], nextCursor: null } },
+        });
       const body: unknown = route.request().postDataJSON();
       const email =
         typeof body === 'object' &&
@@ -75,7 +82,7 @@ export const test = base.extend({
           return route.fulfill({
             json: {
               data: {
-                sellerId: 'synthetic-seller',
+                sellerId: '77777777-7777-4777-8777-777777777777',
                 status: 'approved',
                 canSell: true,
               },
