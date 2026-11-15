@@ -27,7 +27,7 @@ export const test = base.extend({
           json: { data: { ...mockProduct, images: [] } },
         });
       if (
-        path === '/api/v1/seller/products' &&
+        ['/api/v1/seller/products', '/api/v1/seller/orders'].includes(path) &&
         route.request().method() === 'GET'
       )
         return route.fulfill({

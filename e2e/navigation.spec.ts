@@ -4,6 +4,7 @@ const sellerSections: Record<string, string> = {
   Settings: 'Business profile',
   Products: 'Your products',
   Inventory: 'Inventory levels',
+  Orders: 'Your order portions',
 };
 
 for (const area of ['Seller', 'Admin']) {

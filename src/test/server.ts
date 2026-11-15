@@ -4,6 +4,9 @@ import { mockTokens, mockUser } from './auth-fixtures';
 import { mockCategories, mockProduct } from './catalogue-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/seller/orders', () =>
+    HttpResponse.json({ data: { items: [], nextCursor: null } }),
+  ),
   http.get('*/api/v1/seller/products', () =>
     HttpResponse.json({ data: { items: [], nextCursor: null } }),
   ),

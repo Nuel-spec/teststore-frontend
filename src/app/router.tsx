@@ -19,6 +19,7 @@ import { BasketPage } from '../features/basket';
 import { CheckoutPage, CheckoutOrderPage } from '../features/checkout';
 import { OrdersPage, OrderPage } from '../features/orders';
 import { SupportPage } from '../features/support';
+import { SellerOrdersPage } from '../features/seller-orders';
 import {
   SellerProductsPage,
   SellerNewProductPage,
@@ -113,6 +114,8 @@ export const routes: RouteObject[] = [
                     ),
                   },
                   { path: 'products', element: <SellerProductsPage /> },
+                  { path: 'orders', element: <SellerOrdersPage /> },
+                  { path: 'orders/:suborderId', element: <SellerOrdersPage /> },
                   { path: 'products/new', element: <SellerNewProductPage /> },
                   {
                     path: 'products/:productId/edit',
@@ -130,6 +133,7 @@ export const routes: RouteObject[] = [
                           '/seller/settings',
                           '/seller/products',
                           '/seller/inventory',
+                          '/seller/orders',
                         ].includes(item.to),
                     )
                     .map((item) => ({

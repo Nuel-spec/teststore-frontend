@@ -2,6 +2,27 @@
 
 Status: implemented for review, 2026-11-08.
 
+## M09: seller portions and preparation
+
+The user approved M08 and authorized M09, starting from main `45068eb`. The
+seller-orders feature injects only B08 seller routes into the existing RTK Query
+API. Account/seller IDs scope private caches; DTOs check portion/item ownership,
+and unused private queries expire immediately. No remote data enters slices or
+local React state. Confirmation, recovery and busy state remain local.
+
+No seller-detail endpoint exists. Details select from the current list query;
+links retain its cursor through navigation/reload. Missing portions direct users
+to browse the list without automatic page crawling or customer/admin queries.
+URL status filters apply to the current page and never imply global counts.
+Original item values are shown; financial dashboards and earnings remain M10.
+
+Confirmation captures the current version. Only processing and ready_for_handoff
+with seller_ready are submitted. Server receipts followed by current reads own
+status. No optimistic writes or blind replay: failures lock changes until explicit
+refresh and review. Customer pickup/shipping, cancellations, returns and contacts
+are read-only where supplied or explained as unavailable. No prototype area
+switcher or invented authorization is added.
+
 ## ADR 001: One SPA, three areas
 
 One React/TypeScript/Vite build provides `/`, `/seller`, and `/admin`. Storefront
