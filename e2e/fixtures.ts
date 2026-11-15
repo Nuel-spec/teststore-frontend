@@ -8,6 +8,10 @@ export const test = base.extend({
     // Every API request is intercepted: browser tests never reach a real backend.
     await page.route('**/api/v1/**', async (route) => {
       const path = new URL(route.request().url()).pathname;
+      if (path === '/api/v1/admin/returns')
+        return route.fulfill({
+          json: { data: { items: [], nextCursor: null } },
+        });
       if (path === '/api/v1/admin/sellers')
         return route.fulfill({
           json: { data: { items: [], nextCursor: null } },

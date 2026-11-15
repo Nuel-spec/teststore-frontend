@@ -375,3 +375,71 @@ Counts and status filters are explicitly page-local. Approval does not verify
 identity, grant staff roles or allow seller product self-publication. M12
 operations and M13 catalogue/finance/report endpoints are outside this milestone.
 No backend seed, worker, collection or live mutation was executed for validation.
+
+## M12 verified administrator operations (2026-11-15)
+
+Read the authoritative local backend's B06/B08 documentation, orders router,
+validation and service, and fulfilment router, validation, policy and service.
+All routes are under /api/v1 with a verified administrator Bearer; finance,
+operations, support and seller roles do not implicitly qualify. Do not combine
+Bearer with guest/order-token credentials. No collection, seed, worker or live
+mutation is executed by this milestone.
+
+| Method/path                                | Confirmed request/result                                                                                                                                                                                                                                                                       |
+| ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| GET /admin/orders/:orderId                 | Current payment/order status/version plus immutable B06 order snapshot, NGN totals, fulfilment/address and suborders/items.                                                                                                                                                                    |
+| PATCH /admin/orders/:orderId/status        | Strict status cancelled/failed, expectedVersion 1..4294967294, reasonCode customer_request/administrative/checkout_failure. Only pending_payment may transition; already-due expiry can commit expired instead.                                                                                |
+| GET /admin/fulfilment/:orderId             | orderId, paymentStatus, derived status, portions, requests, first 200 lifecycle events and return policy.                                                                                                                                                                                      |
+| PATCH /admin/fulfilment/:suborderId/status | Strict status, expectedVersion, reasonCode and optional trimmed estimate (1�200 chars). Returns suborderId/status/version.                                                                                                                                                                     |
+| GET /admin/returns?after=:uuid             | At most 50 ascending UUID requests and nextCursor; no status/search/page-size filter.                                                                                                                                                                                                          |
+| POST /admin/returns/orders/:orderId        | Idempotency-Key (8�80 ASCII alphanumeric/underscore/hyphen), suborderId, kind return/cancellation, reason, 1�50 unique productId/quantity lines (1�99 units), optional trimmed exceptionReason (5�200 chars); 201 current request. Exact same key/body replay is safe; changed body conflicts. |
+| PATCH /admin/returns/:requestId/review     | Strict decision approved/rejected, expectedVersion and reasonCode eligible/ineligible/exception/cancel_approved; current request result.                                                                                                                                                       |
+| POST /admin/returns/:requestId/inspection  | Strict expectedVersion, disposition resellable/not_resellable, reasonCode inspection_passed/damaged/hygiene/missing; current request result. Missing goods fail RETURN_NOT_RECEIVED.                                                                                                           |
+
+There is **no global admin order list, delivery list or individual return read**.
+Return details come from their owning order's progress requests. No requested-line
+quantities, reviewer/actor IDs, evidence document, submission timestamp or exception
+text are exposed on return projections. Do not reconstruct those from the order's
+original quantities or invent a provider/payment result. Event details are an
+unstructured record; the UI displays only verified event code/link IDs/timestamp.
+Policy reports windowDays=7, codEnabled=false and inspectionRequired=true.
+
+Delivery: paid -> processing -> optional ready_for_handoff -> shipped -> delivered.
+Pickup: paid -> processing -> optional ready_for_handoff -> ready_for_pickup ->
+collected. Admin reason codes are company_update, seller_ready, delivery_confirmed,
+pickup_confirmed. A requested cancellation or non-rejected failed-delivery request
+blocks portion progress. Completed timestamps start the seven-elapsed-day return
+window. Paid order snapshots/payment status remain paid while fulfilment separately
+derives paid/in_progress/completed/cancelled. No paid-parent cancellation shortcut.
+
+Request reasons: change_of_mind, wrong_item, damaged, defective, misdescribed,
+customer_request; administrators may also use failed_delivery. Normal returns
+require delivered/collected; an out-of-window exception needs a recorded reason.
+Failed-delivery returns may be created while shipped/ready_for_pickup and require
+physical inspection. Approved cancellations restore selected unshipped stock once
+and enqueue refund; approved returns await inspection. Only resellable inspection
+restores stock; completed received inspections queue refund. Requested/non-rejected
+quantities remain claimed; the backend checks remaining quantities and money under
+locks. The frontend does not calculate remaining entitlement or refund amounts.
+
+Return projections expose id, orderId, nullable suborderId, kind (including
+late_payment), reason, status (requested/approved/rejected/refund_pending/succeeded/
+failed/review), version, amountMinor, deliveryMinor, commissionMinor and
+sellerNetMinor. Amounts are safe numeric minor units. Portion SQL versions may be
+canonical decimal strings; bounded uint32 response versions normalize before
+numeric expectedVersion writes. NGN display uses integer whole/fraction formatting.
+Refund allocation/queued status is distinct from provider-confirmed succeeded.
+
+Read/write errors include INVALID_INPUT 400, UNAUTHENTICATED 401, FORBIDDEN 403,
+NOT_FOUND 404, STALE_ORDER_VERSION, INVALID_ORDER_TRANSITION and B08 lifecycle,
+quantity/window/stock/refund-limit conflicts 409; RATE_LIMITED 429. Fulfilment uses
+60 attempts per 15 minutes; B06 admin status uses 100. Non-idempotent status/review/
+inspection writes are never replayed automatically or by a generic retry button.
+Refresh both order/progress and review after stale/uncertain outcomes. Creation
+alone retains an immutable same-key manual replay in memory; reload/navigation
+loses it, requiring current-request review before another new request.
+
+B08 provider reconcile, late-payment refund and prior-payout recovery routes exist,
+but are finance capabilities outside M12. No provider effect, refund success,
+email delivery, stock worker, live courier tracking or production authorization is
+claimed from synthetic tests. Delivery-option configuration is not a delivery queue.

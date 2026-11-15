@@ -2,16 +2,17 @@
 
 ## Scope
 
-Implement only the active milestone. M00–M10 were merged and approved. M11 covers
-administrator seller lists/details, manual application review, versioned status
-decisions and decision history using verified B03 contracts. Identity collection,
-provider verification/results and document review remain deferred; manual approval
-never verifies identity or grants staff roles. No dashboard-wide metrics or
-server status/search filters exist; counts/filters are explicitly page-limited.
-Admin orders/deliveries/returns belong to M12; catalogue/finance/reports to M13;
-general support/staff/audit tools to M14. Seller profile edits and previously
-documented unsupported operations remain unavailable. Never begin M12 without
-explicit acceptance and authorization. Never merge a PR automatically.
+Implement only the active milestone. M00–M11 were merged and approved. M12 covers
+administrator order lookup/details, unpaid cancellation/failure, company fulfilment,
+and returns creation/review/inspection using verified B06/B08 contracts. There is
+no global order/delivery list or return-lines detail endpoint: use known order IDs
+and clearly bounded returns pages. Paid parent order status stays paid; delivery
+and pickup progress are separate. Confirm sensitive operations; never blindly
+replay a non-idempotent write. Provider refund reconciliation, late refunds,
+finance recoveries, catalogue/finance/reports remain outside M12. Identity
+verification and rejected-seller reapplication remain unsupported. General
+support/staff/audit tools belong to M14. Never begin M13 without explicit
+acceptance and authorization. Never merge a PR automatically.
 
 ## Architecture and development
 

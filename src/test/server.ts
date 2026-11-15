@@ -5,6 +5,9 @@ import { mockCategories, mockProduct } from './catalogue-fixtures';
 import { emptyStatement } from './seller-finance-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/admin/returns', () =>
+    HttpResponse.json({ data: { items: [], nextCursor: null } }),
+  ),
   http.get('*/api/v1/admin/sellers', () =>
     HttpResponse.json({ data: { items: [], nextCursor: null } }),
   ),

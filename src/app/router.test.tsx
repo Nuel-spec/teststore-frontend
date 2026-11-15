@@ -73,9 +73,7 @@ it.each([
       await screen.findByRole('heading', {
         level: 2,
         name:
-          path === '/seller/products'
-            ? 'Your products'
-            : `Coming soon: ${title}`,
+          path === '/seller/products' ? 'Your products' : 'Look up an order',
       }),
     ).toBeInTheDocument();
     expect(document.title).toBe(`${title} | TestStore`);
