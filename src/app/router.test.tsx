@@ -98,7 +98,7 @@ it('marks the selected category active on category routes', async () => {
 });
 
 it('recovers from a section placeholder to its own workspace', async () => {
-  renderRoute('/admin/finance');
+  renderRoute('/admin/content');
   await userEvent.click(
     await screen.findByRole('link', { name: 'Back to admin dashboard' }),
   );

@@ -1,3 +1,14 @@
+import { FinanceLayout } from '../areas/finance/layout';
+import { AdminCategoriesPage } from '../features/admin-categories';
+import { ReportsPage } from '../features/reports';
+import {
+  StaffFinancePage,
+  StaffPayoutPage,
+  StaffBanksPage,
+  StaffCommissionPage,
+  StaffCreatePayoutPage,
+  StaffEarningsPage,
+} from '../features/admin-finance';
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
 import { StorefrontLayout } from '../areas/storefront/layout';
@@ -185,6 +196,40 @@ export const routes: RouteObject[] = [
                 index: true,
                 element: <AdminOverviewPage />,
               },
+              {
+                path: 'catalogue',
+                element: <SellerProductsPage administrator />,
+              },
+              {
+                path: 'catalogue/new',
+                element: <SellerNewProductPage administrator />,
+              },
+              {
+                path: 'catalogue/:productId/edit',
+                element: <SellerEditProductPage administrator />,
+              },
+              { path: 'categories', element: <AdminCategoriesPage /> },
+              { path: 'finance', element: <StaffFinancePage /> },
+              {
+                path: 'finance/payouts/new',
+                element: <StaffCreatePayoutPage />,
+              },
+              {
+                path: 'finance/payouts/:payoutId',
+                element: <StaffPayoutPage />,
+              },
+              { path: 'finance/banks', element: <StaffBanksPage /> },
+              { path: 'finance/commission', element: <StaffCommissionPage /> },
+              { path: 'finance/earnings', element: <StaffEarningsPage /> },
+              {
+                path: 'finance/earnings/:sellerId',
+                element: <StaffEarningsPage />,
+              },
+              {
+                path: 'earnings',
+                element: <Navigate to="/admin/finance/earnings" replace />,
+              },
+              { path: 'reports', element: <ReportsPage /> },
               { path: 'sellers', element: <AdminSellersPage /> },
               { path: 'orders', element: <AdminOrdersPage /> },
               { path: 'orders/:orderId', element: <AdminOrdersPage /> },
@@ -231,6 +276,10 @@ export const routes: RouteObject[] = [
                 .filter(
                   (item) =>
                     ![
+                      '/admin/catalogue',
+                      '/admin/finance',
+                      '/admin/reports',
+                      '/admin/earnings',
                       '/admin/sellers',
                       '/admin/verification',
                       '/admin/orders',
@@ -249,6 +298,24 @@ export const routes: RouteObject[] = [
                     />
                   ),
                 })),
+            ],
+          },
+        ],
+      },
+      {
+        element: <RequireRole role="finance" />,
+        children: [
+          {
+            path: '/finance',
+            element: <FinanceLayout />,
+            children: [
+              { index: true, element: <StaffFinancePage /> },
+              { path: 'banks', element: <StaffBanksPage /> },
+              { path: 'commission', element: <StaffCommissionPage /> },
+              { path: 'payouts/:payoutId', element: <StaffPayoutPage /> },
+              { path: 'earnings', element: <StaffEarningsPage /> },
+              { path: 'earnings/:sellerId', element: <StaffEarningsPage /> },
+              { path: 'reports', element: <ReportsPage /> },
             ],
           },
         ],

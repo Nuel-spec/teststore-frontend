@@ -60,8 +60,8 @@ export const imageSchema = z.object({
 export const sellerProductSchema = productInputSchema
   .extend({
     id: z.uuid(),
-    sellerId: z.uuid(),
-    ownerType: z.literal('seller'),
+    sellerId: z.uuid().nullable(),
+    ownerType: z.enum(['seller', 'company']),
     currency: z.literal('NGN'),
     stock: z.number().int().min(0).max(1_000_000_000),
     published: z.boolean(),
@@ -82,7 +82,11 @@ export type SellerProduct = z.infer<typeof sellerProductSchema>;
 export type SellerProductDetail = z.infer<typeof detailSchema>;
 export type ProductImage = z.infer<typeof imageSchema>;
 export type StockInput = z.infer<typeof stockInputSchema>;
-export type SellerScope = { scope: string; sellerId: string };
+export type SellerScope = {
+  scope: string;
+  sellerId: string | null;
+  administrator?: boolean;
+};
 export function imageValidation(file: File | undefined) {
   if (!file || file.size === 0) return 'Choose a nonempty image.';
   if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type))

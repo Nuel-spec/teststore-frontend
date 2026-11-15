@@ -12,6 +12,9 @@ import type { FetchBaseQueryError } from '@reduxjs/toolkit/query';
 
 const messages: Record<string, string> = {
   INVALID_INPUT: 'Check all product fields and try again.',
+  PRODUCT_NOT_ELIGIBLE:
+    'The category must be active and the seller approved before publication.',
+  PRODUCT_IMAGE_REQUIRED: 'Add at least one product image before publishing.',
   INVALID_CATEGORY: 'Choose a currently active category.',
   SELLER_NOT_APPROVED:
     'Seller approval is required. Your access may have changed.',
@@ -63,13 +66,48 @@ function safeError(error: FetchBaseQueryError): FetchBaseQueryError {
 }
 const envelope = <T extends z.ZodType>(schema: T, value: unknown) =>
   z.object({ data: schema }).safeParse(value);
-const root = '/api/v1/seller/products';
+const root = (input: SellerScope) =>
+  input.administrator ? '/api/v1/admin/products' : '/api/v1/seller/products';
+function owned(
+  input: SellerScope,
+  product: { sellerId: string | null; ownerType: string },
+) {
+  return (
+    product.ownerType === (product.sellerId === null ? 'company' : 'seller') &&
+    (input.administrator === true ||
+      (input.sellerId !== null && product.sellerId === input.sellerId))
+  );
+}
 type Owned = SellerScope & { id: string };
 
 export const sellerCatalogueApi = baseApi
   .enhanceEndpoints({ addTagTypes: ['SellerProducts', 'PublicCatalogue'] })
   .injectEndpoints({
     endpoints: (build) => ({
+      publishProduct: build.mutation<
+        { id: string; published: boolean; version: number },
+        Owned & { body: { published: boolean; expectedVersion: number } }
+      >({
+        async queryFn(input, _api, _options, request) {
+          if (!input.administrator) return { error: invalid };
+          const r = await request({
+            url: `/api/v1/admin/products/${input.id}/publication`,
+            method: 'PATCH',
+            body: input.body,
+          });
+          if (r.error) return { error: safeError(r.error) };
+          const p = envelope(
+            z.object({
+              id: z.literal(input.id),
+              published: z.literal(input.body.published),
+              version: z.literal(input.body.expectedVersion + 1),
+            }),
+            r.data,
+          );
+          return p.success ? { data: p.data.data } : { error: invalid };
+        },
+        invalidatesTags: ['SellerProducts', 'PublicCatalogue'],
+      }),
       sellerProducts: build.query<
         z.infer<typeof listSchema>,
         SellerScope & { after?: string; lowStock: boolean }
@@ -81,15 +119,13 @@ export const sellerCatalogueApi = baseApi
           )
             return { error: invalid };
           const result = await request({
-            url: root,
+            url: root(input),
             params: { after: input.after, lowStock: input.lowStock },
           });
           if (result.error) return { error: safeError(result.error) };
           const parsed = envelope(listSchema, result.data);
           return parsed.success &&
-            parsed.data.data.items.every(
-              (p) => p.sellerId === input.sellerId,
-            ) &&
+            parsed.data.data.items.every((p) => owned(input, p)) &&
             (parsed.data.data.nextCursor === null ||
               (parsed.data.data.nextCursor !== input.after &&
                 parsed.data.data.nextCursor ===
@@ -107,12 +143,12 @@ export const sellerCatalogueApi = baseApi
             !api.extra.accessToken
           )
             return { error: invalid };
-          const result = await request(`${root}/${input.id}`);
+          const result = await request(`${root(input)}/${input.id}`);
           if (result.error) return { error: safeError(result.error) };
           const parsed = envelope(detailSchema, result.data);
           return parsed.success &&
             parsed.data.data.id === input.id &&
-            parsed.data.data.sellerId === input.sellerId
+            owned(input, parsed.data.data)
             ? { data: parsed.data.data }
             : { error: invalid };
         },
@@ -125,14 +161,16 @@ export const sellerCatalogueApi = baseApi
       >({
         async queryFn(input, _api, _options, request) {
           const result = await request({
-            url: root,
+            url: root(input),
             method: 'POST',
             body: input.body,
             headers: { 'Idempotency-Key': input.key },
           });
           if (result.error) return { error: safeError(result.error) };
           const parsed = envelope(sellerProductSchema, result.data);
-          return parsed.success && parsed.data.data.sellerId === input.sellerId
+          return parsed.success &&
+            owned(input, parsed.data.data) &&
+            (!input.administrator || parsed.data.data.sellerId === null)
             ? { data: parsed.data.data }
             : { error: invalid };
         },
@@ -144,7 +182,7 @@ export const sellerCatalogueApi = baseApi
       >({
         async queryFn(input, _api, _options, request) {
           const result = await request({
-            url: `${root}/${input.id}`,
+            url: `${root(input)}/${input.id}`,
             method: 'PUT',
             body: input.body,
           });
@@ -152,7 +190,7 @@ export const sellerCatalogueApi = baseApi
           const parsed = envelope(sellerProductSchema, result.data);
           return parsed.success &&
             parsed.data.data.id === input.id &&
-            parsed.data.data.sellerId === input.sellerId
+            owned(input, parsed.data.data)
             ? { data: parsed.data.data }
             : { error: invalid };
         },
@@ -164,7 +202,7 @@ export const sellerCatalogueApi = baseApi
       >({
         async queryFn(input, _api, _options, request) {
           const result = await request({
-            url: `${root}/${input.id}/stock`,
+            url: `${root(input)}/${input.id}/stock`,
             method: 'PATCH',
             body: input.body,
             headers: { 'Idempotency-Key': input.key },
@@ -190,7 +228,7 @@ export const sellerCatalogueApi = baseApi
       >({
         async queryFn(input, _api, _options, request) {
           const result = await request({
-            url: `${root}/${input.id}/images`,
+            url: `${root(input)}/${input.id}/images`,
             method: 'POST',
             params: { alt: input.alt, expectedVersion: input.expectedVersion },
             body: input.file,
@@ -221,7 +259,7 @@ export const sellerCatalogueApi = baseApi
       >({
         async queryFn(input, _api, _options, request) {
           const result = await request({
-            url: `${root}/${input.id}/images/${input.imageId}`,
+            url: `${root(input)}/${input.id}/images/${input.imageId}`,
             method: 'DELETE',
             body: { expectedVersion: input.expectedVersion },
           });
@@ -234,7 +272,7 @@ export const sellerCatalogueApi = baseApi
       sellerImage: build.query<string, Owned & { imageId: string }>({
         async queryFn(input, _api, _options, request) {
           const result = await request({
-            url: `${root}/${input.id}/images/${input.imageId}`,
+            url: `${root(input)}/${input.id}/images/${input.imageId}`,
             responseHandler: (response) =>
               response.ok ? response.blob() : response.json(),
           });

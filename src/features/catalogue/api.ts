@@ -4,10 +4,11 @@ import { categorySchema, pageSchema, mediaSchema } from './contracts';
 import type { CatalogueQuery } from './contracts';
 
 export const catalogueApi = baseApi
-  .enhanceEndpoints({ addTagTypes: ['PublicCatalogue'] })
+  .enhanceEndpoints({ addTagTypes: ['PublicCatalogue', 'Categories'] })
   .injectEndpoints({
     endpoints: (build) => ({
       categories: build.query<z.infer<typeof categorySchema>[], void>({
+        providesTags: ['Categories'],
         query: () => '/api/v1/categories',
         transformResponse: (response: unknown) =>
           z.object({ data: z.array(categorySchema) }).parse(response).data,
