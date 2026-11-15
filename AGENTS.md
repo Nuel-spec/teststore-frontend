@@ -2,15 +2,16 @@
 
 ## Scope
 
-Implement only the active milestone. M00–M09 were merged and approved. M10 covers
-seller earnings, payout reads, payout-account submission/status and an overview
-using verified B09 data. Aggregate money stays exact as decimal strings. No
-dashboard metrics, chart, global counts, bank directory or export endpoint exists.
-Payout creation, approval, reconciliation and finance/admin decisions remain staff
-capabilities outside M10. Customer contacts, seller returns, product deletion,
-seller publication, stock history, reservation totals, identity collection and
-seller-profile edits remain unavailable/outside scope. Never begin M11 without
-explicit approval and authorization. Never merge a PR automatically.
+Implement only the active milestone. M00–M10 were merged and approved. M11 covers
+administrator seller lists/details, manual application review, versioned status
+decisions and decision history using verified B03 contracts. Identity collection,
+provider verification/results and document review remain deferred; manual approval
+never verifies identity or grants staff roles. No dashboard-wide metrics or
+server status/search filters exist; counts/filters are explicitly page-limited.
+Admin orders/deliveries/returns belong to M12; catalogue/finance/reports to M13;
+general support/staff/audit tools to M14. Seller profile edits and previously
+documented unsupported operations remain unavailable. Never begin M12 without
+explicit acceptance and authorization. Never merge a PR automatically.
 
 ## Architecture and development
 

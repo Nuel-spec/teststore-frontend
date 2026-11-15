@@ -5,6 +5,7 @@ export const adminNavigation = [
   { label: 'Orders', to: '/admin/orders', icon: 'orders' },
   { label: 'Catalogue', to: '/admin/catalogue', icon: 'box' },
   { label: 'Sellers', to: '/admin/sellers', icon: 'people' },
+  { label: 'Application review', to: '/admin/verification', icon: 'people' },
   { label: 'Delivery', to: '/admin/delivery', icon: 'truck' },
   { label: 'Returns', to: '/admin/returns', icon: 'return' },
   { label: 'Finance', to: '/admin/finance', icon: 'wallet' },

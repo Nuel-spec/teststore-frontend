@@ -8,7 +8,11 @@ import { StorefrontHomePage } from '../areas/storefront/home-page';
 import { CataloguePage, CategoriesPage } from '../features/catalogue';
 import { sellerNavigation } from '../areas/seller/navigation';
 import { adminNavigation } from '../areas/admin/navigation';
-import { WorkspaceOverview } from '../shared/ui/workspace-overview';
+import {
+  AdminOverviewPage,
+  AdminSellersPage,
+  AdminSellerDetailPage,
+} from '../features/admin-sellers';
 import { SectionPage } from '../shared/ui/section-page';
 import { NotFound, RouteError } from '../shared/ui/route-fallbacks';
 import { AuthPage, RequireRole } from '../features/auth';
@@ -175,21 +179,37 @@ export const routes: RouteObject[] = [
             children: [
               {
                 index: true,
-                element: (
-                  <WorkspaceOverview area="Admin" items={adminNavigation} />
-                ),
+                element: <AdminOverviewPage />,
               },
-              ...adminNavigation.slice(1).map((item) => ({
-                path: item.to.slice('/admin/'.length),
-                element: (
-                  <SectionPage
-                    title={item.label}
-                    area="Admin dashboard"
-                    homeTo="/admin"
-                    icon={item.icon}
-                  />
-                ),
-              })),
+              { path: 'sellers', element: <AdminSellersPage /> },
+              { path: 'sellers/:sellerId', element: <AdminSellerDetailPage /> },
+              {
+                path: 'verification',
+                element: <AdminSellersPage reviewQueue />,
+              },
+              {
+                path: 'verification/:sellerId',
+                element: <AdminSellerDetailPage reviewQueue />,
+              },
+              ...adminNavigation
+                .slice(1)
+                .filter(
+                  (item) =>
+                    !['/admin/sellers', '/admin/verification'].includes(
+                      item.to,
+                    ),
+                )
+                .map((item) => ({
+                  path: item.to.slice('/admin/'.length),
+                  element: (
+                    <SectionPage
+                      title={item.label}
+                      area="Admin dashboard"
+                      homeTo="/admin"
+                      icon={item.icon}
+                    />
+                  ),
+                })),
             ],
           },
         ],
