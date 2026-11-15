@@ -13,6 +13,10 @@ import {
   AdminSellersPage,
   AdminSellerDetailPage,
 } from '../features/admin-sellers';
+import {
+  AdminOrdersPage,
+  AdminReturnsPage,
+} from '../features/admin-operations';
 import { SectionPage } from '../shared/ui/section-page';
 import { NotFound, RouteError } from '../shared/ui/route-fallbacks';
 import { AuthPage, RequireRole } from '../features/auth';
@@ -182,6 +186,37 @@ export const routes: RouteObject[] = [
                 element: <AdminOverviewPage />,
               },
               { path: 'sellers', element: <AdminSellersPage /> },
+              { path: 'orders', element: <AdminOrdersPage /> },
+              { path: 'orders/:orderId', element: <AdminOrdersPage /> },
+              {
+                path: 'delivery',
+                element: <AdminOrdersPage view="delivery" />,
+              },
+              {
+                path: 'delivery/:orderId',
+                element: <AdminOrdersPage view="delivery" />,
+              },
+              {
+                path: 'ready-for-pickup',
+                element: <AdminOrdersPage view="ready-for-pickup" />,
+              },
+              {
+                path: 'ready-for-pickup/:orderId',
+                element: <AdminOrdersPage view="ready-for-pickup" />,
+              },
+              {
+                path: 'cancelled',
+                element: <AdminOrdersPage view="cancelled" />,
+              },
+              {
+                path: 'cancelled/:orderId',
+                element: <AdminOrdersPage view="cancelled" />,
+              },
+              { path: 'returns', element: <AdminReturnsPage /> },
+              {
+                path: 'returns/:requestId',
+                element: <AdminOrdersPage returnDetail />,
+              },
               { path: 'sellers/:sellerId', element: <AdminSellerDetailPage /> },
               {
                 path: 'verification',
@@ -195,9 +230,13 @@ export const routes: RouteObject[] = [
                 .slice(1)
                 .filter(
                   (item) =>
-                    !['/admin/sellers', '/admin/verification'].includes(
-                      item.to,
-                    ),
+                    ![
+                      '/admin/sellers',
+                      '/admin/verification',
+                      '/admin/orders',
+                      '/admin/delivery',
+                      '/admin/returns',
+                    ].includes(item.to),
                 )
                 .map((item) => ({
                   path: item.to.slice('/admin/'.length),

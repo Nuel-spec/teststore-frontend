@@ -481,3 +481,38 @@ version/status. Permission loss hides the profile, including contact information
 Decisions invalidate admin and affected seller/public caches. Audit timestamps
 come from source records and are displayed in Lagos time. Tests use only synthetic
 fixtures and isolated stores/routers; no live decisions or identity calls run.
+
+## ADR 023: M12 known-order company operations and physical returns
+
+M11 is accepted and merged on main b7de179. The admin-operations feature owns
+B06/B08 read DTOs and strict confirmed operations. App composes order, delivery,
+selected-order cancelled/ready-for-pickup and returns routes inside the existing
+administrator shell. No backend global order/delivery queue exists. Known-ID
+lookup supplies details; a real cursor-paginated returns queue links request IDs
+to their owning order progress. Filters/counts are explicitly current-page state
+in URLs, and return detail links preserve the queue cursor/status.
+
+One RTK Query API owns private server records, keyed by administrator account and
+requested IDs; unused private queries expire immediately and the existing account
+reset remains authoritative. Runtime schemas check IDs, page order/cursors,
+bounded normalized versions, safe integer money, receipt identity/version/status
+and profile/progress membership. Private contacts disappear on a read permission
+failure. NGN uses BigInt whole/fraction display to preserve every minor unit.
+
+RHF/Zod holds drafts; local immutable operations hold explicit confirmation and
+memory-only request-creation replay. Acknowledgement requires current records and
+operational evidence. Non-idempotent status/review/inspection writes never replay;
+all errors lock actions until explicit reads and fresh review. Successful receipts
+require current order/progress readback. A rendered-revision barrier prevents
+interaction with old props after readback. Request creation alone may manually
+replay an identical key/body after uncertainty; it never silently generates a new
+key. Navigation loses the saved replay. No optimistic stock/payment update exists.
+
+Paid snapshots/payment state stay separate from portion fulfilment. Server checks
+eligibility, elapsed return windows, claimed quantities, stock restoration and
+refund allocation; the UI does not reconstruct remaining entitlement or financial
+settlement. Request-line/evidence reads are absent, so review explicitly requires
+external operational records. Physical inspection records received disposition;
+missing goods cannot initiate refunds. Refund/provider reconciliation, late money
+and payout recovery remain finance dependencies. Mutations invalidate operational,
+seller orders/stock/earnings and public catalogue queries.
