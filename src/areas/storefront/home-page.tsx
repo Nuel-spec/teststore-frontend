@@ -1,3 +1,4 @@
+﻿import { StorefrontPromotions } from '../../features/admin-content';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../shared/ui/icon';
 import { Card } from '../../shared/ui/card';
@@ -78,6 +79,7 @@ export function StorefrontHomePage() {
         </Link>
       </section>
       <CategoryDiscovery />
+      <StorefrontPromotions />
       <LatestProducts />
       <Card className="seller-callout">
         <div>

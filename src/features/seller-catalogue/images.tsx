@@ -72,6 +72,7 @@ export function ProductImages({
   return (
     <section className="seller-catalogue-card" aria-labelledby="images-title">
       <h2 id="images-title">Product images</h2>
+      {owner.administrator && <p>Product ID: {product.id}</p>}
       <p>
         {product.images.length} of 8 images. Image changes return the product to
         draft. Draft previews require your authenticated account.
@@ -81,6 +82,7 @@ export function ProductImages({
           <li key={image.id}>
             <PrivateImage owner={owner} productId={product.id} image={image} />
             <p>{image.alt}</p>
+            {owner.administrator && <p>Image ID: {image.id}</p>}
             <small>
               {image.width} × {image.height} · WebP
             </small>

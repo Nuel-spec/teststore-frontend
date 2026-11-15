@@ -1,10 +1,16 @@
-import { http, HttpResponse } from 'msw';
+﻿import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { mockTokens, mockUser } from './auth-fixtures';
 import { mockCategories, mockProduct } from './catalogue-fixtures';
 import { emptyStatement } from './seller-finance-fixtures';
 
 export const server = setupServer(
+  ...['/banners', '/admin/banners', '/admin/reviews', '/support/threads'].map(
+    (path) =>
+      http.get('*/api/v1' + path, () =>
+        HttpResponse.json({ data: { items: [], nextCursor: null } }),
+      ),
+  ),
   http.get('*/api/v1/admin/products', () =>
     HttpResponse.json({ data: { items: [], nextCursor: null } }),
   ),

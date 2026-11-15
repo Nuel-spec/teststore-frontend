@@ -1,3 +1,14 @@
+﻿import { SupportLayout } from '../areas/support/layout';
+import { StaffSupportPage } from '../features/staff-support';
+import {
+  AdminBannersPage,
+  AdminReviewsPage,
+  AdminCampaignsPage,
+  AdminSuppressionPage,
+  AdminEmailPage,
+  AdminAuditPage,
+  AdminStaffPage,
+} from '../features/admin-content';
 import { FinanceLayout } from '../areas/finance/layout';
 import { AdminCategoriesPage } from '../features/admin-categories';
 import { ReportsPage } from '../features/reports';
@@ -230,6 +241,22 @@ export const routes: RouteObject[] = [
                 element: <Navigate to="/admin/finance/earnings" replace />,
               },
               { path: 'reports', element: <ReportsPage /> },
+              { path: 'support', element: <StaffSupportPage /> },
+              { path: 'support/:id', element: <StaffSupportPage /> },
+              { path: 'content', element: <AdminBannersPage /> },
+              { path: 'content/reviews', element: <AdminReviewsPage /> },
+              { path: 'content/campaigns', element: <AdminCampaignsPage /> },
+              {
+                path: 'content/campaigns/:campaignId',
+                element: <AdminCampaignsPage />,
+              },
+              {
+                path: 'content/suppressions',
+                element: <AdminSuppressionPage />,
+              },
+              { path: 'content/email-jobs', element: <AdminEmailPage /> },
+              { path: 'audit-log', element: <AdminAuditPage /> },
+              { path: 'staff', element: <AdminStaffPage /> },
               { path: 'sellers', element: <AdminSellersPage /> },
               { path: 'orders', element: <AdminOrdersPage /> },
               { path: 'orders/:orderId', element: <AdminOrdersPage /> },
@@ -276,6 +303,10 @@ export const routes: RouteObject[] = [
                 .filter(
                   (item) =>
                     ![
+                      '/admin/content',
+                      '/admin/support',
+                      '/admin/audit-log',
+                      '/admin/staff',
                       '/admin/catalogue',
                       '/admin/finance',
                       '/admin/reports',
@@ -316,6 +347,23 @@ export const routes: RouteObject[] = [
               { path: 'earnings', element: <StaffEarningsPage /> },
               { path: 'earnings/:sellerId', element: <StaffEarningsPage /> },
               { path: 'reports', element: <ReportsPage /> },
+            ],
+          },
+        ],
+      },
+      {
+        element: <RequireRole role="support" />,
+        children: [
+          {
+            path: '/staff',
+            element: <SupportLayout />,
+            children: [
+              {
+                index: true,
+                element: <Navigate to="/staff/support" replace />,
+              },
+              { path: 'support', element: <StaffSupportPage /> },
+              { path: 'support/:id', element: <StaffSupportPage /> },
             ],
           },
         ],

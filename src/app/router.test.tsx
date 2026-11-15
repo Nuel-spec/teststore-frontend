@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+﻿import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { Provider } from 'react-redux';
@@ -97,10 +97,10 @@ it('marks the selected category active on category routes', async () => {
   ).not.toHaveAttribute('aria-current');
 });
 
-it('recovers from a section placeholder to its own workspace', async () => {
-  renderRoute('/admin/content');
+it('recovers from staff capability information to its own workspace', async () => {
+  renderRoute('/admin/staff');
   await userEvent.click(
-    await screen.findByRole('link', { name: 'Back to admin dashboard' }),
+    await screen.findByRole('link', { name: 'Admin dashboard' }),
   );
   expect(
     await screen.findByRole('heading', { name: 'Admin dashboard' }),
