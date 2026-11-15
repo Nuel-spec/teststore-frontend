@@ -44,7 +44,12 @@ export const test = base.extend({
           json: { data: { ...mockProduct, images: [] } },
         });
       if (
-        ['/api/v1/seller/products', '/api/v1/seller/orders'].includes(path) &&
+        [
+          '/api/v1/seller/products',
+          '/api/v1/seller/orders',
+          '/api/v1/admin/products',
+          '/api/v1/admin/payouts',
+        ].includes(path) &&
         route.request().method() === 'GET'
       )
         return route.fulfill({
@@ -61,9 +66,11 @@ export const test = base.extend({
       if (path === '/api/v1/auth/login') {
         const prefix = email.startsWith('admin')
           ? 'a'
-          : email.startsWith('seller')
-            ? 's'
-            : 'c';
+          : email.startsWith('finance')
+            ? 'f'
+            : email.startsWith('seller')
+              ? 's'
+              : 'c';
         return route.fulfill({
           json: {
             data: {
@@ -85,11 +92,17 @@ export const test = base.extend({
         return route.fulfill({
           json: {
             data: {
-              id: '11111111-1111-4111-8111-111111111111',
+              id: auth.startsWith('Bearer f')
+                ? '22222222-2222-4222-8222-222222222222'
+                : '11111111-1111-4111-8111-111111111111',
               email: 'person@example.test',
               name: 'Test Customer',
               verified: true,
-              role: auth.startsWith('Bearer a') ? 'administrator' : 'customer',
+              role: auth.startsWith('Bearer a')
+                ? 'administrator'
+                : auth.startsWith('Bearer f')
+                  ? 'finance'
+                  : 'customer',
             },
           },
         });
@@ -170,10 +183,12 @@ export { expect };
 
 export async function openPath(page: Page, path: string) {
   await page.goto(path);
-  if (!/^\/(seller|admin)(\/|$)/.test(path)) return;
+  if (!/^\/(seller|admin|finance)(\/|$)/.test(path)) return;
   await page
     .getByLabel('Email address')
-    .fill(`${path.startsWith('/admin') ? 'admin' : 'seller'}@example.test`);
+    .fill(
+      `${path.startsWith('/admin') ? 'admin' : path.startsWith('/finance') ? 'finance' : 'seller'}@example.test`,
+    );
   await page
     .getByLabel('Password', { exact: true })
     .fill('Synthetic password 123!');
@@ -183,7 +198,7 @@ export async function openPath(page: Page, path: string) {
 
 export async function signIn(
   page: Page,
-  role: 'customer' | 'seller' | 'admin',
+  role: 'customer' | 'seller' | 'admin' | 'finance',
 ) {
   await page.goto('/login');
   await page.getByLabel('Email address').fill(`${role}@example.test`);

@@ -443,3 +443,62 @@ B08 provider reconcile, late-payment refund and prior-payout recovery routes exi
 but are finance capabilities outside M12. No provider effect, refund success,
 email delivery, stock worker, live courier tracking or production authorization is
 claimed from synthetic tests. Delivery-option configuration is not a delivery queue.
+
+## M13: B04 administrator catalogue, B09 staff finance and B10 reports
+
+Verified against the local backend's catalogue/earnings/reporting routers,
+validation and service implementations, B09/B10 documents and request indexes.
+Tests use synthetic fixtures only; no collection, seed, worker, real bank/provider
+or live mutation was executed.
+
+B04 administrator products use GET/POST /admin/products, GET/PUT /:id, PATCH
+/:id/stock, raw POST/GET/DELETE /:id/images and PATCH /:id/publication. Listing
+uses UUID after and optional lowStock=true/false, at most 50 ascending IDs.
+Creation always produces a company-owned zero-stock draft and uses an idempotency
+key. Full content replacement/images return products to draft; versioned stock
+uses a signed delta, restock/correction/damage reason and a retained key. Publication
+requires published/expectedVersion and returns ID, publication and next version;
+active category, approved seller when applicable and image are backend gates.
+POST /admin/categories accepts name/slug; PATCH /:id also active/expectedVersion.
+These category writes are non-idempotent. GET /categories returns only active
+categories with versions; no inactive listing, deletion or history is assumed.
+
+B09 verified administrator/finance reads: GET /admin/earnings/:sellerId?after,
+/admin/payouts?after, /admin/payouts/:id, /admin/commission and /finance/banks.
+Statements/payout pages are capped at 50; detail events at 100; masked current
+banks at 50 without a cursor. Statement aggregates are canonical integer strings,
+positions/recoveries safe integer amounts. Bank numbers/recipient secrets and
+payout requester identity are absent from projections.
+
+Administrator-only POST /admin/payouts uses Idempotency-Key and sellerId,
+amountMinor 100000..50000000, optional 1..50 unique portion UUIDs. Exact creation
+replay returns the current payout. Backend eligibility, seven-day holds, returns,
+approved beneficiary and source reservations remain authoritative. PUT
+/admin/commission uses sellerBps 0..10000/expectedVersion and affects future
+snapshots only; companyBps remains zero, basis excludes delivery.
+
+Finance-only POST /finance/banks/:id/resolve has an empty body and may leave the
+review/version unchanged after provider failure. PATCH the bank uses decision and
+expectedVersion; approval requires verified/nameMatches/recipient readiness.
+PATCH /finance/payouts/:id uses decision/expectedVersion, only before submission
+and only by a different requester (SELF_APPROVAL_FORBIDDEN). PATCH
+/finance/recoveries/:id also uses amountMinor, between already-applied and target;
+response returns ID/approvedMinor and a fresh statement confirms version. POST
+/admin/payouts/:id/reconcile accepts an empty body for either staff role, attempts
+the existing reference once and respects server leases/backoff. Submitted,
+settled and restored flags remain separate from status. No blind write retries.
+
+B10 GET /admin/reports/:kind accepts sales/refunds/commissions/earnings/payouts/
+recoveries/balances, exact provider fake/paystack_test/paystack_live, required UTC
+Z timestamps at whole-second precision, inclusive from/exclusive to and a positive
+range no longer than 31 days. JSON after is an ascending UUID cursor, max 50 rows;
+totals cover all matches. Balances ignore range as current source positions,
+include observedAt, have no cursor and are bounded to 5,000 rows. Decimal-string
+money remains exact. CSV format exports all matches without after, with verified
+fixed headers and server formula escaping; >5,000 is EXPORT_TOO_LARGE (balances
+REPORT_TOO_LARGE), never a partial download. Reports read persisted postings and
+do not trigger earnings materialization, infer liquidity or mix provider modes.
+
+Advanced B08 refund/provider reconciliation, late-payment refund and external
+recovery workflow controls remain backend operational tools; M13 exposes B09
+source recovery ceilings and original-reference payout reconciliation only.

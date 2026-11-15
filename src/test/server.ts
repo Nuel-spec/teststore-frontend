@@ -5,6 +5,12 @@ import { mockCategories, mockProduct } from './catalogue-fixtures';
 import { emptyStatement } from './seller-finance-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/admin/products', () =>
+    HttpResponse.json({ data: { items: [], nextCursor: null } }),
+  ),
+  http.get('*/api/v1/admin/payouts', () =>
+    HttpResponse.json({ data: { items: [], nextCursor: null } }),
+  ),
   http.get('*/api/v1/admin/returns', () =>
     HttpResponse.json({ data: { items: [], nextCursor: null } }),
   ),
@@ -85,9 +91,11 @@ export const server = setupServer(
       mockUser(
         token.startsWith('Bearer a')
           ? 'administrator'
-          : token.startsWith('Bearer s')
-            ? 'seller'
-            : 'customer',
+          : token.startsWith('Bearer f')
+            ? 'finance'
+            : token.startsWith('Bearer s')
+              ? 'seller'
+              : 'customer',
       ),
     );
   }),

@@ -516,3 +516,32 @@ external operational records. Physical inspection records received disposition;
 missing goods cannot initiate refunds. Refund/provider reconciliation, late money
 and payout recovery remain finance dependencies. Mutations invalidate operational,
 seller orders/stock/earnings and public catalogue queries.
+
+## ADR 024: Staff catalogue, maker/checker finance and bounded reports (M13)
+
+Administrator catalogue reuses the verified product editor through an explicit
+administrator scope. Company creation cannot supply a seller ID; administrator
+reads/edits retain each product's real ownership. Seller ownership checks remain
+strict. Publication holds an immutable versioned confirmation. Acknowledged
+product receipts establish a version/publication floor for subsequent readback.
+Categories use a separate invalidation tag and only the active public directory;
+there is no invented inactive-category or deletion endpoint.
+
+Finance has its own role-guarded workspace. The same account-scoped RTK Query API
+owns all records. Administrators initiate payouts/change commission; finance
+reviews banks, payouts and recovery approval ceilings. The backend enforces a
+different requester because payout reads omit requester identity. Masked bank
+projections are the only banking records shown. No full bank number is collected.
+RHF/Zod drafts and immutable confirmations precede each write. Confirmed receipts
+and subsequent observed versions establish readback floors; stale or uncertain
+outcomes lock writes until explicit refresh/review. Only payout creation supports
+manual identical-key/body recovery, in memory, without a new reservation. Original
+reference reconciliation is a separate confirmed attempt, never a polling mutation.
+
+Reports require explicit provider and UTC bounds, with URL-owned filters/cursors.
+Signed decimal-string money uses BigInt display, never floating-point aggregates.
+Server totals describe the whole result independently of JSON pages. CSV preserves
+the complete server-generated, formula-neutralized payload and its 5,000-row bound;
+it is never reconstructed from a visible page. Balances are current positions,
+with observation time, rather than historical date-period balances. No remote
+records are duplicated in client slices and no unsupported business metrics exist.

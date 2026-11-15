@@ -23,14 +23,23 @@ import type {
 } from './contracts';
 import './seller-catalogue.css';
 
-function useOwner() {
+function useOwner(administrator = false) {
   const { user } = useSession();
-  const access = sellerAccessApi.useSellerCapabilitiesQuery();
+  const access = sellerAccessApi.useSellerCapabilitiesQuery(undefined, {
+    skip: administrator,
+  });
+  if (administrator)
+    return user?.role === 'administrator' && user.verified
+      ? { scope: user.id, sellerId: null, administrator: true }
+      : undefined;
   return user &&
     access.currentData?.canSell &&
     access.currentData.status === 'approved'
     ? { scope: user.id, sellerId: access.currentData.sellerId }
     : undefined;
+}
+function cataloguePath(owner: SellerScope) {
+  return owner.administrator ? '/admin/catalogue' : '/seller/products';
 }
 function LoadError({
   error,
@@ -52,10 +61,12 @@ function LoadError({
 }
 export function SellerProductsPage({
   inventory = false,
+  administrator = false,
 }: {
   inventory?: boolean;
+  administrator?: boolean;
 }) {
-  const owner = useOwner();
+  const owner = useOwner(administrator);
   return owner ? (
     <ProductList
       key={`${owner.scope}-${inventory}`}
@@ -74,19 +85,31 @@ function ProductList({
   const [params, setParams] = useSearchParams();
   const after = params.get('after') ?? undefined,
     lowStock = params.get('lowStock') === 'true';
-  const valid = !after || z.uuid().safeParse(after).success;
+  const valid = after === undefined || z.uuid().safeParse(after).success;
   const query = sellerCatalogueApi.useSellerProductsQuery(
     { ...owner, after, lowStock },
     { skip: !valid, refetchOnMountOrArgChange: true },
   );
-  const path = inventory ? '/seller/inventory' : '/seller/products';
+  const path =
+    inventory && !owner.administrator
+      ? '/seller/inventory'
+      : cataloguePath(owner);
   const data = query.currentData;
   return (
     <div className="page seller-catalogue">
       <PageHeader
-        title={inventory ? 'Inventory' : 'Products'}
+        title={
+          owner.administrator
+            ? 'Catalogue'
+            : inventory
+              ? 'Inventory'
+              : 'Products'
+        }
         breadcrumbs={[
-          { label: 'Seller', to: '/seller' },
+          {
+            label: owner.administrator ? 'Admin' : 'Seller',
+            to: owner.administrator ? '/admin' : '/seller',
+          },
           { label: inventory ? 'Inventory' : 'Products' },
         ]}
         eyebrow={inventory ? 'Stock overview' : 'Your catalogue'}
@@ -96,11 +119,17 @@ function ProductList({
             : 'Manage your products, descriptions and images.'
         }
         action={
-          <Link className="button button--primary" to="/seller/products/new">
+          <Link
+            className="button button--primary"
+            to={`${cataloguePath(owner)}/new`}
+          >
             Add product
           </Link>
         }
       />
+      {owner.administrator && (
+        <Link to="/admin/categories">Manage active categories</Link>
+      )}
       <div className="seller-catalogue-toolbar">
         <label>
           <input
@@ -169,7 +198,13 @@ function ProductList({
             </div>
           )}
           <section className="seller-catalogue-card">
-            <h2>{inventory ? 'Inventory levels' : 'Your products'}</h2>
+            <h2>
+              {owner.administrator
+                ? 'Catalogue products'
+                : inventory
+                  ? 'Inventory levels'
+                  : 'Your products'}
+            </h2>
             {data.items.length === 0 ? (
               <div className="seller-catalogue-empty">
                 <h3>
@@ -184,7 +219,9 @@ function ProductList({
                     ? 'Clear the filter to review your catalogue.'
                     : 'Create a draft product, then add images and stock.'}
                 </p>
-                <Link to={lowStock || after ? path : '/seller/products/new'}>
+                <Link
+                  to={lowStock || after ? path : `${cataloguePath(owner)}/new`}
+                >
                   {lowStock
                     ? 'View all products'
                     : after
@@ -198,7 +235,7 @@ function ProductList({
                   <li key={product.id}>
                     <div>
                       <h3>
-                        <Link to={`/seller/products/${product.id}/edit`}>
+                        <Link to={`${cataloguePath(owner)}/${product.id}/edit`}>
                           {product.name}
                         </Link>
                       </h3>
@@ -228,7 +265,7 @@ function ProductList({
                       <Link
                         className="button button--secondary"
                         aria-label={`${inventory ? 'Adjust stock' : 'Edit product'}: ${product.name}`}
-                        to={`/seller/products/${product.id}/edit${inventory ? '#stock' : ''}`}
+                        to={`${cataloguePath(owner)}/${product.id}/edit${inventory ? '#stock' : ''}`}
                       >
                         {inventory ? 'Adjust stock' : 'Edit product'}
                       </Link>
@@ -260,8 +297,12 @@ function ProductList({
     </div>
   );
 }
-export function SellerNewProductPage() {
-  const owner = useOwner();
+export function SellerNewProductPage({
+  administrator = false,
+}: {
+  administrator?: boolean;
+}) {
+  const owner = useOwner(administrator);
   return owner ? <NewProduct key={owner.scope} owner={owner} /> : null;
 }
 function NewProduct({ owner }: { owner: SellerScope }) {
@@ -275,7 +316,7 @@ function NewProduct({ owner }: { owner: SellerScope }) {
     setMessage('');
     try {
       const product = await create({ ...owner, ...intent }).unwrap();
-      navigate(`/seller/products/${product.id}/edit`, { replace: true });
+      navigate(`${cataloguePath(owner)}/${product.id}/edit`, { replace: true });
     } catch (error) {
       setMessage(catalogueError(error));
       if (!uncertainChange(error)) setPending(undefined);
@@ -288,7 +329,7 @@ function NewProduct({ owner }: { owner: SellerScope }) {
         eyebrow="Catalogue"
         description="Create one product configuration, then add its images and stock."
         breadcrumbs={[
-          { label: 'Products', to: '/seller/products' },
+          { label: 'Products', to: cataloguePath(owner) },
           { label: 'Add product' },
         ]}
       />
@@ -325,14 +366,20 @@ function NewProduct({ owner }: { owner: SellerScope }) {
     </div>
   );
 }
-export function SellerEditProductPage() {
-  const owner = useOwner(),
+export function SellerEditProductPage({
+  administrator = false,
+}: {
+  administrator?: boolean;
+}) {
+  const owner = useOwner(administrator),
     { productId } = useParams();
   if (!productId || !z.uuid().safeParse(productId).success)
     return (
       <div className="page" role="alert">
         <h1>Invalid product link</h1>
-        <Link to="/seller/products">Back to products</Link>
+        <Link to={administrator ? '/admin/catalogue' : '/seller/products'}>
+          Back to products
+        </Link>
       </div>
     );
   return owner ? (
@@ -355,7 +402,7 @@ function ProductEditor({ owner, id }: { owner: SellerScope; id: string }) {
         eyebrow="Catalogue"
         description="Review the current product before making changes."
         breadcrumbs={[
-          { label: 'Products', to: '/seller/products' },
+          { label: 'Products', to: cataloguePath(owner) },
           { label: 'Edit product' },
         ]}
       />
@@ -373,7 +420,7 @@ function ProductEditor({ owner, id }: { owner: SellerScope; id: string }) {
           product={query.currentData}
           fetching={query.isFetching}
           refresh={async () => {
-            await query.refetch().unwrap();
+            return query.refetch().unwrap();
           }}
         />
       ) : null}
@@ -389,19 +436,38 @@ function Editor({
   owner: SellerScope;
   product: SellerProductDetail;
   fetching: boolean;
-  refresh: () => Promise<void>;
+  refresh: () => Promise<SellerProductDetail>;
 }) {
   const [update] = sellerCatalogueApi.useUpdateSellerProductMutation(),
     [stock] = sellerCatalogueApi.useAdjustSellerStockMutation(),
     [upload] = sellerCatalogueApi.useUploadSellerImageMutation(),
-    [remove] = sellerCatalogueApi.useRemoveSellerImageMutation();
+    [remove] = sellerCatalogueApi.useRemoveSellerImageMutation(),
+    [publish] = sellerCatalogueApi.usePublishProductMutation();
+  const [publication, setPublication] = useState<{
+    published: boolean;
+    expectedVersion: number;
+  }>();
+  const [floor, setFloor] = useState<{ version: number; published?: boolean }>({
+    version: product.version,
+    published: product.published,
+  });
+  const meetsFloor = (value: SellerProductDetail, minimum: typeof floor) =>
+    value.version > minimum.version ||
+    (value.version === minimum.version &&
+      (minimum.published === undefined ||
+        value.published === minimum.published));
   const [busy, setBusy] = useState(false),
     [imageUpload, setImageUpload] = useState(false),
     [recovery, setRecovery] = useState(false),
     [message, setMessage] = useState(''),
     [retry, setRetry] = useState<() => Promise<unknown>>();
   const owned = { ...owner, id: product.id },
-    blocked = busy || fetching || recovery || product.version >= 4294967295;
+    blocked =
+      busy ||
+      fetching ||
+      recovery ||
+      !meetsFloor(product, floor) ||
+      product.version >= 4294967295;
   async function perform(
     action: () => Promise<unknown>,
     replayable = false,
@@ -412,9 +478,25 @@ function Editor({
     setMessage('');
     setRetry(undefined);
     try {
-      await action();
+      const result = await action();
+      const receipt = z
+        .object({
+          version: z.number().int().positive(),
+          published: z.boolean().optional(),
+        })
+        .safeParse(result);
+      const nextFloor =
+        receipt.success && receipt.data.version > floor.version
+          ? receipt.data
+          : floor;
+      setFloor(nextFloor);
       setRecovery(true);
-      await refresh();
+      const current = await refresh();
+      if (!meetsFloor(current, nextFloor))
+        throw new Error(
+          'Product readback did not match the acknowledged change.',
+        );
+      setFloor({ version: current.version, published: current.published });
       setRecovery(false);
       setMessage('Change saved. Current product data has been refreshed.');
     } catch (error) {
@@ -428,7 +510,13 @@ function Editor({
   async function reload() {
     setBusy(true);
     try {
-      await refresh();
+      const current = await refresh();
+      if (!meetsFloor(current, floor))
+        throw new Error(
+          'Product readback is older than the acknowledged change.',
+        );
+      setFloor({ version: current.version, published: current.published });
+      setPublication(undefined);
       setRecovery(false);
       setRetry(undefined);
       setMessage(
@@ -443,6 +531,56 @@ function Editor({
   }
   return (
     <>
+      {owner.administrator && (
+        <section className="seller-catalogue-card">
+          <h2>Administrator publication</h2>
+          <p>
+            Owner: {product.sellerId ?? 'Company'}. Content and image changes
+            return this product to draft. Publishing requires an active
+            category, an approved seller when applicable, and an image.
+          </p>
+          {publication === undefined ? (
+            <Button
+              disabled={blocked}
+              onClick={() =>
+                setPublication({
+                  published: !product.published,
+                  expectedVersion: product.version,
+                })
+              }
+            >
+              {product.published ? 'Review unpublish' : 'Review publication'}
+            </Button>
+          ) : (
+            <div role="group" aria-label="Confirm publication">
+              <p>
+                Confirm {publication.published ? 'publishing' : 'unpublishing'}{' '}
+                {product.name} at version {publication.expectedVersion}?
+              </p>
+              <Button
+                disabled={
+                  blocked || publication.expectedVersion !== product.version
+                }
+                onClick={() => {
+                  const body = publication;
+                  setPublication(undefined);
+                  void perform(() =>
+                    publish({
+                      ...owned,
+                      body,
+                    }).unwrap(),
+                  );
+                }}
+              >
+                Confirm publication
+              </Button>
+              <Button onClick={() => setPublication(undefined)}>
+                Cancel publication
+              </Button>
+            </div>
+          )}
+        </section>
+      )}
       <div className="seller-catalogue-toolbar">
         <p>
           <strong>{product.name}</strong> ·{' '}

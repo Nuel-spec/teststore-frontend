@@ -1,18 +1,16 @@
-# TestStore engineering standards
+﻿# TestStore engineering standards
 
 ## Scope
 
-Implement only the active milestone. M00–M11 were merged and approved. M12 covers
-administrator order lookup/details, unpaid cancellation/failure, company fulfilment,
-and returns creation/review/inspection using verified B06/B08 contracts. There is
-no global order/delivery list or return-lines detail endpoint: use known order IDs
-and clearly bounded returns pages. Paid parent order status stays paid; delivery
-and pickup progress are separate. Confirm sensitive operations; never blindly
-replay a non-idempotent write. Provider refund reconciliation, late refunds,
-finance recoveries, catalogue/finance/reports remain outside M12. Identity
-verification and rejected-seller reapplication remain unsupported. General
-support/staff/audit tools belong to M14. Never begin M13 without explicit
-acceptance and authorization. Never merge a PR automatically.
+Implement only the active milestone. M00-M12 were merged and approved. M13 covers
+administrator catalogue, categories/publication, staff earnings, masked bank review,
+commission, payouts/recoveries and reporting using verified B04/B09/B10 contracts.
+Keep administrator initiation and separate finance decisions role-restricted.
+Money and report totals remain exact; provider settlement is never inferred from
+pending/review or browser callbacks. No product deletion, inactive-category list,
+wallet, bank directory, unsupported global metric or identity verification exists.
+M14 support/marketing/staff/general audit tools remain out of scope. Never begin
+M14 without explicit acceptance and authorization. Never merge automatically.
 
 ## Architecture and development
 

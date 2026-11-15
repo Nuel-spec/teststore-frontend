@@ -1,0 +1,110 @@
+﻿.staff-finance {
+  max-width: 90rem;
+}
+.finance-card {
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: var(--space-6);
+  margin-block: var(--space-6);
+  overflow-wrap: anywhere;
+}
+.finance-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  margin-block: var(--space-4);
+}
+.finance-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.finance-values dt {
+  color: var(--color-muted);
+}
+.finance-values dd {
+  margin: var(--space-2) 0 0;
+  overflow-wrap: anywhere;
+}
+.finance-fields {
+  display: grid;
+  gap: var(--space-4);
+  border: 0;
+  min-width: 0;
+  margin: var(--space-4) 0;
+  padding: 0;
+}
+.finance-fields legend {
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+.finance-fields label {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.finance-fields label.finance-check {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+}
+.finance-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+.finance-fields input:not([type='checkbox']),
+.finance-fields select {
+  font: inherit;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+.finance-confirm {
+  border: 2px solid var(--color-primary);
+}
+.finance-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.finance-list > li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+.finance-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+}
+.finance-table-wrap table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 60rem;
+}
+.finance-table-wrap th,
+.finance-table-wrap td {
+  min-width: 8rem;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+@media (max-width: 48rem) {
+  .finance-card {
+    padding: var(--space-4);
+  }
+  .finance-values {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

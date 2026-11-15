@@ -10,7 +10,7 @@ export function WorkspaceLayout({
   items,
   account,
 }: {
-  area: 'Seller' | 'Admin';
+  area: 'Seller' | 'Admin' | 'Finance';
   items: readonly NavigationItem[];
   account?: ReactNode;
 }) {
@@ -23,12 +23,16 @@ export function WorkspaceLayout({
         <aside className="workspace-sidebar" aria-label={`${area} sidebar`}>
           <Brand />
           <p className="sidebar-label">
-            {area === 'Admin' ? 'Marketplace admin' : 'Seller workspace'}
+            {area === 'Admin'
+              ? 'Marketplace admin'
+              : area === 'Finance'
+                ? 'Finance operations'
+                : 'Seller workspace'}
           </p>
           <WorkspaceNavigation items={items} label={`${area} navigation`} />
           <div className="sidebar-footer">
             <span className="workspace-avatar" aria-hidden="true">
-              {area === 'Admin' ? 'A' : 'S'}
+              {area === 'Admin' ? 'A' : area === 'Finance' ? 'F' : 'S'}
             </span>
             <div>
               <strong>{area} workspace</strong>

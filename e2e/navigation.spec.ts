@@ -14,6 +14,9 @@ const sellerTitles: Record<string, string> = {
 };
 const adminTitles: Record<string, string> = { Sellers: 'Seller management' };
 const adminSections: Record<string, string> = {
+  Catalogue: 'Catalogue products',
+  Finance: 'Payout requests',
+  Reports: 'Report filters',
   Orders: 'Look up an order',
   Delivery: 'Look up an order',
   Returns: 'Return requests',
