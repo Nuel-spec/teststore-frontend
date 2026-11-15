@@ -4,6 +4,9 @@ import { mockTokens, mockUser } from './auth-fixtures';
 import { mockCategories, mockProduct } from './catalogue-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/seller/products', () =>
+    HttpResponse.json({ data: { items: [], nextCursor: null } }),
+  ),
   http.get('*/api/v1/categories', () =>
     HttpResponse.json({ data: mockCategories }),
   ),
@@ -24,7 +27,7 @@ export const server = setupServer(
   http.get('*/api/v1/sellers/me/capabilities', () =>
     HttpResponse.json({
       data: {
-        sellerId: 'synthetic-seller',
+        sellerId: '77777777-7777-4777-8777-777777777777',
         status: 'approved',
         canSell: true,
         identityStatus: 'not_started',

@@ -70,9 +70,12 @@ it.each([
       ),
     ).toHaveAttribute('aria-current', 'page');
     expect(
-      screen.getByRole('heading', {
+      await screen.findByRole('heading', {
         level: 2,
-        name: `Coming soon: ${title}`,
+        name:
+          path === '/seller/products'
+            ? 'Your products'
+            : `Coming soon: ${title}`,
       }),
     ).toBeInTheDocument();
     expect(document.title).toBe(`${title} | TestStore`);

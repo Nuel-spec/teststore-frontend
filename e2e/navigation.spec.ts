@@ -1,5 +1,11 @@
 import { expect, test, openPath } from './fixtures';
 
+const sellerSections: Record<string, string> = {
+  Settings: 'Business profile',
+  Products: 'Your products',
+  Inventory: 'Inventory levels',
+};
+
 for (const area of ['Seller', 'Admin']) {
   test(`${area} navigation reaches every section`, async ({
     page,
@@ -31,8 +37,8 @@ for (const area of ['Seller', 'Admin']) {
         page.getByRole('heading', {
           level: 2,
           name:
-            area === 'Seller' && label === 'Settings'
-              ? 'Business profile'
+            area === 'Seller'
+              ? (sellerSections[label] ?? `Coming soon: ${label}`)
               : `Coming soon: ${label}`,
         }),
       ).toBeVisible();

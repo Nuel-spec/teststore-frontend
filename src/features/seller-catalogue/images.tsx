@@ -1,0 +1,150 @@
+import { useState } from 'react';
+import { Button } from '../../shared/ui/button';
+import { Field } from '../../shared/ui/field';
+import { sellerCatalogueApi } from './api';
+import { imageValidation } from './contracts';
+import type {
+  ProductImage,
+  SellerProductDetail,
+  SellerScope,
+} from './contracts';
+
+function PrivateImage({
+  owner,
+  productId,
+  image,
+}: {
+  owner: SellerScope;
+  productId: string;
+  image: ProductImage;
+}) {
+  const query = sellerCatalogueApi.useSellerImageQuery({
+    ...owner,
+    id: productId,
+    imageId: image.id,
+  });
+  return query.currentData ? (
+    <img
+      src={query.currentData}
+      alt={image.alt}
+      width={image.width}
+      height={image.height}
+    />
+  ) : (
+    <div className="seller-image-placeholder" role="status">
+      {query.isError ? 'Image unavailable' : 'Loading image…'}
+    </div>
+  );
+}
+export function ProductImages({
+  owner,
+  product,
+  blocked,
+  onUpload,
+  onRemove,
+}: {
+  owner: SellerScope;
+  product: SellerProductDetail;
+  blocked: boolean;
+  onUpload: (file: File, alt: string) => Promise<void>;
+  onRemove: (imageId: string) => Promise<void>;
+}) {
+  const [file, setFile] = useState<File>(),
+    [alt, setAlt] = useState(''),
+    [error, setError] = useState(''),
+    [removing, setRemoving] = useState<string>();
+  return (
+    <section className="seller-catalogue-card" aria-labelledby="images-title">
+      <h2 id="images-title">Product images</h2>
+      <p>
+        {product.images.length} of 8 images. Image changes return the product to
+        draft. Draft previews require your authenticated account.
+      </p>
+      <ul className="seller-image-grid">
+        {product.images.map((image) => (
+          <li key={image.id}>
+            <PrivateImage owner={owner} productId={product.id} image={image} />
+            <p>{image.alt}</p>
+            <small>
+              {image.width} × {image.height} · WebP
+            </small>
+            {removing === image.id ? (
+              <div
+                className="seller-action-review"
+                role="group"
+                aria-label={`Confirm removal of ${image.alt}`}
+              >
+                <p>Remove this image and return the product to draft?</p>
+                <Button
+                  disabled={blocked}
+                  onClick={async () => {
+                    await onRemove(image.id);
+                    setRemoving(undefined);
+                  }}
+                >
+                  Confirm removal
+                </Button>
+                <Button
+                  variant="secondary"
+                  disabled={blocked}
+                  onClick={() => setRemoving(undefined)}
+                >
+                  Keep image
+                </Button>
+              </div>
+            ) : (
+              <Button
+                variant="secondary"
+                disabled={blocked || !!removing}
+                onClick={() => setRemoving(image.id)}
+              >
+                Remove image: {image.alt}
+              </Button>
+            )}
+          </li>
+        ))}
+      </ul>
+      <form
+        noValidate
+        onSubmit={async (event) => {
+          event.preventDefault();
+          const problem =
+            imageValidation(file) ||
+            (!alt.trim() || alt.trim().length > 150
+              ? 'Enter image alternative text from 1 to 150 characters.'
+              : '');
+          setError(problem);
+          if (!problem && file) await onUpload(file, alt.trim());
+        }}
+      >
+        <fieldset
+          disabled={blocked || product.images.length >= 8 || !!removing}
+        >
+          <legend>Upload an image</legend>
+          <Field
+            label="Product image file"
+            type="file"
+            accept="image/jpeg,image/png,image/webp"
+            onChange={(event) => setFile(event.target.files?.[0])}
+            aria-describedby="upload-help"
+          />
+          <Field
+            label="Image alternative text"
+            value={alt}
+            maxLength={150}
+            onChange={(event) => setAlt(event.target.value)}
+          />
+          <p id="upload-help">
+            JPEG, PNG or WebP, up to 5 MiB. Use a single frame under 16 million
+            pixels. The server validates and re-encodes images; source metadata
+            is removed.
+          </p>
+          <Button type="submit" variant="secondary">
+            Upload image
+          </Button>
+        </fieldset>
+        {error && <p role="alert">{error}</p>}
+      </form>
+    </section>
+  );
+}

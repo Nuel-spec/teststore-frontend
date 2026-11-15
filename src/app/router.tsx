@@ -19,6 +19,11 @@ import { BasketPage } from '../features/basket';
 import { CheckoutPage, CheckoutOrderPage } from '../features/checkout';
 import { OrdersPage, OrderPage } from '../features/orders';
 import { SupportPage } from '../features/support';
+import {
+  SellerProductsPage,
+  SellerNewProductPage,
+  SellerEditProductPage,
+} from '../features/seller-catalogue';
 import { SellerApplicationLayout } from '../areas/seller/application-layout';
 import {
   SellerApplicationPage,
@@ -107,9 +112,26 @@ export const routes: RouteObject[] = [
                       />
                     ),
                   },
+                  { path: 'products', element: <SellerProductsPage /> },
+                  { path: 'products/new', element: <SellerNewProductPage /> },
+                  {
+                    path: 'products/:productId/edit',
+                    element: <SellerEditProductPage />,
+                  },
+                  {
+                    path: 'inventory',
+                    element: <SellerProductsPage inventory />,
+                  },
                   ...sellerNavigation
                     .slice(1)
-                    .filter((item) => item.to !== '/seller/settings')
+                    .filter(
+                      (item) =>
+                        ![
+                          '/seller/settings',
+                          '/seller/products',
+                          '/seller/inventory',
+                        ].includes(item.to),
+                    )
                     .map((item) => ({
                       path: item.to.slice('/seller/'.length),
                       element: (

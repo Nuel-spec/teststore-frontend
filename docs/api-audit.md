@@ -1,5 +1,52 @@
 # API audit
 
+## M08 seller catalogue, images and stock (2026-11-14)
+
+Inspected B04 API documentation and implemented catalogue router/validation/
+service/repository/images, including current reservation-aware stock bounds.
+No collection, seeding, backend write or credential configuration was executed.
+All paths below are relative to `/api/v1`; protected routes require a current
+verified bearer and approved seller, rechecked server-side on each operation.
+
+| Operation    | Verified contract                                                                                                          |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Categories   | Existing public GET `/categories`, active categories                                                                       |
+| Owned list   | GET `/seller/products?after=:uuid&lowStock=true\|false`, at most 50 owned products ordered by ID; items/nextCursor         |
+| Owned detail | GET `/seller/products/:id`, owned projection plus images; others/missing 404                                               |
+| Create       | POST `/seller/products`, strict content body and Idempotency-Key; 201 draft, stock zero                                    |
+| Replace      | PUT `/seller/products/:id`, complete content plus expectedVersion; 200, returns to draft                                   |
+| Stock        | PATCH `/seller/products/:id/stock`, delta/expectedVersion/reasonCode plus Idempotency-Key; productId/stock/version receipt |
+| Upload       | POST `/seller/products/:id/images?alt=:text&expectedVersion=:version`, raw JPEG/PNG/WebP; 201 metadata/productId/version   |
+| Preview      | GET `/seller/products/:id/images/:imageId`, protected owned WebP bytes including drafts                                    |
+| Remove image | DELETE `/seller/products/:id/images/:imageId`, JSON expectedVersion; 204, returns to draft                                 |
+| Unsupported  | No product delete, seller publication, stock ledger read, variant, notification or reservation-total API                   |
+
+Content includes categoryId UUID, trimmed name/description/brand/colour/sizeMetadata
+(1–150/5000/80/80/80), priceMinor integer 1–1e12 and lowStockThreshold integer
+0–1e9. Stock delta is a nonzero integer ±1e9; reasons restock/correction/damage.
+expectedVersion is 1–4294967294. All mutations increment shared product version.
+Only administrator publication is available; stock-only changes preserve it.
+
+Create/stock keys are 8–80 ASCII alphanumeric/underscore/hyphen. Identical replay
+is safe; changed bodies conflict. Stock replay is historical and requires a fresh
+read. Current service checks active reservations against the stock upper bound;
+available stock cannot become negative. Public/private catalogue/media are no-store.
+
+Upload limit is 5 MiB and 16 million decoded pixels, single-frame JPEG/PNG/WebP,
+MIME matching decoded format. Server Sharp normalizes orientation, strips metadata
+and re-encodes WebP within 2048×2048, with at most eight images. Filename/remote URL
+input is not supported. Stored metadata includes contentHash; upload receipt has
+productId/version instead of the detail-only hash field. Client validation is
+convenience, never proof of server acceptance or safe decoding.
+
+Errors include 400 INVALID_INPUT/INVALID_CATEGORY/INVALID_IMAGE, 401
+UNAUTHENTICATED, 403 FORBIDDEN/SELLER_NOT_APPROVED, 404 NOT_FOUND, 409
+STALE_PRODUCT_VERSION/IDEMPOTENCY_CONFLICT/STOCK_OUT_OF_RANGE/VERSION_EXHAUSTED/
+IMAGE_LIMIT_REACHED/IMAGE_IN_USE, 413 BODY_TOO_LARGE/IMAGE_TOO_LARGE,
+415 UNSUPPORTED_IMAGE_TYPE, 429 RATE_LIMITED and safe 500s. Create and stock buckets
+allow 100 attempts/user/15 minutes; uploads 30, Retry-After 900. UI sanitizes errors
+and never displays raw response data. Deletion/publication remain outside scope.
+
 ## M07 seller application/profile/settings (2026-11-14)
 
 Inspected implemented `sellers/router.ts`, service/repository and B03 API document,
