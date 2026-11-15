@@ -20,7 +20,9 @@ List does not supply fulfilment kind/estimate, contacts or dates. Do not fill ga
 using customer/admin routes. Status filtering is current-page client navigation;
 only the optional UUID cursor is supported by the list API.
 
-expectedVersion is integer 1–4294967294; receipt increments exactly once. No
+List versions may be canonical decimal strings from the raw SQL projection or
+numbers; the client normalizes only validated uint32 values to numbers.
+expectedVersion is integer 1–4294967294; the numeric receipt increments exactly once. No
 transition idempotency-key contract exists. Uncertain results require a current
 read and review, never automatic replay. Reads/mutations share 60 attempts per
 15 minutes; responses are no-store. No polling is added. Extra SQL projection

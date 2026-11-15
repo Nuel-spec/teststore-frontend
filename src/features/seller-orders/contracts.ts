@@ -1,6 +1,15 @@
 import { z } from 'zod';
 
 const money = z.number().int().nonnegative().max(Number.MAX_SAFE_INTEGER);
+const numericVersion = z.number().int().positive().max(4294967295);
+const responseVersion = z.union([
+  numericVersion,
+  z
+    .string()
+    .regex(/^[1-9]\d{0,9}$/)
+    .transform(Number)
+    .pipe(numericVersion),
+]);
 export const statuses = [
   'paid',
   'processing',
@@ -26,7 +35,7 @@ export const portionSchema = z.object({
   suborderId: z.uuid(),
   orderId: z.uuid(),
   status: statusSchema,
-  version: z.number().int().positive().max(4294967295),
+  version: responseVersion,
   snapshot: z.object({
     id: z.uuid(),
     sellerId: z.uuid(),

@@ -12,7 +12,7 @@ import {
   sellerOrder,
 } from '../../test/seller-orders-fixtures';
 import { sellerOrdersHandlers } from '../../test/seller-orders-handlers';
-import { transitionSchema } from './contracts';
+import { portionSchema, transitionSchema } from './contracts';
 const detailPath = `/seller/orders/${sellerOrder.suborderId}`;
 function setup(fixture = new SellerOrdersFixture(), path = '/seller/orders') {
   server.use(...sellerOrdersHandlers(fixture));
@@ -38,6 +38,54 @@ async function confirm() {
     screen.getByRole('button', { name: 'Confirm status change' }),
   );
 }
+it('loads delivered and cancelled portions with textual database versions', async () => {
+  const fixture = new SellerOrdersFixture();
+  fixture.portions[0]!.status = 'delivered';
+  fixture.portions[0]!.version = 4;
+  const cancelled = structuredClone(sellerOrder);
+  cancelled.suborderId = 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa';
+  cancelled.snapshot.id = cancelled.suborderId;
+  cancelled.status = 'cancelled';
+  cancelled.version = 2;
+  fixture.portions.push(cancelled);
+  setup(fixture);
+  await screen.findByRole('link', {
+    name: `Portion ${sellerOrder.suborderId}`,
+  });
+  expect(screen.getByText('Delivered', { selector: 'span' })).toBeVisible();
+  expect(screen.getByText('Cancelled', { selector: 'span' })).toBeVisible();
+  await userEvent.click(
+    screen.getByRole('link', { name: `Portion ${sellerOrder.suborderId}` }),
+  );
+  await screen.findByRole('heading', { name: 'Purchased items' });
+  expect(screen.getByText('4', { selector: 'dd' })).toBeVisible();
+  expect(screen.queryByRole('button', { name: /Review change/ })).toBeNull();
+});
+it('normalizes bounded digit-string versions while keeping numeric response versions supported', () => {
+  for (const version of [4, '4', '4294967295']) {
+    expect(portionSchema.parse({ ...sellerOrder, version }).version).toBe(
+      Number(version),
+    );
+  }
+  for (const version of [
+    '',
+    '0',
+    '04',
+    '-1',
+    '1.5',
+    '1e2',
+    ' 4 ',
+    '4294967296',
+    '99999999999999999999',
+    0,
+    true,
+    null,
+  ]) {
+    expect(portionSchema.safeParse({ ...sellerOrder, version }).success).toBe(
+      false,
+    );
+  }
+});
 it('loads seller-owned paid portions and keeps current-page status filters in the URL', async () => {
   const { fixture, router } = setup();
   await screen.findByRole('link', {

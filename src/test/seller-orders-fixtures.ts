@@ -48,7 +48,9 @@ export class SellerOrdersFixture {
         status: 200,
         json: {
           data: {
-            items: items.slice(0, 50),
+            items: items
+              .slice(0, 50)
+              .map((item) => ({ ...item, version: String(item.version) })),
             nextCursor: items.length > 50 ? items[49]!.suborderId : null,
           },
         },
