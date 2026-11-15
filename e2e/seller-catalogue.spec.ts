@@ -162,6 +162,7 @@ test('inventory filters, cursor navigation and mobile layout use server-owned qu
     fullPage: true,
   });
   await page.getByLabel('Low stock only').check();
+  await expect(page.getByLabel('Low stock only')).toBeChecked();
   await expect(page).toHaveURL(/lowStock=true/);
   await expect(
     page.getByRole('link', { name: sellerProduct.name, exact: true }),

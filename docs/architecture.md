@@ -375,7 +375,9 @@ remain authoritative on every operation, including after suspension.
 
 One RTK Query API owns server state. URL state owns cursors/low-stock filtering;
 local React/RHF state holds drafts and immutable prepared operations. Lists are
-cursor pages, with page-local inventory counts and no speculative totals. Monetary
+cursor pages, with page-local inventory counts and no speculative totals.
+The controlled low-stock checkbox commits URL navigation synchronously to prevent
+native checked-state rollback while the router transition is pending. Monetary
 strings allow at most two decimals and convert whole/fraction digits separately to
 integer minor units. Full replacement cannot silently write stock/publication or
 owner fields. Only administrator publication is implemented by the backend; seller

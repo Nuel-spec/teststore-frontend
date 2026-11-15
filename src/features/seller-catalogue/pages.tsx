@@ -107,7 +107,9 @@ function ProductList({
             type="checkbox"
             checked={lowStock}
             onChange={(event) =>
-              setParams(event.target.checked ? { lowStock: 'true' } : {})
+              setParams(event.target.checked ? { lowStock: 'true' } : {}, {
+                flushSync: true,
+              })
             }
           />{' '}
           Low stock only
