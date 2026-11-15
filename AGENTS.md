@@ -2,15 +2,15 @@
 
 ## Scope
 
-Implement only the active milestone. M00-M12 were merged and approved. M13 covers
-administrator catalogue, categories/publication, staff earnings, masked bank review,
-commission, payouts/recoveries and reporting using verified B04/B09/B10 contracts.
-Keep administrator initiation and separate finance decisions role-restricted.
-Money and report totals remain exact; provider settlement is never inferred from
-pending/review or browser callbacks. No product deletion, inactive-category list,
-wallet, bank directory, unsupported global metric or identity verification exists.
-M14 support/marketing/staff/general audit tools remain out of scope. Never begin
-M14 without explicit acceptance and authorization. Never merge automatically.
+Implement only the active milestone. M00-M13 were merged and approved. M14 covers
+staff support, banners/review moderation, campaign creation/dispatch, suppression
+and safe email metadata using verified B10/B11 contracts. No general audit feed,
+audit export, staff directory/role edits or campaign directory/content read exists.
+Expose available resource histories and missing contracts honestly. Confirm
+sensitive writes; keep plain text, immutable retries and separate staff permissions.
+No live campaign/support/suppression/worker action is authorized by implementation.
+Identity collection remains blocked. Never begin M15 without explicit acceptance
+and authorization. Never merge automatically.
 
 ## Architecture and development
 

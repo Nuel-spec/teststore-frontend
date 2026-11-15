@@ -1,4 +1,4 @@
-import { Outlet } from 'react-router-dom';
+﻿import { Outlet } from 'react-router-dom';
 import { Brand } from './brand';
 import { NavigationDrawer } from './navigation-drawer';
 import { WorkspaceNavigation } from './workspace-navigation';
@@ -10,7 +10,7 @@ export function WorkspaceLayout({
   items,
   account,
 }: {
-  area: 'Seller' | 'Admin' | 'Finance';
+  area: 'Seller' | 'Admin' | 'Finance' | 'Support';
   items: readonly NavigationItem[];
   account?: ReactNode;
 }) {
@@ -27,7 +27,9 @@ export function WorkspaceLayout({
               ? 'Marketplace admin'
               : area === 'Finance'
                 ? 'Finance operations'
-                : 'Seller workspace'}
+                : area === 'Support'
+                  ? 'Support operations'
+                  : 'Seller workspace'}
           </p>
           <WorkspaceNavigation items={items} label={`${area} navigation`} />
           <div className="sidebar-footer">

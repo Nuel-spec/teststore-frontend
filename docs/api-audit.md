@@ -502,3 +502,66 @@ do not trigger earnings materialization, infer liquidity or mix provider modes.
 Advanced B08 refund/provider reconciliation, late-payment refund and external
 recovery workflow controls remain backend operational tools; M13 exposes B09
 source recovery ceilings and original-reference payout reconciliation only.
+
+## M14: B10 content and B11 company support/marketing
+
+Verified local backend support router/service/validation, marketing service,
+merchandising router/service/validation, B11.md/request index and B10 contracts.
+No live API, seed, worker, support message, campaign or suppression was executed.
+All protected operations use current verified Bearer accounts; B11 shared limit
+is 100/15 minutes, support sends additionally 30/15 minutes. Guest/order credentials
+are not company-support authority. Backend role and assignee checks remain decisive.
+
+Support/admin GET /support/threads?after returns the shared queue, ascending UUIDs,
+max 50; owners' existing reads retain strict ownership. GET /:id returns
+id/ownerId/assignedTo/subject/status/version. PATCH /:id takes status open/closed,
+expectedVersion and optional assignedTo UUID/null; assignee must be a verified
+support/administrator. Assignment is routing metadata, not exclusive access.
+GET /:id/messages?after=0&limit=50 uses exact ascending uint64 decimal-string IDs;
+nextCursor is only pagination, not a claim that another participant read a message.
+POST messages uses clientId UUID/body plain text <=2,000. Same author/thread/key
+replay is exact, including after close; changed content conflicts. Staff cannot
+create owner threads. No attachments, customer directory, SLA/unread metadata or
+support-audit read endpoint exists. HTTP refresh/history is supported; no socket,
+push delivery or read-receipt claim is introduced.
+
+Administrator GET /admin/banners?after&limit=20 and /admin/reviews?after&limit=20
+return ascending UUID pages (server max 50). Review projection includes ID,
+productId, rating/body/status/version, not customer identity. PATCH review takes
+decision approved/rejected, expectedVersion and appropriate/spam/abuse/personal_data/
+irrelevant reason; approval requires appropriate, rejection forbids it. Rating
+positivity is not an eligibility gate for moderation. POST /admin/banners and PUT
+/:id (full replacement plus expectedVersion) use title <=150/body <=500 plain text,
+existing product imageId, targetType product/category, targetId, draft/published/
+archived, nullable whole-second UTC startsAt/endsAt with ordered bounds. Creation
+is non-idempotent. No deletion or dedicated banner image upload exists. Public
+GET /banners pages only server-eligible published content, schedules and targets;
+storefront promotions use that projection and existing public product-image bytes.
+The browser never reconstructs visibility from the administrator list.
+
+Administrator POST /admin/marketing/campaigns uses clientId UUID, subject <=150
+and body <=2,000 plain text; encrypted content is immutable and identical requester/
+clientId/body replay returns current ID/status/version. No campaign list, content
+read or edit endpoint exists. GET /:id returns safe metadata and grouped
+status/count deliveryStates (SQL count may be a decimal string). POST /:id/dispatch
+uses expectedVersion; first dispatch freezes <=500 verified, opted-in, unsuppressed
+recipients and queues once. Replays of a dispatched campaign return ID/status
+without version/recipients; new dispatch may return recipient count. Readback
+confirms dispatched version; no recipient export or audience preview is inferred.
+AUDIENCE_TOO_LARGE is 422; stale versions/conflicting keys are 409. Pending,
+fake_accepted and transport acceptance are distinct from recipient delivery/read.
+No live marketing adapter or worker execution is authorized by this implementation.
+
+POST /admin/marketing/suppressions takes a known userId with existing preference,
+returns suppressed:true, increments backend preference version/audit. There is no
+other-user preference read or unsuppression endpoint; unknown outcomes stay locked
+without a blind refresh/repeat control. GET /admin/notifications/email-jobs/:id is
+administrator-only safe id/status/attempts/lastError/attemptsHistory. No recipient,
+payload, token, listing, resend or transport action is exposed. Unknown error text
+is hidden by the UI; no HTML is rendered. All feature DTO schemas strip extra fields.
+
+No general marketplace audit feed/search/export or staff directory/invitation/role
+edit/revocation route exists. The Audit history page links to existing seller,
+order and payout projections with explicit limitations. Backend support/marketing/
+merchandising audit persistence does not imply a public read contract. Staff & roles
+explains provisioning dependency; no invented requests or fictitious events appear.

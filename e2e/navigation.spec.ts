@@ -1,4 +1,4 @@
-import { expect, test, openPath } from './fixtures';
+﻿import { expect, test, openPath } from './fixtures';
 
 const sellerSections: Record<string, string> = {
   Settings: 'Business profile',
@@ -12,9 +12,18 @@ const sellerTitles: Record<string, string> = {
   Settings: 'Store settings',
   Earnings: 'Earnings & payouts',
 };
-const adminTitles: Record<string, string> = { Sellers: 'Seller management' };
+const adminTitles: Record<string, string> = {
+  Sellers: 'Seller management',
+  Content: 'Storefront content',
+  Support: 'Support inbox',
+  'Audit log': 'Audit history',
+};
 const adminSections: Record<string, string> = {
   Catalogue: 'Catalogue products',
+  Content: 'Homepage banners',
+  Support: 'Conversations',
+  'Staff & roles': 'Staff management unavailable',
+  'Audit log': 'Available resource histories',
   Finance: 'Payout requests',
   Reports: 'Report filters',
   Orders: 'Look up an order',

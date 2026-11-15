@@ -1,4 +1,4 @@
-import type { User } from '../features/auth/contracts';
+﻿import type { User } from '../features/auth/contracts';
 
 export function mockTokens(role: User['role'] = 'customer') {
   const prefix =
@@ -6,9 +6,11 @@ export function mockTokens(role: User['role'] = 'customer') {
       ? 'a'
       : role === 'seller'
         ? 's'
-        : role === 'finance'
-          ? 'f'
-          : 'c';
+        : role === 'support'
+          ? 'u'
+          : role === 'finance'
+            ? 'f'
+            : 'c';
   return {
     data: {
       accessToken: prefix.repeat(43),

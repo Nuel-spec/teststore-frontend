@@ -545,3 +545,33 @@ the complete server-generated, formula-neutralized payload and its 5,000-row bou
 it is never reconstructed from a visible page. Balances are current positions,
 with observation time, rather than historical date-period balances. No remote
 records are duplicated in client slices and no unsupported business metrics exist.
+
+## ADR 025: Shared staff support and explicit content/audit boundaries (M14)
+
+Keep owner-only support thread reads unchanged. New account-scoped staff queries
+accept the backend's shared queue and reuse existing plain-text history/send
+contracts through a data-only public export. A separate support-role shell is
+limited to `/staff/support`; administrators use their own shell. Assignment and
+close/reopen are immutable reviewed versioned operations; stale/unknown outcomes
+lock further writes until authoritative reads. Replies alone retain exact clientId
+recovery in memory. UUID pages and exact uint64 message history remain distinct.
+No websocket dependency or optimistic delivery/read state is introduced.
+
+Administrator content owns RHF/Zod drafts, safe server records and explicit
+confirmations. Banner replacement is versioned; review moderation enforces content
+reasons independently of rating. Campaign creation retains exact clientId/content
+recovery, while dispatch freezes the backend audience once and reads current
+metadata. There is no campaign directory or saved-content read; known-ID lookup
+and an operational content-retention explanation replace invented records. Hard
+suppression requires explicit irreversible-effect review and has no blind recovery
+when its outcome is unknown. Email metadata never enables payload access or resend.
+Public promotions read the public published projection, use internal typed targets
+and server image paths, and invalidate alongside administrator content changes.
+
+One RTK API owns server state, keyed by account and resource/cursor; private unused
+queries expire immediately and account reset remains authoritative. URL state owns
+page/filter/navigation, local state holds confirmations/receipts/replay only. Forms
+use shared tokens and semantic primitives; hostile text is escaped by React and
+HTML/unsafe control inputs are rejected. No generic backend error or email payload
+is rendered. General audit and staff-management pages disclose missing contracts
+and link to existing resource histories rather than simulating completeness.

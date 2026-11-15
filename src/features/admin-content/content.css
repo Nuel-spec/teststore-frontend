@@ -1,0 +1,105 @@
+﻿.admin-content {
+  max-width: 90rem;
+}
+.content-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: var(--space-6);
+  margin-block: var(--space-6);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.content-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  align-items: center;
+  margin-block: var(--space-4);
+}
+.content-fields {
+  border: 0;
+  padding: 0;
+  min-width: 0;
+  display: grid;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+.content-fields legend {
+  font-weight: 600;
+}
+.content-fields label {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+.content-fields input:not([type='checkbox']),
+.content-fields textarea,
+.content-fields select {
+  font: inherit;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+.content-fields label.content-check {
+  display: flex;
+  align-items: start;
+  gap: var(--space-3);
+}
+.content-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.content-message {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.content-confirm {
+  border: 2px solid var(--color-primary);
+}
+@media (max-width: 48rem) {
+  .content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .content-card {
+    padding: var(--space-4);
+  }
+}
+.promotion-image {
+  display: block;
+  width: 100%;
+  max-height: 24rem;
+  object-fit: contain;
+  margin-block: var(--space-4);
+}
+.content-card > label {
+  display: grid;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+.content-card > label select {
+  font: inherit;
+  width: 100%;
+  min-height: 44px;
+  min-width: 0;
+  padding: var(--space-2);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+}
+.content-confirm > .button + .button {
+  margin-top: var(--space-3);
+}
