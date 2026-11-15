@@ -12,6 +12,11 @@ const sellerTitles: Record<string, string> = {
   Settings: 'Store settings',
   Earnings: 'Earnings & payouts',
 };
+const adminTitles: Record<string, string> = { Sellers: 'Seller management' };
+const adminSections: Record<string, string> = {
+  Sellers: 'Seller applications',
+  'Application review': 'Manual review queue',
+};
 
 for (const area of ['Seller', 'Admin']) {
   test(`${area} navigation reaches every section`, async ({
@@ -33,7 +38,10 @@ for (const area of ['Seller', 'Admin']) {
       await expect(
         page.getByRole('heading', {
           level: 1,
-          name: area === 'Seller' ? (sellerTitles[label] ?? label) : label,
+          name:
+            area === 'Seller'
+              ? (sellerTitles[label] ?? label)
+              : (adminTitles[label] ?? label),
           exact: true,
         }),
       ).toBeVisible();
@@ -43,7 +51,7 @@ for (const area of ['Seller', 'Admin']) {
           name:
             area === 'Seller'
               ? (sellerSections[label] ?? `Coming soon: ${label}`)
-              : `Coming soon: ${label}`,
+              : (adminSections[label] ?? `Coming soon: ${label}`),
         }),
       ).toBeVisible();
       if (isMobile) {

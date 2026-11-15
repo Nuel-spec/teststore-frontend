@@ -1,0 +1,166 @@
+.admin-sellers {
+  max-width: 90rem;
+}
+.admin-sellers-card {
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: var(--space-6);
+  margin-block: var(--space-6);
+}
+.admin-sellers-card h2 {
+  margin-top: 0;
+}
+.admin-sellers-card p {
+  color: var(--color-muted);
+}
+.admin-sellers-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+.admin-sellers select {
+  min-height: 44px;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-3);
+  font: inherit;
+}
+.admin-seller-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.admin-seller-counts > div {
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-medium);
+  padding: var(--space-6);
+}
+.admin-seller-counts dt {
+  color: var(--color-muted);
+}
+.admin-seller-counts dd {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: var(--space-3) 0 0;
+}
+.admin-sellers-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.admin-sellers-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.admin-sellers-list li > div {
+  min-width: 0;
+}
+.admin-sellers-list small {
+  overflow-wrap: anywhere;
+}
+.admin-sellers-list h3,
+.admin-sellers-list p,
+.admin-sellers-card h2 {
+  overflow-wrap: anywhere;
+}
+.admin-seller-status {
+  display: inline-block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-small);
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  font-weight: 600;
+}
+.admin-seller-status--approved {
+  background: var(--color-mint);
+}
+.admin-sellers-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+.admin-sellers-grid .admin-sellers-card {
+  margin-block: 0;
+}
+.admin-seller-details {
+  display: grid;
+  gap: var(--space-4);
+}
+.admin-seller-details dt {
+  color: var(--color-muted);
+}
+.admin-seller-details dd {
+  margin: var(--space-2) 0 0;
+  overflow-wrap: anywhere;
+}
+.admin-seller-fields {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.admin-seller-fields legend {
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+.admin-seller-check {
+  display: flex;
+  gap: var(--space-3);
+  align-items: start;
+}
+.admin-seller-check input {
+  width: 1.2rem;
+  height: 1.2rem;
+  flex-shrink: 0;
+  accent-color: var(--color-primary);
+}
+.admin-seller-confirmation {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-4);
+  overflow-wrap: anywhere;
+}
+.admin-seller-confirmation .button {
+  margin: var(--space-2);
+}
+.admin-seller-audit {
+  padding-left: var(--space-6);
+}
+.admin-seller-audit li {
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  overflow-wrap: anywhere;
+}
+@media (max-width: 64rem) {
+  .admin-seller-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 48rem) {
+  .admin-sellers-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-sellers-list li {
+    flex-wrap: wrap;
+  }
+  .admin-sellers-card {
+    padding: var(--space-4);
+  }
+}

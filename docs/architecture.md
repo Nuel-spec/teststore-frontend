@@ -454,3 +454,30 @@ changes retain the existing API-reset policy. No bearer value appears in img src
 Image removal requires explicit confirmation and both upload/removal respect the
 shared product version. Uncertain uploads are recovered through a current image
 list; no automatic binary retry risks duplicate attachment.
+
+## ADR 022: M11 manual seller decisions with audit readback
+
+The admin-sellers feature injects four verified B03 operations into the existing
+RTK Query API. App composes overview, seller management and manual review routes;
+areas retain shell ownership. Private query arguments include the authenticated
+administrator account. Cache expiry and the existing authentication reset prevent
+private records carrying across users. Profile and audit versions normalize
+bounded numbers/canonical decimal strings; requested IDs, page order/cursors,
+receipt identity/status/version and ordered audit versions are checked at runtime.
+
+Overview counts and URL status filters cover only the returned cursor page of up
+to 50 records. No global totals, search, submission date or identity results are
+inferred. The verification route names the manual application workflow explicitly.
+Identity remains not_started and approval never grants staff roles or publication.
+
+A required acknowledgement precedes a separate confirmation. Only lifecycle-legal
+status/reason/version fields reach the strict PATCH body; self-decisions are
+blocked locally and remain backend-authorized. There is no optimistic update,
+idempotency key, persisted decision or automatic replay. Errors and uncertain
+receipts lock further decisions until explicit refresh of profile and history.
+Both reads must agree before a new review; version barriers keep forms behind
+rendered current data. Success requires fresh profile plus the committed audit
+version/status. Permission loss hides the profile, including contact information.
+Decisions invalidate admin and affected seller/public caches. Audit timestamps
+come from source records and are displayed in Lagos time. Tests use only synthetic
+fixtures and isolated stores/routers; no live decisions or identity calls run.

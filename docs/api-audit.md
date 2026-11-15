@@ -335,3 +335,43 @@ payments, finance, reviews, support, marketing, notifications, health/readiness.
 M00 creates an empty API service and executes no collection requests. Backend
 origin, collection identity/version, conflicting operations, and security contracts
 remain explicit dependencies for subsequent milestones.
+
+## M11 verified administrator seller review (2026-11-15)
+
+Read B03.md and src/sellers/{router,service,repository,schema}.ts from the
+local authoritative backend checkout at 3b14e4f. All paths use /api/v1 and require
+a verified administrator bearer session; other staff roles are not administrators.
+
+| Method/path                            | Confirmed contract                                                                                                           |
+| -------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
+| GET /admin/sellers?after=:uuid         | At most 50 ascending UUID profiles; data.items and nextCursor. No status/search/size query.                                  |
+| GET /admin/sellers/:sellerId           | Current seller profile, not identity-provider results.                                                                       |
+| PATCH /admin/sellers/:sellerId/status  | Strict status, expectedVersion and reasonCode. Atomic version increment and audit insertion; no idempotency/replay contract. |
+| GET /admin/sellers/:sellerId/decisions | data array ordered by sellerVersion, no cursor/pagination contract.                                                          |
+
+Profile fields are id, userId, sellerType, displayName, nullable businessName,
+phone, status, identityStatus (only not_started) and version. Status lifecycle:
+pending to approved/rejected; approved to suspended; suspended to approved/rejected;
+rejected terminal. Reasons: manual_review, incomplete_profile, policy_violation,
+seller_request. expectedVersion is an integer 1 through 4294967294; stored profile
+versions may reach unsigned 32-bit maximum. Client accepts bounded numeric or
+canonical decimal response versions and sends numeric expectedVersion.
+
+Audit fields: id, actorId, fromStatus, toStatus, reasonCode, sellerVersion,
+createdAt (SQL Date serialized as ISO). No submission time, email, address, identity
+document/provider proof or free-text reviewer note is supplied. Self-decisions
+(userId equals actor ID) are forbidden for all transitions. Stale/repeated writes
+return STALE_SELLER_VERSION and do not create another audit row.
+
+Confirmed errors: INVALID_INPUT 400, UNAUTHENTICATED 401, FORBIDDEN and
+SELF_APPROVAL_FORBIDDEN 403, NOT_FOUND 404, STALE_SELLER_VERSION and
+INVALID_SELLER_TRANSITION 409, RATE_LIMITED 429. Decision limiter is 100 per user
+per 15 minutes, Retry-After 900. Unknown response details are redacted. Non-success
+or uncertain writes require reads and fresh review, never a blind retry.
+
+Identity collection/provider/results remain deferred; the existing verification
+submission returns 503 and is not called. No admin aggregate endpoint exists.
+Counts and status filters are explicitly page-local. Approval does not verify
+identity, grant staff roles or allow seller product self-publication. M12
+operations and M13 catalogue/finance/report endpoints are outside this milestone.
+No backend seed, worker, collection or live mutation was executed for validation.
