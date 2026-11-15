@@ -1,12 +1,21 @@
 import { test as base, expect } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { mockCategories, mockProduct } from '../src/test/catalogue-fixtures';
+import { emptyStatement } from '../src/test/seller-finance-fixtures';
 
 export const test = base.extend({
   page: async ({ page }, use) => {
     // Every API request is intercepted: browser tests never reach a real backend.
     await page.route('**/api/v1/**', async (route) => {
       const path = new URL(route.request().url()).pathname;
+      if (path === '/api/v1/seller/earnings')
+        return route.fulfill({ json: { data: emptyStatement } });
+      if (path === '/api/v1/seller/payouts')
+        return route.fulfill({
+          json: { data: { items: [], nextCursor: null } },
+        });
+      if (path === '/api/v1/seller/bank')
+        return route.fulfill({ json: { data: { items: [] } } });
       if (path === '/api/v1/categories')
         return route.fulfill({ json: { data: mockCategories } });
       if (path === '/api/v1/products') {

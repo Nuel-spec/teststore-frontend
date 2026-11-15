@@ -5,6 +5,12 @@ const sellerSections: Record<string, string> = {
   Products: 'Your products',
   Inventory: 'Inventory levels',
   Orders: 'Your order portions',
+  Earnings: 'Statement balances',
+  Payments: 'Your payouts',
+};
+const sellerTitles: Record<string, string> = {
+  Settings: 'Store settings',
+  Earnings: 'Earnings & payouts',
 };
 
 for (const area of ['Seller', 'Admin']) {
@@ -27,10 +33,7 @@ for (const area of ['Seller', 'Admin']) {
       await expect(
         page.getByRole('heading', {
           level: 1,
-          name:
-            area === 'Seller' && label === 'Settings'
-              ? 'Store settings'
-              : label,
+          name: area === 'Seller' ? (sellerTitles[label] ?? label) : label,
           exact: true,
         }),
       ).toBeVisible();

@@ -6,5 +6,6 @@ export const sellerNavigation = [
   { label: 'Inventory', to: '/seller/inventory', icon: 'box' },
   { label: 'Orders', to: '/seller/orders', icon: 'orders' },
   { label: 'Earnings', to: '/seller/earnings', icon: 'wallet' },
+  { label: 'Payments', to: '/seller/payouts', icon: 'wallet' },
   { label: 'Settings', to: '/seller/settings', icon: 'settings' },
 ] as const satisfies readonly NavigationItem[];
