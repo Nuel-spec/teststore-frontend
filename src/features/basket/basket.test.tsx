@@ -332,6 +332,29 @@ it('refetches a stale basket version and requires a newly intended change', asyn
       fixture.requests.filter((request) => request.method === 'GET').length,
     ).toBeGreaterThan(1),
   );
+  // A started GET is not a rendered current basket. Wait for readback, then
+  // enter the new intent rather than racing the server-driven form reset.
+  const refreshed = await store
+    .dispatch(
+      basketApi.endpoints.basket.initiate('guest', { subscribe: false }),
+    )
+    .unwrap();
+  expect(refreshed?.version).toBe(2);
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: 'Refresh basket' }),
+    ).toBeEnabled(),
+  );
+  await waitFor(() =>
+    expect(
+      screen.getByRole('button', { name: 'Update quantity' }),
+    ).toBeEnabled(),
+  );
+  const currentQuantity = screen.getByLabelText(
+    `Quantity for ${mockProduct.name}`,
+  );
+  await userEvent.clear(currentQuantity);
+  await userEvent.type(currentQuantity, '2');
   await userEvent.click(
     screen.getByRole('button', { name: 'Update quantity' }),
   );
