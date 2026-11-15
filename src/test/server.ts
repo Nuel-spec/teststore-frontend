@@ -2,8 +2,18 @@ import { http, HttpResponse } from 'msw';
 import { setupServer } from 'msw/node';
 import { mockTokens, mockUser } from './auth-fixtures';
 import { mockCategories, mockProduct } from './catalogue-fixtures';
+import { emptyStatement } from './seller-finance-fixtures';
 
 export const server = setupServer(
+  http.get('*/api/v1/seller/earnings', () =>
+    HttpResponse.json({ data: emptyStatement }),
+  ),
+  http.get('*/api/v1/seller/payouts', () =>
+    HttpResponse.json({ data: { items: [], nextCursor: null } }),
+  ),
+  http.get('*/api/v1/seller/bank', () =>
+    HttpResponse.json({ data: { items: [] } }),
+  ),
   http.get('*/api/v1/seller/orders', () =>
     HttpResponse.json({ data: { items: [], nextCursor: null } }),
   ),

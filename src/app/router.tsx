@@ -21,6 +21,12 @@ import { OrdersPage, OrderPage } from '../features/orders';
 import { SupportPage } from '../features/support';
 import { SellerOrdersPage } from '../features/seller-orders';
 import {
+  SellerOverviewPage,
+  SellerEarningsPage,
+  SellerPaymentsPage,
+  SellerPayoutAccountPage,
+} from '../features/seller-finance';
+import {
   SellerProductsPage,
   SellerNewProductPage,
   SellerEditProductPage,
@@ -106,16 +112,21 @@ export const routes: RouteObject[] = [
                 children: [
                   {
                     index: true,
-                    element: (
-                      <WorkspaceOverview
-                        area="Seller"
-                        items={sellerNavigation}
-                      />
-                    ),
+                    element: <SellerOverviewPage />,
                   },
                   { path: 'products', element: <SellerProductsPage /> },
                   { path: 'orders', element: <SellerOrdersPage /> },
                   { path: 'orders/:suborderId', element: <SellerOrdersPage /> },
+                  { path: 'earnings', element: <SellerEarningsPage /> },
+                  { path: 'payouts', element: <SellerPaymentsPage /> },
+                  {
+                    path: 'payouts/:payoutId',
+                    element: <SellerPaymentsPage />,
+                  },
+                  {
+                    path: 'settings/payment',
+                    element: <SellerPayoutAccountPage />,
+                  },
                   { path: 'products/new', element: <SellerNewProductPage /> },
                   {
                     path: 'products/:productId/edit',
@@ -134,6 +145,8 @@ export const routes: RouteObject[] = [
                           '/seller/products',
                           '/seller/inventory',
                           '/seller/orders',
+                          '/seller/earnings',
+                          '/seller/payouts',
                         ].includes(item.to),
                     )
                     .map((item) => ({

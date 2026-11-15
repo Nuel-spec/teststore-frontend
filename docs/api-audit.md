@@ -1,5 +1,61 @@
 # API audit
 
+## M10 seller earnings, payout reads and bank submissions (2026-11-15)
+
+Inspected implemented B09 router/service/validation/provider types and API policy.
+Only current verified customer/seller bearer plus approved seller profile grants
+seller access. Guest/order tokens are rejected; ownership is enforced server-side.
+No provider, seed, collection, worker or private environment was executed/read.
+
+| Operation              | Verified contract                                                                                                                              |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Statement              | GET `/api/v1/seller/earnings?after=:entryUuid`; own statement, all source positions/recoveries, at most 50 UUID-ordered entries and nextCursor |
+| Payout list            | GET `/api/v1/seller/payouts?after=:payoutUuid`; own UUID-ordered records, at most 50, items/nextCursor                                         |
+| Payout detail          | GET `/api/v1/seller/payouts/:id`; owning approved seller; record plus up to 100 ordered events                                                 |
+| Current bank           | GET `/api/v1/seller/bank`; items of current own masked bank submissions                                                                        |
+| Submit bank            | POST `/api/v1/seller/bank`, Idempotency-Key; strict bankCode/accountNumber/accountName; 201 bank verification state                            |
+| Unavailable to sellers | Payout creation/approval/reconciliation, bank approval, finance recovery decisions, commission configuration                                   |
+| Missing contracts      | Dashboard metrics/chart/global counts, chronological payout sort, bank directory and statement download                                        |
+
+All responses use data/meta.requestId and no-store. B09 shares 60 attempts/user
+per 15 minutes. Cursors are optional UUIDs; no arbitrary search/status/date/limit
+parameters are sent. Client query arguments include account and seller IDs, DTOs
+validate ownership, page ordering and cursor consistency, and unused private
+queries expire immediately. Extra projection/provider details are stripped.
+
+Aggregates and signed ledger fields are canonical decimal integer strings.
+BigInt formats them without Number conversion, truncation or floating-point
+rounding. Per-source/payout monetary values are safe bounded integer minor units;
+payout amounts are 100000–50000000 NGN minor units. Statement totals span all
+source data independently of ledger pages; delivery is excluded from seller net.
+Seven elapsed days after delivered/collected and unresolved return/refund holds
+govern eligibility. Reservations/recovery offsets remain server decisions.
+
+Provider fake/paystack_test/paystack_live is displayed explicitly. Payout statuses
+requested/approved/submitting/pending/succeeded/review/rejected/failed/abandoned/
+blocked/reversed are separate from submitted/settled/restored accounting flags.
+A later review cannot be presented as release of previously paid funds. Payout
+detail event names are shown; raw details, recipient codes and provider payloads
+are omitted. No frontend transfer initiation/reconciliation endpoint is called.
+
+Bank code is 3–12 digits, account number exactly ten digits, trimmed name 2–150.
+Full account number is sent only in the POST body; responses expose lastFour,
+submitted/resolved names, nameMatches, current, provider, status and numeric
+version. Verified is not finance-approved or identity-verified. Submission replaces
+the current record; existing submitted transfers keep their bank snapshot.
+Identical body/key replay returns current state of the earlier submission, even
+when it is no longer current. Uncertain retries are explicit and identical;
+confirmed submission followed by a failed read never offers mutation replay.
+Form/prepared input stays memory-only, mutation state resets after settlement,
+and browser storage/logs/URLs never receive full account numbers.
+
+Errors include INVALID_INPUT/AMBIGUOUS_CREDENTIALS (400), UNAUTHENTICATED (401),
+FORBIDDEN (403), NOT_FOUND (404), SELLER_NOT_APPROVED/IDEMPOTENCY_CONFLICT/
+LEDGER_INCONSISTENT (409), RATE_LIMITED (429), PAYOUTS_NOT_CONFIGURED/provider
+uncertainty (503) and safe 500s. Raw errors are redacted. Live beneficiary checks,
+finance approval, actual transfers/fees, webhooks/email and staff reconciliation
+remain separate acceptance gates; synthetic tests establish none of these.
+
 ## M09 seller orders and preparation (2026-11-15)
 
 Verified B08 router/validation/service and B05/B06 snapshot construction in the

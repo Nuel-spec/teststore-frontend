@@ -83,13 +83,15 @@ test('seller can create, edit, upload, restock and remove images without publish
   await page.getByLabel('Product name').fill('Updated synthetic ceramic mug');
   await page.getByRole('button', { name: 'Save product changes' }).click();
   await expect(page.getByRole('status')).toContainText('Change saved.');
-  await page.getByLabel('Product image file').setInputFiles({
-    name: 'synthetic.png',
-    mimeType: 'image/png',
-    buffer: Buffer.from(
-      'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=',
-      'base64',
-    ),
+  // Version changes remount the upload form. File injection must wait for the
+  // refreshed form just as a user must wait for the file chooser to be enabled.
+  await expect(page.getByText('Version 2', { exact: false })).toBeVisible();
+  const imageInput = page.getByLabel('Product image file');
+  await expect(imageInput).toBeEnabled();
+  await imageInput.setInputFiles({
+    name: 'synthetic.webp',
+    mimeType: 'image/webp',
+    buffer: Buffer.from(imageBase64, 'base64'),
   });
   const selectedPreview = page.getByRole('img', {
     name: 'Selected image preview',
@@ -142,8 +144,8 @@ test('seller can create, edit, upload, restock and remove images without publish
   const imageWrite = fixture.requests.find(
     (r) => r.method === 'POST' && new URL(r.url).pathname.endsWith('/images'),
   );
-  expect(imageWrite?.headers.get('content-type')).toBe('image/png');
-  expect(imageWrite?.url).not.toContain('synthetic.png');
+  expect(imageWrite?.headers.get('content-type')).toBe('image/webp');
+  expect(imageWrite?.url).not.toContain('synthetic.webp');
   await expect(
     page.getByRole('button', { name: /publish|delete product/i }),
   ).toHaveCount(0);

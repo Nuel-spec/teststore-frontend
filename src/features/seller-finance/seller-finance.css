@@ -1,0 +1,135 @@
+.seller-finance {
+  max-width: 90rem;
+}
+.seller-finance-card {
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: var(--space-6);
+  margin-block: var(--space-6);
+}
+.seller-finance-card h2 {
+  margin-top: 0;
+}
+.seller-finance-card p {
+  color: var(--color-muted);
+}
+.seller-finance-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  margin-block: var(--space-4);
+}
+.seller-finance-mode {
+  padding: var(--space-3);
+  border-left: 4px solid var(--color-primary);
+  background: var(--color-mint);
+  overflow-wrap: anywhere;
+}
+.seller-finance-balances {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+.seller-finance-balances > div {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  padding: var(--space-6);
+  min-width: 0;
+}
+.seller-finance-balances dt {
+  color: var(--color-muted);
+}
+.seller-finance-balances dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: var(--space-3) 0 0;
+  overflow-wrap: anywhere;
+}
+.seller-finance-details {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: var(--space-4);
+}
+.seller-finance-details > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+.seller-finance-details dt {
+  color: var(--color-muted);
+}
+.seller-finance-details dd {
+  margin: 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.seller-finance-reference {
+  overflow-wrap: anywhere;
+}
+.seller-finance-list {
+  list-style: none;
+  padding: 0;
+  margin: var(--space-4) 0;
+}
+.seller-finance-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-6);
+  padding-block: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+.seller-finance-list h3,
+.seller-finance-list p {
+  overflow-wrap: anywhere;
+}
+.seller-finance-list .seller-finance-details {
+  margin: 0;
+}
+.seller-finance-fields {
+  display: grid;
+  gap: var(--space-4);
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  max-width: 40rem;
+}
+.seller-finance-fields legend {
+  font-weight: 600;
+  margin-bottom: var(--space-4);
+}
+.seller-finance-review {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  padding: var(--space-4);
+  margin-top: var(--space-6);
+  overflow-wrap: anywhere;
+}
+.seller-finance-review .button {
+  margin: var(--space-2);
+}
+.seller-finance summary {
+  cursor: pointer;
+  padding-block: var(--space-3);
+  font-weight: 600;
+}
+@media (max-width: 64rem) {
+  .seller-finance-balances {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 36rem) {
+  .seller-finance-balances,
+  .seller-finance-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .seller-finance-card {
+    padding: var(--space-4);
+  }
+}

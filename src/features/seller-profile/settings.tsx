@@ -34,6 +34,7 @@ export function SellerSettingsPage({
           <NavLink to="/seller/settings/profile">Business profile</NavLink>
           <NavLink to="/seller/settings/verification">Verification</NavLink>
           <NavLink to="/seller/settings/security">Security</NavLink>
+          <NavLink to="/seller/settings/payment">Payout account</NavLink>
           <Link to="/seller/apply">Application status</Link>
         </nav>
         <div>
@@ -145,7 +146,9 @@ export function SellerSettingsPage({
                 category and a separate store email are not collected by the
                 current application.
               </p>
-              <p>Payout setup is not available here yet.</p>
+              <p>
+                Approved sellers can submit a payout account for finance review.
+              </p>
               <Button
                 variant="secondary"
                 disabled={profile.isFetching}

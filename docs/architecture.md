@@ -2,6 +2,36 @@
 
 Status: implemented for review, 2026-11-08.
 
+## M10: exact seller finance and payout account recovery
+
+M09 was accepted and merged in main `e8accce`; the user explicitly authorized
+M10. A seller-finance feature injects only verified seller B09 endpoints into the
+single RTK Query API. Private cache keys include account/seller scope; DTOs strip
+extra metadata and reject mismatched ownership, IDs/cursors or invalid amounts.
+No server balances are reconstructed from paginated entries or copied to slices.
+
+Aggregate decimal strings remain strings in cache and format through BigInt.
+Bounded source/payout numbers convert directly to BigInt for formatting; no money
+passes through floating-point arithmetic. The overview reuses actual statement
+balances, not guessed monthly counts/charts. UUID pages are not labelled latest
+or chronological. Provider modes and independent payout accounting flags remain
+visible during review/reversal. Only safe event names are retained for audit UI.
+
+Bank setup is a separate approved-seller finance route linked from settings, not
+a seller-profile or identity edit. RHF/Zod owns local input; confirmation creates
+a stable body/key. Pending uncertain state locks new submissions and offers exact
+replay or deliberate discard only after an explicit current-account read/review.
+Replay of a superseded request is not treated as replacing the newer account.
+A confirmed mutation followed by read failure only offers read recovery. Mutation
+state resets after settling; Redux DevTools remain disabled, no account number is
+persisted/logged, and no new dependency is introduced. Navigation/reload loses
+prepared retries, so current-account review precedes any new submission.
+
+Seller payout creation, finance approval and reconciliation remain unavailable.
+No bank directory, statement export, dashboard metrics endpoint or provider call
+is invented. Existing seller shell, tokens, semantic fields and narrow layouts
+remain in use; the prototype area switcher is excluded.
+
 ## M09: seller portions and preparation
 
 The user approved M08 and authorized M09, starting from main `45068eb`. The
