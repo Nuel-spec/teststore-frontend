@@ -107,8 +107,9 @@ it('keeps a later-page cursor and review path through detail navigation', async 
   );
   await screen.findByRole('heading', { name: adminSeller.displayName });
   expect(
-    screen.getByRole('link', { name: 'Back to applications' }),
+    await screen.findByRole('link', { name: 'Back to applications' }),
   ).toHaveAttribute('href', `/admin/verification?after=${after}`);
+  await enabledButton('Review decision');
   expect(fixture.requests[0]?.url).toContain(`after=${after}`);
 });
 it.each([

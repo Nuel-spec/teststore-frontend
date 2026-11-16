@@ -122,7 +122,7 @@ export function AuthPage({ mode }: { mode: Mode }) {
   const copy = content[mode];
   return (
     <div className="auth-layout">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" tabIndex={0}>
         Skip to content
       </a>
       <aside className="auth-story" aria-label="TestStore account">

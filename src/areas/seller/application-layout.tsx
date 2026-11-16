@@ -6,7 +6,7 @@ import './application-layout.css';
 export function SellerApplicationLayout() {
   return (
     <div className="seller-application-layout">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" tabIndex={0}>
         Skip to content
       </a>
       <aside className="seller-application-intro">

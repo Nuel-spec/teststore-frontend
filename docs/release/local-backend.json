@@ -1,0 +1,91 @@
+{
+  "checkedAt": "2026-11-15T21:35:31.003Z",
+  "origin": "http://127.0.0.1:4000",
+  "mode": "local GET-only; no authentication or mutations",
+  "results": [
+    {
+      "path": "/health",
+      "status": 200,
+      "expected": 200,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/ready",
+      "status": 200,
+      "expected": 200,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/categories",
+      "status": 200,
+      "expected": 200,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/products",
+      "status": 200,
+      "expected": 200,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/products",
+      "status": 400,
+      "expected": 400,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/products/not-a-uuid",
+      "status": 400,
+      "expected": 400,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/products",
+      "status": 400,
+      "expected": 400,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/m15-missing",
+      "status": 404,
+      "expected": 404,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/me",
+      "status": 401,
+      "expected": 401,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/support/threads",
+      "status": 401,
+      "expected": 401,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/admin/payouts",
+      "status": 401,
+      "expected": 401,
+      "requestIdPresent": true,
+      "passed": true
+    },
+    {
+      "path": "/api/v1/admin/marketing/campaigns/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "status": 401,
+      "expected": 401,
+      "requestIdPresent": true,
+      "passed": true
+    }
+  ]
+}

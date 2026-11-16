@@ -1,4 +1,4 @@
-﻿import { expect, test, openPath } from './fixtures';
+import { expect, test, openPath } from './fixtures';
 
 const sellerSections: Record<string, string> = {
   Settings: 'Business profile',
@@ -170,6 +170,9 @@ for (const path of ['/', '/seller/products', '/admin/orders']) {
 
 test('keyboard skip link reaches the main landmark', async ({ page }) => {
   await page.goto('/');
+  await expect(
+    page.getByRole('heading', { name: 'Great products, closer to home.' }),
+  ).toBeVisible();
   await page.keyboard.press('Tab');
   await expect(
     page.getByRole('link', { name: 'Skip to content' }),

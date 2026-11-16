@@ -1,16 +1,15 @@
-﻿# TestStore engineering standards
+# TestStore engineering standards
 
 ## Scope
 
-Implement only the active milestone. M00-M13 were merged and approved. M14 covers
-staff support, banners/review moderation, campaign creation/dispatch, suppression
-and safe email metadata using verified B10/B11 contracts. No general audit feed,
-audit export, staff directory/role edits or campaign directory/content read exists.
-Expose available resource histories and missing contracts honestly. Confirm
-sensitive writes; keep plain text, immutable retries and separate staff permissions.
-No live campaign/support/suppression/worker action is authorized by implementation.
-Identity collection remains blocked. Never begin M15 without explicit acceptance
-and authorization. Never merge automatically.
+Implement only the active milestone. M00-M14 were merged and approved. M15 covers
+full-system integration, accessibility, performance, cross-browser/role/privacy
+verification, screenshot/route/API audit and release preparation. Staging is
+unavailable: user authorizes local read-only backend checks only. Never run seeds,
+workers, collections, live mutations, provider effects or deploy. Keep missing
+backend contracts and production/provider/hosting acceptance explicit; mocked
+critical paths do not establish production readiness. Identity collection remains
+blocked. Open a draft release PR and stop for human review; never merge automatically.
 
 ## Architecture and development
 

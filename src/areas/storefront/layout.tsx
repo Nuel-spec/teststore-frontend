@@ -5,13 +5,13 @@ import { NavigationDrawer } from '../../shared/ui/navigation-drawer';
 import { CategoryNavigation } from './category-navigation';
 import './storefront.css';
 import { AccountControl } from '../../features/auth';
-import { CatalogueSearch } from '../../features/catalogue';
-import { BasketLink } from '../../features/basket';
+import { CatalogueSearch } from '../../features/catalogue/storefront';
+import { BasketLink } from '../../features/basket/storefront';
 
 export function StorefrontLayout() {
   return (
     <div className="storefront">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" tabIndex={0}>
         Skip to content
       </a>
       <div className="announcement">

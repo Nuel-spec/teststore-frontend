@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 
 export default defineConfig({
   plugins: [react()],
+  build: { manifest: true },
   // Local development only. Production hosting must supply its own API proxy.
   server: {
     proxy: {

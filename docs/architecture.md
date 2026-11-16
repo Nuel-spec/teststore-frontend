@@ -575,3 +575,31 @@ use shared tokens and semantic primitives; hostile text is escaped by React and
 HTML/unsafe control inputs are rejected. No generic backend error or email payload
 is rendered. General audit and staff-management pages disclose missing contracts
 and link to existing resource histories rather than simulating completeness.
+
+## ADR 026: Release verification and deferred business-route bundles (M15)
+
+Business pages use React lazy boundaries while the per-store SessionBoundary and
+one RTK API stay stable. Public storefront entry points export only public shell
+content, preventing page-barrel imports from eagerly loading staff screens.
+Navigation focus is inside the Suspense boundary so it runs after the destination
+commits; import failures reach the existing route error boundary. API errors do
+not become chunk errors and uncertain operation semantics remain unchanged.
+
+The production manifest supplies a full static entry-graph gzip budget and largest
+chunk bound; counting only the entry file would hide shared dependencies. Browser
+checks verify staff chunks stay deferred and record local timing separately from
+staging performance. No fictitious provider/server latency claim is made.
+
+Release suites add pinned axe and real Firefox/WebKit engines, exact role/expiry/
+refresh-failure/privacy checks, existing upload/payment/error flows and a source
+reference matrix. Source inventory has 89 PNGs against a requested 90: all supplied
+files are mapped with limitations and linked test evidence, but no nonexistent
+90th row is invented. Automated accessibility findings/incomplete checks do not
+replace assistive-technology or physical device acceptance. The brand mark is a
+non-text decorative SVG so label-in-name matches the visible wordmark.
+
+Local live-backend verification is a fixed unauthenticated loopback GET allowlist,
+with sanitized status-only evidence, no credentials/mutations/process startup.
+Staging is unavailable by user confirmation. Reviewable hosting templates and
+runbooks document cache, SPA/API, headers, rollback and uncertainty boundaries;
+no deployment or provider effect is performed and no production-ready claim exists.
