@@ -136,3 +136,10 @@ Additional routes include `/seller/earnings`, `/seller/payouts`, `/seller/orders
 `/admin/audit-log`, `/admin/staff`, the finance-role `/finance` workspace and the
 support-role `/staff/support` workspace. General audit/staff-management APIs,
 identity collection and other known backend gaps remain unsupported.
+
+Local Redux debugging: run `npm run dev`, reload `http://localhost:5173`, then
+open Chrome DevTools → Redux. Choose **TestStore (local debug)** if more than one
+store is listed. The monitor shows action/endpoint names and query/mutation
+statuses only; inputs, payloads, errors, private cache keys and account data are
+omitted. Time travel, dispatch, import/export and persistence are disabled.
+Production builds and `npm run preview` do not connect to the extension.

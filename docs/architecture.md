@@ -603,3 +603,21 @@ with sanitized status-only evidence, no credentials/mutations/process startup.
 Staging is unavailable by user confirmation. Reviewable hosting templates and
 runbooks document cache, SPA/API, headers, rollback and uncertainty boundaries;
 no deployment or provider effect is performed and no production-ready claim exists.
+
+## ADR 027: Development-only Redux lifecycle monitoring (M15 review)
+
+The user requested connecting the Chrome Redux extension. Vite's development
+flag is exposed centrally by shared config; configureStore enables DevTools only
+for development. Production builds keep the connection disabled. Rather than
+trying to enumerate every sensitive field across features, allowlisted monitor
+snapshots expose action type, endpoint name and query/mutation status only.
+Snapshots omit all arguments, payloads, errors, headers, response bodies, cache
+keys and future slices. The application store is not mutated by sanitization.
+Trace capture is off, history is bounded to 50 entries and only pause controls
+are enabled; replay/dispatch/import/export/persistence are unavailable.
+
+This supersedes the earlier blanket DevTools prohibition for local development.
+Tests check synthetic nested secrets/private keys never pass through, source
+state/actions remain intact, and configureStore receives monitor options only in
+development. A separate local browser check verified the real extension compose
+hook is invoked by the development page. No runtime dependency is added.
