@@ -29,14 +29,27 @@ export function RequireSellerApproval() {
     refetchOnFocus: true,
     refetchOnReconnect: true,
   });
+  const approved =
+    !query.isError && query.data?.canSell && query.data.status === 'approved';
+  if (approved)
+    return (
+      <>
+        {query.isFetching && (
+          <main className="page" role="status">
+            Checking seller access…
+          </main>
+        )}
+        <div hidden={query.isFetching}>
+          <Outlet />
+        </div>
+      </>
+    );
   if (query.isFetching || query.isUninitialized)
     return (
       <main className="page" role="status">
         Checking seller access…
       </main>
     );
-  if (!query.isError && query.data?.canSell && query.data.status === 'approved')
-    return <Outlet />;
   const status =
     query.error && 'status' in query.error ? query.error.status : undefined;
   const [title, description] = query.isError

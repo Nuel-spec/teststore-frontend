@@ -8,6 +8,79 @@ import {
 } from '../src/test/seller-catalogue-fixtures';
 
 const editPath = `/seller/products/${sellerProduct.id}/edit`;
+
+test('file-picker focus recheck preserves the selected image but revoked access removes the editor', async ({
+  page,
+}) => {
+  const fixture = await install(page);
+  let reads = 0;
+  let suspended = false;
+  let release = () => {};
+  const recheck = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  await page.route('**/api/v1/sellers/me/capabilities', async (route) => {
+    reads++;
+    if (reads > 1) await recheck;
+    await route.fulfill({
+      json: {
+        data: {
+          sellerId: sellerProduct.sellerId,
+          status: suspended ? 'suspended' : 'approved',
+          canSell: !suspended,
+        },
+      },
+    });
+  });
+  await openPath(page, editPath);
+  const input = page.getByLabel('Product image file');
+  await expect(input).toBeEnabled();
+  await input.setInputFiles({
+    name: 'focus-selection.webp',
+    mimeType: 'image/webp',
+    buffer: Buffer.from(imageBase64, 'base64'),
+  });
+  await page
+    .getByLabel('Image alternative text')
+    .fill('Image retained after file picker');
+  const original = await input.elementHandle();
+  // Native file dialogs blur the window, then focus it again when they close.
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('blur'));
+    window.dispatchEvent(new Event('focus'));
+  });
+  await expect(page.getByText('Checking seller access…')).toBeVisible();
+  await expect(input).toBeHidden();
+  release();
+  await expect(input).toBeVisible();
+  expect(await original?.evaluate((node) => node.isConnected)).toBe(true);
+  await expect
+    .poll(() =>
+      input.evaluate((node: HTMLInputElement) =>
+        Array.from(node.files ?? [], (file) => file.name),
+      ),
+    )
+    .toEqual(['focus-selection.webp']);
+  await expect(
+    page.getByText('focus-selection.webp · Selected, not uploaded yet'),
+  ).toBeVisible();
+  await expect(page.getByLabel('Image alternative text')).toHaveValue(
+    'Image retained after file picker',
+  );
+  expect(fixture.requests.every((request) => request.method === 'GET')).toBe(
+    true,
+  );
+  suspended = true;
+  await page.evaluate(() => {
+    window.dispatchEvent(new Event('blur'));
+    window.dispatchEvent(new Event('focus'));
+  });
+  await expect(
+    page.getByRole('heading', { name: 'Seller access suspended' }),
+  ).toBeVisible();
+  await expect(input).toHaveCount(0);
+  expect(await original?.evaluate((node) => node.isConnected)).toBe(false);
+});
 async function install(page: Page, fixture = new SellerCatalogueFixture()) {
   await page.route(/\/api\/v1\/seller\/products(?:\/|\?|$)/, async (route) => {
     const request = route.request();
