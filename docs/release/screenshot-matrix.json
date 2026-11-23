@@ -1,0 +1,714 @@
+[
+  {
+    "reference": "admin/App.png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/audit log (1).png",
+    "route": "/admin/audit-log",
+    "status": "blocked",
+    "contract": "Existing B03/B08/B09 resource histories only",
+    "evidence": "e2e/m14.spec.ts",
+    "notes": "No general audit feed/search/export API. Links to bounded real resource histories; no fabricated events."
+  },
+  {
+    "reference": "admin/audit log.png",
+    "route": "/admin/audit-log",
+    "status": "blocked",
+    "contract": "Existing B03/B08/B09 resource histories only",
+    "evidence": "e2e/m14.spec.ts",
+    "notes": "No general audit feed/search/export API. Links to bounded real resource histories; no fabricated events."
+  },
+  {
+    "reference": "admin/cancelled.png",
+    "route": "/admin/cancelled",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/catalogue.png",
+    "route": "/admin/catalogue",
+    "status": "adapted",
+    "contract": "B04 admin company/seller catalogue/publication/categories",
+    "evidence": "e2e/staff-business.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "admin/contact details.png",
+    "route": "/seller/settings/profile",
+    "status": "limited",
+    "contract": "B03 seller profile",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Reference is seller-profile content despite admin directory; no staff contact editor API."
+  },
+  {
+    "reference": "admin/dashboard overview.png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/dashboard.png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/delivery (1).png",
+    "route": "/admin/delivery",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/delivery (2).png",
+    "route": "/admin/delivery",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/delivery (3).png",
+    "route": "/admin/delivery",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/delivery.png",
+    "route": "/admin/delivery",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/earnings.png",
+    "route": "/admin/finance",
+    "status": "adapted",
+    "contract": "B09 maker/checker finance and exact earnings",
+    "evidence": "e2e/staff-business.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "admin/finance (1).png",
+    "route": "/admin/finance",
+    "status": "adapted",
+    "contract": "B09 maker/checker finance and exact earnings",
+    "evidence": "e2e/staff-business.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "admin/finance.png",
+    "route": "/admin/finance",
+    "status": "adapted",
+    "contract": "B09 maker/checker finance and exact earnings",
+    "evidence": "e2e/staff-business.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "admin/marketing content (1).png",
+    "route": "/admin/content",
+    "status": "limited",
+    "contract": "B10 banners/review moderation + B11 campaign metadata",
+    "evidence": "e2e/m14.spec.ts",
+    "notes": "Confirmed content/campaign workflows; no recipient metrics/directory, campaign list/content read or related-product-rule editor."
+  },
+  {
+    "reference": "admin/marketing content.png",
+    "route": "/admin/content",
+    "status": "limited",
+    "contract": "B10 banners/review moderation + B11 campaign metadata",
+    "evidence": "e2e/m14.spec.ts",
+    "notes": "Confirmed content/campaign workflows; no recipient metrics/directory, campaign list/content read or related-product-rule editor."
+  },
+  {
+    "reference": "admin/order details.png",
+    "route": "/admin/orders",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/orders.png",
+    "route": "/admin/orders",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/payment status.png",
+    "route": "/admin/finance",
+    "status": "adapted",
+    "contract": "B09 maker/checker finance and exact earnings",
+    "evidence": "e2e/staff-business.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "admin/ready for pickup.png",
+    "route": "/admin/ready-for-pickup",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/report.png",
+    "route": "/admin/reports",
+    "status": "adapted",
+    "contract": "B10 bounded exact reports/CSV",
+    "evidence": "e2e/staff-business.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "admin/returns (1).png",
+    "route": "/admin/returns",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/returns (2).png",
+    "route": "/admin/returns",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/returns.png",
+    "route": "/admin/returns",
+    "status": "limited",
+    "contract": "B06/B08 known-order lifecycle and bounded returns",
+    "evidence": "e2e/admin-operations.spec.ts",
+    "notes": "Known-ID order/delivery lookup; actual returns queue. No global order/delivery discovery or return-line evidence API."
+  },
+  {
+    "reference": "admin/seller details (1).png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/seller details.png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/sellers details.png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/sellers.png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/support.png",
+    "route": "/admin/support",
+    "status": "limited",
+    "contract": "B11 shared queue/assignment/plain-text replies",
+    "evidence": "e2e/m14.spec.ts",
+    "notes": "HTTP refresh/history; no agent-presence, SLA, unread/read receipts or customer context directory."
+  },
+  {
+    "reference": "admin/verification (1).png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/verification status.png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/verification.png",
+    "route": "/admin/sellers",
+    "status": "limited",
+    "contract": "B03 bounded seller list/manual decision/audit",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "Manual application review and bounded audit supported; identity verification remains deferred."
+  },
+  {
+    "reference": "admin/verify identity.png",
+    "route": "/admin/verification",
+    "status": "blocked",
+    "contract": "B03 manual application review only",
+    "evidence": "e2e/admin-sellers.spec.ts",
+    "notes": "No identity documents, identity approval or provider integration is available."
+  },
+  {
+    "reference": "admin/WorkspaceShell (1).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell (2).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell (3).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell (4).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell (5).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell (6).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell (7).png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "admin/WorkspaceShell.png",
+    "route": "/admin",
+    "status": "limited",
+    "contract": "B03 actual bounded application projection",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared admin shell/overview; no fabricated marketplace metrics or prototype area switcher."
+  },
+  {
+    "reference": "sellers/add product.png",
+    "route": "/seller/products/new",
+    "status": "adapted",
+    "contract": "B04 owned content/images/versioned stock",
+    "evidence": "e2e/seller-catalogue.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "sellers/cancelled.png",
+    "route": "/seller/orders",
+    "status": "limited",
+    "contract": "B08 seller portion list/preparation",
+    "evidence": "e2e/seller-orders.spec.ts",
+    "notes": "Seller prepares own items; company fulfilment/pickup states read-only, page-local filters."
+  },
+  {
+    "reference": "sellers/contact details.png",
+    "route": "/seller/settings/profile",
+    "status": "limited",
+    "contract": "B03 read-only profile + B02 reset",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Profile reads/password reset supported; profile editing and identity collection unavailable."
+  },
+  {
+    "reference": "sellers/dashboard overview.png",
+    "route": "/seller",
+    "status": "limited",
+    "contract": "B03 approval guard + B09 actual earnings",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared seller shell/overview; no invented aggregate metrics or sales chart."
+  },
+  {
+    "reference": "sellers/earnings.png",
+    "route": "/seller/earnings",
+    "status": "adapted",
+    "contract": "B09 seller earnings/payout/bank projections",
+    "evidence": "e2e/seller-finance.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "sellers/inventory.png",
+    "route": "/seller/inventory",
+    "status": "adapted",
+    "contract": "B04 owned content/images/versioned stock",
+    "evidence": "e2e/seller-catalogue.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "sellers/order details.png",
+    "route": "/seller/orders",
+    "status": "limited",
+    "contract": "B08 seller portion list/preparation",
+    "evidence": "e2e/seller-orders.spec.ts",
+    "notes": "Seller prepares own items; company fulfilment/pickup states read-only, page-local filters."
+  },
+  {
+    "reference": "sellers/orders.png",
+    "route": "/seller/orders",
+    "status": "limited",
+    "contract": "B08 seller portion list/preparation",
+    "evidence": "e2e/seller-orders.spec.ts",
+    "notes": "Seller prepares own items; company fulfilment/pickup states read-only, page-local filters."
+  },
+  {
+    "reference": "sellers/payment status.png",
+    "route": "/seller/payouts",
+    "status": "adapted",
+    "contract": "B09 seller earnings/payout/bank projections",
+    "evidence": "e2e/seller-finance.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "sellers/payment.png",
+    "route": "/seller/payouts",
+    "status": "adapted",
+    "contract": "B09 seller earnings/payout/bank projections",
+    "evidence": "e2e/seller-finance.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "sellers/ready for pickup.png",
+    "route": "/seller/orders",
+    "status": "limited",
+    "contract": "B08 seller portion list/preparation",
+    "evidence": "e2e/seller-orders.spec.ts",
+    "notes": "Seller prepares own items; company fulfilment/pickup states read-only, page-local filters."
+  },
+  {
+    "reference": "sellers/security.png",
+    "route": "/seller/settings/security",
+    "status": "limited",
+    "contract": "B03 read-only profile + B02 reset",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Profile reads/password reset supported; profile editing and identity collection unavailable."
+  },
+  {
+    "reference": "sellers/settings profile.png",
+    "route": "/seller/settings/profile",
+    "status": "limited",
+    "contract": "B03 read-only profile + B02 reset",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Profile reads/password reset supported; profile editing and identity collection unavailable."
+  },
+  {
+    "reference": "sellers/verification (1).png",
+    "route": "/seller/settings/verification",
+    "status": "blocked",
+    "contract": "B03 profile/status only",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Identity collection/verification contract is deferred; actual status and availability explanation only."
+  },
+  {
+    "reference": "sellers/verification status.png",
+    "route": "/seller/settings/verification",
+    "status": "blocked",
+    "contract": "B03 profile/status only",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Identity collection/verification contract is deferred; actual status and availability explanation only."
+  },
+  {
+    "reference": "sellers/verification.png",
+    "route": "/seller/settings/verification",
+    "status": "blocked",
+    "contract": "B03 profile/status only",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Identity collection/verification contract is deferred; actual status and availability explanation only."
+  },
+  {
+    "reference": "sellers/verify identity.png",
+    "route": "/seller/settings/verification",
+    "status": "blocked",
+    "contract": "B03 profile/status only",
+    "evidence": "e2e/seller-profile.spec.ts",
+    "notes": "Identity collection/verification contract is deferred; actual status and availability explanation only."
+  },
+  {
+    "reference": "sellers/WorkspaceShell.png",
+    "route": "/seller",
+    "status": "limited",
+    "contract": "B03 approval guard + B09 actual earnings",
+    "evidence": "e2e/navigation.spec.ts",
+    "notes": "Shared seller shell/overview; no invented aggregate metrics or sales chart."
+  },
+  {
+    "reference": "storefront/App (1).png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/App.png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/chat interface.png",
+    "route": "/support/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B11 owner-only HTTP history/messages",
+    "evidence": "e2e/customer-service.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/checkout (1).png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/checkout.png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/CheckoutPage (1).png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/CheckoutPage (2).png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/CheckoutPage (3).png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/CheckoutPage (4).png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/CheckoutPage.png",
+    "route": "/checkout",
+    "status": "adapted",
+    "contract": "B05/B06 quote/order/payment",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/Design Test Store Marketplace (1).png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/Design Test Store Marketplace (2).png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/Design Test Store Marketplace (3).png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/Design Test Store Marketplace (4).png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/Design Test Store Marketplace.png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/failed payment verification.png",
+    "route": "/checkout/orders/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B06 server payment/receipt",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/landing page.png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/log in user.png",
+    "route": "/login",
+    "status": "adapted",
+    "contract": "B02 auth",
+    "evidence": "e2e/auth.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/login.png",
+    "route": "/login",
+    "status": "adapted",
+    "contract": "B02 auth",
+    "evidence": "e2e/auth.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/mobile view.png",
+    "route": "/",
+    "status": "adapted",
+    "contract": "B04 catalogue + B10 public banners",
+    "evidence": "e2e/shells.spec.ts",
+    "notes": "Shared storefront/home/responsive variant; prototype area switcher deliberately excluded."
+  },
+  {
+    "reference": "storefront/order status.png",
+    "route": "/orders/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B08 fulfilment",
+    "evidence": "e2e/customer-service.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/payment (1).png",
+    "route": "/checkout/orders/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B06 server payment/receipt",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/payment.png",
+    "route": "/checkout/orders/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B06 server payment/receipt",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/product details.png",
+    "route": "/products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B04 product/media + B05 basket",
+    "evidence": "e2e/basket.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/product page.png",
+    "route": "/products/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B04 product/media + B05 basket",
+    "evidence": "e2e/basket.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/reset password.png",
+    "route": "/reset-password",
+    "status": "adapted",
+    "contract": "B02 auth",
+    "evidence": "e2e/auth.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/signup.png",
+    "route": "/signup",
+    "status": "adapted",
+    "contract": "B02 auth",
+    "evidence": "e2e/auth.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/success payment.png",
+    "route": "/checkout/orders/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "status": "adapted",
+    "contract": "B06 server payment/receipt",
+    "evidence": "e2e/checkout.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  },
+  {
+    "reference": "storefront/verification.png",
+    "route": "/verify-email",
+    "status": "adapted",
+    "contract": "B02 auth",
+    "evidence": "e2e/auth.spec.ts",
+    "notes": "Contract-backed functional equivalent; screenshot styling/variants are not a pixel-diff acceptance claim."
+  }
+]

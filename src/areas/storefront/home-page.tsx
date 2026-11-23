@@ -1,8 +1,11 @@
-﻿import { StorefrontPromotions } from '../../features/admin-content';
+import { StorefrontPromotions } from '../../features/admin-content/storefront';
 import { Link } from 'react-router-dom';
 import { Icon } from '../../shared/ui/icon';
 import { Card } from '../../shared/ui/card';
-import { CategoryDiscovery, LatestProducts } from '../../features/catalogue';
+import {
+  CategoryDiscovery,
+  LatestProducts,
+} from '../../features/catalogue/storefront';
 import { PageTitle } from '../../shared/ui/page-title';
 
 export function StorefrontHomePage() {

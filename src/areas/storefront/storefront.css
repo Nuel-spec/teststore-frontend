@@ -408,6 +408,7 @@
 }
 
 .seller-callout .eyebrow {
+  color: var(--color-forest);
   margin-bottom: 12px;
 }
 

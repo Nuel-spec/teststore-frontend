@@ -1,0 +1,1 @@
+﻿export { StorefrontPromotions } from './promotions';

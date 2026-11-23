@@ -24,3 +24,4 @@ export const environmentSchema = z.object({
 });
 
 export const env = environmentSchema.parse(import.meta.env);
+export const isDevelopment = import.meta.env.DEV;

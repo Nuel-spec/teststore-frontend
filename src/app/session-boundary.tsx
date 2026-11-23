@@ -1,4 +1,4 @@
-import { useState, useSyncExternalStore } from 'react';
+import { Suspense, useState, useSyncExternalStore } from 'react';
 import { Outlet } from 'react-router-dom';
 import { authApi, SessionContext } from '../features/auth';
 import { useAppStore } from './hooks';
@@ -78,8 +78,16 @@ export function SessionBoundary() {
         },
       }}
     >
-      <NavigationFocus />
-      <Outlet />
+      <Suspense
+        fallback={
+          <main id="main-content" className="page" tabIndex={-1}>
+            <p role="status">Loading page…</p>
+          </main>
+        }
+      >
+        <NavigationFocus />
+        <Outlet />
+      </Suspense>
     </SessionContext.Provider>
   );
 }

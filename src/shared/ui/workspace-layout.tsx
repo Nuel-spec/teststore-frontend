@@ -1,4 +1,4 @@
-﻿import { Outlet } from 'react-router-dom';
+import { Outlet } from 'react-router-dom';
 import { Brand } from './brand';
 import { NavigationDrawer } from './navigation-drawer';
 import { WorkspaceNavigation } from './workspace-navigation';
@@ -16,7 +16,7 @@ export function WorkspaceLayout({
 }) {
   return (
     <div className="workspace-root">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" tabIndex={0}>
         Skip to content
       </a>
       <div className="workspace">

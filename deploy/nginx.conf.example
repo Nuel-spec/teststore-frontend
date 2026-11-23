@@ -1,0 +1,55 @@
+﻿# Reviewable SAME-ORIGIN template, not a deployment. Include inside nginx http {}.
+# Resolve host, certificate, paths and operator policy before nginx -t/reload.
+# No query strings, request bodies or Referer in frontend access logs.
+log_format teststore_safe '$remote_addr $request_method $uri $status $request_time';
+server {
+    listen 443 ssl;
+    server_name store.example.test;
+    ssl_certificate /etc/letsencrypt/live/store.example.test/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/store.example.test/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    root /srv/teststore/current/dist;
+    index index.html;
+    access_log /var/log/nginx/teststore-access.log teststore_safe;
+    error_log /var/log/nginx/teststore-error.log warn;
+    server_tokens off;
+    client_max_body_size 6m;
+    include /etc/nginx/snippets/teststore-security.conf;
+
+    # No URI suffix on proxy_pass: preserve /api/v1/... exactly.
+    # Do not convert API errors into SPA HTML or retry a mutation upstream.
+    location /api/ {
+        proxy_pass http://127.0.0.1:4000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Request-ID $request_id;
+        proxy_next_upstream off;
+        proxy_read_timeout 30s;
+    }
+    location = /health { proxy_pass http://127.0.0.1:4000; }
+    location = /ready {
+        allow 127.0.0.1;
+        allow ::1;
+        deny all;
+        proxy_pass http://127.0.0.1:4000;
+    }
+    # Do not serve the bundler manifest or copied environment/source dotfiles.
+    location ^~ /.vite/ { return 404; }
+    location ~ /\. { deny all; }
+    location /assets/ {
+        try_files $uri =404;
+        include /etc/nginx/snippets/teststore-security.conf;
+        add_header Cache-Control "public, max-age=31536000, immutable" always;
+    }
+    location = /index.html {
+        include /etc/nginx/snippets/teststore-security.conf;
+        add_header Cache-Control "no-store" always;
+    }
+    location / {
+        try_files $uri $uri/ /index.html;
+        include /etc/nginx/snippets/teststore-security.conf;
+        add_header Cache-Control "no-store" always;
+    }
+}

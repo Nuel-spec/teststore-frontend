@@ -1,4 +1,4 @@
-﻿import type { Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { test, expect, openPath } from './fixtures';
 import {
   AdminOperationsFixture,
@@ -85,7 +85,11 @@ async function refresh(page: Page) {
 }
 async function screenshot(page: Page, name: string) {
   await page.evaluate(() => window.scrollTo(0, 0));
-  await page.screenshot({ path: test.info().outputPath(name), fullPage: true });
+  await page.screenshot({
+    path: test.info().outputPath(name),
+    fullPage: true,
+    scale: 'css',
+  });
 }
 test('known-ID order lookup and confirmed delivery steps preserve payment and snapshot totals', async ({
   page,

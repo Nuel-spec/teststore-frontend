@@ -1,25 +1,7 @@
-﻿import { SupportLayout } from '../areas/support/layout';
-import { StaffSupportPage } from '../features/staff-support';
-import {
-  AdminBannersPage,
-  AdminReviewsPage,
-  AdminCampaignsPage,
-  AdminSuppressionPage,
-  AdminEmailPage,
-  AdminAuditPage,
-  AdminStaffPage,
-} from '../features/admin-content';
+import { SupportLayout } from '../areas/support/layout';
+
 import { FinanceLayout } from '../areas/finance/layout';
-import { AdminCategoriesPage } from '../features/admin-categories';
-import { ReportsPage } from '../features/reports';
-import {
-  StaffFinancePage,
-  StaffPayoutPage,
-  StaffBanksPage,
-  StaffCommissionPage,
-  StaffCreatePayoutPage,
-  StaffEarningsPage,
-} from '../features/admin-finance';
+
 import { createBrowserRouter, Navigate } from 'react-router-dom';
 import type { RouteObject } from 'react-router-dom';
 import { StorefrontLayout } from '../areas/storefront/layout';
@@ -27,45 +9,60 @@ import { CheckoutLayout } from '../areas/storefront/checkout-layout';
 import { SellerLayout } from '../areas/seller/layout';
 import { AdminLayout } from '../areas/admin/layout';
 import { StorefrontHomePage } from '../areas/storefront/home-page';
-import { CataloguePage, CategoriesPage } from '../features/catalogue';
+
 import { sellerNavigation } from '../areas/seller/navigation';
 import { adminNavigation } from '../areas/admin/navigation';
-import {
-  AdminOverviewPage,
-  AdminSellersPage,
-  AdminSellerDetailPage,
-} from '../features/admin-sellers';
-import {
-  AdminOrdersPage,
-  AdminReturnsPage,
-} from '../features/admin-operations';
+
 import { SectionPage } from '../shared/ui/section-page';
 import { NotFound, RouteError } from '../shared/ui/route-fallbacks';
 import { AuthPage, RequireRole } from '../features/auth';
 import { SessionBoundary } from './session-boundary';
 import { RequireSellerApproval } from '../features/seller-access';
-import { ProductPage } from '../features/product';
-import { BasketPage } from '../features/basket';
-import { CheckoutPage, CheckoutOrderPage } from '../features/checkout';
-import { OrdersPage, OrderPage } from '../features/orders';
-import { SupportPage } from '../features/support';
-import { SellerOrdersPage } from '../features/seller-orders';
+
+import { SellerApplicationLayout } from '../areas/seller/application-layout';
+
 import {
+  ReportsPage,
+  CheckoutPage,
+  CheckoutOrderPage,
+  OrdersPage,
+  OrderPage,
+  AdminCategoriesPage,
+  SellerProductsPage,
+  SellerNewProductPage,
+  SellerEditProductPage,
+  SellerOrdersPage,
+  SupportPage,
+  AdminBannersPage,
+  AdminReviewsPage,
+  AdminCampaignsPage,
+  AdminSuppressionPage,
+  AdminEmailPage,
+  AdminAuditPage,
+  AdminStaffPage,
+  CataloguePage,
+  CategoriesPage,
+  ProductPage,
+  SellerApplicationPage,
+  SellerSettingsPage,
+  AdminOrdersPage,
+  AdminReturnsPage,
+  StaffSupportPage,
+  AdminOverviewPage,
+  AdminSellersPage,
+  AdminSellerDetailPage,
   SellerOverviewPage,
   SellerEarningsPage,
   SellerPaymentsPage,
   SellerPayoutAccountPage,
-} from '../features/seller-finance';
-import {
-  SellerProductsPage,
-  SellerNewProductPage,
-  SellerEditProductPage,
-} from '../features/seller-catalogue';
-import { SellerApplicationLayout } from '../areas/seller/application-layout';
-import {
-  SellerApplicationPage,
-  SellerSettingsPage,
-} from '../features/seller-profile';
+  StaffFinancePage,
+  StaffPayoutPage,
+  StaffBanksPage,
+  StaffCommissionPage,
+  StaffCreatePayoutPage,
+  StaffEarningsPage,
+  BasketPage,
+} from './lazy-pages';
 
 export const routes: RouteObject[] = [
   {

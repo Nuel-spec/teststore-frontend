@@ -6,7 +6,7 @@ import './checkout-layout.css';
 export function CheckoutLayout() {
   return (
     <div className="checkout-layout-shell">
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" tabIndex={0}>
         Skip to content
       </a>
       <header className="checkout-shell-header">

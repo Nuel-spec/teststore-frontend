@@ -1,0 +1,12 @@
+﻿{
+  "mode": "Read-only governance inspection",
+  "checkedAt": "2026-11-15T22:12:54.2389367Z",
+  "protection": {
+    "meaning": "Unavailable or not configured; owner verification required.",
+    "httpStatus": 403,
+    "available": false
+  },
+  "repository": "Nuel-spec/teststore-frontend",
+  "rulesets": [],
+  "rulesetsError": "Ruleset inspection unavailable; owner verification required."
+}

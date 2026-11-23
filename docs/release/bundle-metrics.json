@@ -1,0 +1,14 @@
+{
+  "initialFiles": [
+    "assets/index-De7uuH-o.js",
+    "assets/page-header-DciYSxT6.js",
+    "assets/iso-DsdlLpa7.js",
+    "assets/contracts-BP__H7NF.js",
+    "assets/contracts-Dt-xltTs.js"
+  ],
+  "initialBytes": 594504,
+  "initialGzipBytes": 183067,
+  "largestChunkBytes": 315447,
+  "budgets": { "initialGzipBytes": 204800, "largestChunkBytes": 409600 },
+  "scope": "Production static JS dependency graph, per-file gzip; excludes lazy routes, CSS, media and network/provider time."
+}
