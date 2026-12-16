@@ -1,145 +1,139 @@
-# TestStore frontend
+# TestStore Frontend
 
-React + TypeScript + Vite foundation for customer storefront, seller dashboard,
-and admin dashboard. M00 established the infrastructure, M01 the shared layouts,
-and M02 authentication/access. M03 adds the live storefront catalogue; M04 adds
-product details and baskets. M05 adds checkout, address selection/entry, delivery
-quotes, order reservations and server-verified online payment/receipts. M06 adds known-order tracking and
-private company support messaging. Full customer order history remains blocked
-until the backend provides an owned order-list endpoint.
-M07 adds seller applications, approval status and read-only profile/verification/
-security settings. Identity collection and seller-profile editing are blocked by
-the current backend contracts.
-M08 adds owned seller product lists, draft creation/editing, protected product
-images and confirmed stock adjustments. Only administrators can publish products;
-product deletion, stock history and reserved totals are unavailable.
+A React and TypeScript e-commerce application with dedicated customer, seller, administrator, finance and support experiences. Built with Vite, it connects to a REST API to support product discovery, baskets, checkout, order tracking, seller operations and administration.
 
-M09-M14 add seller preparation, exact earnings and masked bank setup; administrator
-seller/order/returns/catalogue/content workflows; separate finance approvals;
-reports/CSV and staff support. Missing backend contracts stay visible rather than
-simulated. M15 prepares release hardening with lazy business routes, bundle
-budgets, accessibility and Chromium/mobile Chromium/Firefox/WebKit checks.
-**This candidate is not production-ready:** staging/provider/hosting acceptance
-is outstanding. Read the [release notes](docs/release/release-notes.md),
-[blockers](docs/release/blockers.md), [environment guide](docs/release/environment.md)
-and [runbook](docs/release/runbook.md) before any deployment decision.
-Use Node 24 and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then
-`npm run dev`. The public API base defaults to `/`; Vite development proxies
-`/api/v1` to the local backend at `http://localhost:4000`. Start that backend
-separately. Endpoint paths retain `/api/v1`, so do not duplicate that prefix in
-`VITE_API_BASE_URL`. All Vite variables are public; no secrets.
+The project demonstrates frontend architecture, role-based interfaces, API integration, state management, responsive layouts and browser testing.
 
-Routes include `/`, `/shop`, `/categories`, `/categories/:slug`, `/products/:id`,
-`/basket`, `/checkout`, `/checkout/orders/:id`, `/orders`, `/orders/:id`,
-`/support`, `/support/:id`, account forms,
-`/seller`, `/seller/apply`, `/seller/products`, `/seller/products/new`,
-`/seller/products/:productId/edit`, `/seller/inventory`, `/seller/settings/profile`,
-`/seller/settings/verification`, `/seller/settings/security` and `/admin`.
-Search, filters, sort and pagination are shareable URL state. Seller operations
-require an approved seller record; authenticated applicants can open application
-and settings pages before approval. Admin requires the
-administrator role. Sessions stay in memory, so reload requires sign-in. Backend
-email delivery requires its separately configured email worker.
+## Features
 
-Customer baskets persist on the backend and return after signing in again.
-Guest credentials stay in memory: refreshing ends access to that guest basket.
-Sign in and explicitly transfer guest items before leaving to retain them in an
-account basket. Writes use server prices/versions and idempotency keys; uncertain
-changes offer an explicit same-operation retry. Adding does not reserve stock.
+### Customer storefront
+- Browse and search products, categories and product details.
+- Manage baskets and proceed through checkout.
+- Select delivery addresses and request delivery quotations.
+- Place orders and track known orders.
+- Access protected receipts and customer support conversations.
 
-Checkout quotes use backend NGN totals and expire after 15 minutes. Placing an
-order reserves stock for 15 minutes; online payment is the only supported method.
-Open the hosted payment link in its separate tab, then check status on the order
-page. Redirect status is never proof of payment. Fake/test payments and receipts
-are labeled. The backend's default fake provider transfers no money and its hosted
-URL is intentionally unusable. Paystack sandbox acceptance remains separate.
-Guests use distinct memory-only basket/order credentials and lose access on reload;
-sign in and transfer the basket before placing an order for account recovery.
-Customer orders can be recovered by signing in with their bookmarked order URL.
-Keep the payment reference for verification after reload; initialization keys are
-memory-only and a new key cannot replace an existing payment intent. No card data
-or payment secret belongs in frontend configuration.
+### Seller workspace
+- Submit seller applications and view approval status.
+- Create and manage draft products.
+- Upload product images and adjust stock.
+- Access earnings, payout and order workflows where supported by the backend.
 
-Use the checkout confirmation's tracking link or enter a known order ID at
-`/orders`. Tracking shows server-reported fulfilment independently of payment;
-no courier dates are invented. Paid orders retain protected receipt access.
-Support requires a customer sign-in and uses documented HTTP threads/messages.
-Refresh explicitly for replies and load additional history as needed. Message
-acceptance does not prove delivery/read status. After a lost create/send response,
-keep that conversation open and retry the same prepared request. Message IDs stay
-exact decimal strings, including values above JavaScript's safe integer range.
+### Administration and operations
+- Manage seller, order, returns and catalogue workflows.
+- Access content management and reporting features.
+- Separate finance approval and support workspaces.
+- Export supported reports and CSV data.
 
-Use **Sell on TestStore** to submit an individual or business application. Creation
-is not automatically retried; recover uncertain outcomes by refreshing the owned
-application. Manual approval is separate from identity verification. The current
-backend does not collect identity documents/numbers/biometrics, edit seller
-profiles or reopen rejected applications. Settings therefore show actual profile
-values and availability explanations. Security links to the existing email-token
-password-reset flow; there is no invented dedicated password-change API.
+### Engineering and reliability
+- Role-based route access and protected workflows.
+- Shareable URL state for search, filters, sorting and pagination.
+- Server-authoritative prices and order/payment status.
+- Idempotency-aware handling of important operations.
+- Responsive navigation and lazy-loaded business routes.
+- Unit tests, end-to-end browser tests and CI checks.
 
-Approved sellers can add a draft product, then upload images and adjust stock
-separately. Prices are entered in NGN and sent as exact integer minor units.
-Content/image changes return products to draft; stock-only changes preserve
-publication. Review and confirm signed stock adjustments before submitting.
-After uncertain creation or stock responses, keep the page open and retry the
-same prepared request. Content/image changes require fresh reads and review,
-never blind retries. Prepared requests are memory-only and are lost when leaving
-the page. Inventory summaries describe the current page, not catalogue-wide totals.
+## Technology Stack
 
-```sh
+- **Frontend:** React, TypeScript
+- **Build tool:** Vite
+- **Styling:** CSS
+- **Testing:** Unit tests and Playwright
+- **Quality checks:** Formatting, ESLint, TypeScript checks and production builds
+- **Automation:** GitHub Actions
+- **Backend integration:** REST API
+
+## Getting Started
+
+### Requirements
+
+- Node.js 24
+- npm
+- A running local instance of the TestStore backend
+
+### Installation
+
+```bash
+git clone https://github.com/Nuel-spec/teststore-frontend.git
+cd teststore-frontend
+npm ci
+```
+
+### Environment configuration
+
+Copy `.env.example` to `.env.local` and configure the public frontend environment variables.
+
+The Vite development server proxies `/api/v1` to the local backend at `http://localhost:4000` by default. Start the backend separately.
+
+Vite environment variables are exposed to the browser. Do not put passwords, API secrets or private credentials in frontend environment files.
+
+### Run locally
+
+```bash
+npm run dev
+```
+
+### Run quality checks
+
+```bash
 npm run check
+```
+
+This runs the project's formatting, linting, type checks, unit tests and production build checks.
+
+### Run end-to-end tests
+
+```bash
 npx playwright install chromium firefox webkit
 npm run test:e2e
 ```
 
-`check` runs format, lint, types, unit tests/coverage, and production build.
-`test:watch` runs unit tests interactively; `format` formats maintained files.
-CI installs Chromium, Firefox and WebKit with system dependencies and runs all four browser projects.
+See the project documentation for additional testing and release commands.
 
-| Directory        | Responsibility                                                 |
-| ---------------- | -------------------------------------------------------------- |
-| src/app          | Providers, store, typed hooks, route composition               |
-| src/areas        | Customer, seller, admin shells                                 |
-| src/features     | Auth, catalogue, checkout, orders, seller profiles and support |
-| src/shared       | API infrastructure, config, CSS tokens, UI primitives          |
-| src/test and e2e | Unit setup and browser smoke tests                             |
-| docs             | Architecture, audits, milestone records                        |
-| .github          | CI, draft PR automation, PR template                           |
+## Project Structure
 
-Read [architecture](docs/architecture.md), [design audit](docs/design-audit.md),
-[API audit](docs/api-audit.md), [Git workflow](docs/git-workflow.md),
-[M00 summary](docs/milestones/M00.md), [M01 summary](docs/milestones/M01.md),
-[M02 summary](docs/milestones/M02.md), [M03 summary](docs/milestones/M03.md),
-[M04 summary](docs/milestones/M04.md), [M05 summary](docs/milestones/M05.md),
-[M06 summary](docs/milestones/M06.md), [M07 summary](docs/milestones/M07.md),
-[M08 summary](docs/milestones/M08.md), and
-[AGENTS.md](AGENTS.md).
-Local references are in `teststore/` and `api/`. Production hosting must rewrite
-SPA deep links to `index.html` and proxy API routes separately. Vite preview does
-not proxy the real backend. M08 requires human review before M09; never auto-merge.
+| Directory | Responsibility |
+|---|---|
+| `src/app` | Providers, store, hooks and route composition |
+| `src/areas` | Customer, seller and admin application shells |
+| `src/features` | Authentication, catalogue, checkout, orders and support |
+| `src/shared` | API infrastructure, configuration and reusable UI |
+| `src/test` | Unit test setup |
+| `e2e` | Browser end-to-end tests |
+| `docs` | Architecture, audits, milestones and release documentation |
+| `.github` | CI workflows and pull request templates |
 
-The unimplemented dashboard business sections remain placeholders.
-Workspace sidebars become accessible modal navigation
-below 901px. Browser tests save layout screenshots under ignored `test-results/`.
-CI retains them in the `playwright-results` artifact for seven days.
+## Important Project Limitations
 
-Release commands: `npm run check:bundle` measures the built initial static JS graph;
-`npm run audit:release` checks all 89 supplied reference mappings (90 requested,
-one absent); `npm run check:backend:local -- http://127.0.0.1:4000` is an explicitly
-local, fixed GET-only smoke with sanitized evidence. Browser/API mocks are never
-proof of staging or live provider acceptance. All commands and rollback/uncertain
-operation procedures are detailed in the release runbook.
+This is an actively developed release candidate, not a production-ready deployment.
 
-Additional routes include `/seller/earnings`, `/seller/payouts`, `/seller/orders`,
-`/admin/catalogue`, `/admin/orders`, `/admin/returns`, `/admin/sellers`,
-`/admin/finance`, `/admin/reports`, `/admin/content`, `/admin/support`,
-`/admin/audit-log`, `/admin/staff`, the finance-role `/finance` workspace and the
-support-role `/staff/support` workspace. General audit/staff-management APIs,
-identity collection and other known backend gaps remain unsupported.
+Some workflows depend on backend capabilities that are not yet available. These include full customer order history, certain seller profile and identity operations, and some administrative capabilities.
 
-Local Redux debugging: run `npm run dev`, reload `http://localhost:5173`, then
-open Chrome DevTools → Redux. Choose **TestStore (local debug)** if more than one
-store is listed. The monitor shows action/endpoint names and query/mutation
-statuses only; inputs, payloads, errors, private cache keys and account data are
-omitted. Time travel, dispatch, import/export and persistence are disabled.
-Production builds and `npm run preview` do not connect to the extension.
+The default backend payment provider is a fake/test provider and does not transfer money. Paystack sandbox acceptance and real provider verification remain separate requirements.
+
+Staging validation, provider acceptance, hosting configuration and deployment approval are still outstanding. Automated tests and local checks do not establish live production readiness.
+
+## Further Documentation
+
+For detailed implementation and operational information:
+
+- [Architecture](docs/architecture.md)
+- [Design audit](docs/design-audit.md)
+- [API audit](docs/api-audit.md)
+- [Git workflow](docs/git-workflow.md)
+- [Release notes](docs/release/release-notes.md)
+- [Release blockers](docs/release/blockers.md)
+- [Environment guide](docs/release/environment.md)
+- [Release runbook](docs/release/runbook.md)
+
+Detailed milestone records are available in the `docs/milestones/` directory.
+
+## Deployment Notes
+
+Production hosting must support SPA deep-link fallback to `index.html` and separately configure API routing. Vite preview does not proxy the real backend.
+
+Consult the release blockers, environment guide and runbook before making deployment decisions.
+
+---
+
+**Author:** [Nuel-spec](https://github.com/Nuel-spec)
